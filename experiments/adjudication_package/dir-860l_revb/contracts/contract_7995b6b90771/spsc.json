@@ -1,0 +1,384 @@
+{
+  "artifact_digests": {
+    "aliases": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "binary": "8927307f6f85192b93113157f39a8ca5429360349b30903269fee6a927ce4d57",
+    "cfg_node_count": "35135aaa6cc23891b40cb3f378c53a17a1127210ce60e125ccf03efcfdaec458",
+    "contract": "713b5ce511a1e1abc3613f41b05e7ce58acf298e4d5f824ca08d16cbc1743e61",
+    "contract_id": "75918f38988aba124726b003e0985cf8e52180461aacf95aba25d90eaca20a6a",
+    "event_reachability_dnf": "d58b109b046002fdd4d30ed64fcab995237e8b8ffb0be35573e41e00775dd785",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "020673ef8ff8790d952844afddd9c9b077a191b1911e55ff40b76bd321e2b0be",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "703b7282b2ede66ac0e5fa15006cc44106c7b13245acd12a5df19a764dce42b8",
+    "raw_sink_calls": "7df1f214405f08e449d6574017d5fd740ed6b6803abed9551785d77b5317ab6f",
+    "requested_function": "020673ef8ff8790d952844afddd9c9b077a191b1911e55ff40b76bd321e2b0be",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "60fe823c7ca6e1e6bd40c3b0771df631867ff56d279b4ed6c5b3140fc8975d77",
+    "sink_aliases": "ede0b2a14ec4f90a30a6d284217d89747caa39e2e4f3b7222110de15d29a81de",
+    "sink_event_count": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7",
+    "source": "1ba111ea9622741d634d09d6cf09d2eed3139207ab5eec9306d1ac2006231ec3",
+    "source_sha256": "6ba39ec081b5aff7d4aedd8bdeca0f6682096d6e87ce6c9bcff043c4e96f6fdd",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [],
+    "cfg_node_count": 29,
+    "contract_id": "contract_7995b6b90771",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "cgibin_print_http_status",
+    "notes": [
+      "switch_desugared_to_if_chain"
+    ],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 301 Moved Permanently\\r\\nLocation: %s\\r\\n\\r\\n\"",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 401 Unauthorized\\r\\n\" \"Content-Type: text/html\\r\\n\" \"\\r\\n\" \"<html><head><title>UNAUTHORIZED</title></head><body><h1>UNAUTHORIZED</h1><p>%s</p></body></html>\"",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 0,
+        "raw_args": [
+          "\"HTTP/1.1 200 OK\\r\\n\\r\\n<html><head><title>%s</title></head>\"",
+          "a2"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 0,
+        "raw_args": [
+          "\"<body><h1>%s</h1>\"",
+          "a2"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"<p>%s</p></body></html>\"",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 400 Bad Request\\r\\n\" \"\\r\\n\" \"<html><head><title>BAD REQUEST</title></head><body><h1>BAD REQUEST</h1><p>%s</p></body></html>\"",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 413 Request Entity Too Large\\r\\n\" \"\\r\\n\" \"<html><head><title>REQUEST ENTITY TOO LARGE</title></head><body><h1>REQUEST ENTITY TOO LARGE</h1><p>The m\" \"aximum acceptable content length is %s, but this request has %s</p></body></html>\"",
+          "a2",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 413 Request Entity Too Large\\r\\n\" \"\\r\\n\" \"<html><head><title>REQUEST ENTITY TOO LARGE</title></head><body><h1>REQUEST ENTITY TOO LARGE</h1><p>The m\" \"aximum acceptable content length is %s, but this request has %s</p></body></html>\"",
+          "a2",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "printf",
+        "identity": "printf",
+        "pos": 7,
+        "raw_args": [
+          "\"HTTP/1.1 400 Bad Request\\r\\n\" \"\\r\\n\" \"<html><head><title>BAD REQUEST</title></head><body><h1>BAD REQUEST</h1><p>%s</p></body></html>\"",
+          "a3"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "cgibin_print_http_status",
+    "role": "original",
+    "sink": "printf",
+    "sink_aliases": [
+      "printf",
+      "sink_hook_printf",
+      "wrapped_printf"
+    ],
+    "sink_event_count": 9,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-860l_revb_export_for_ai/decompile/4043BC.c",
+    "source_sha256": "9c5bcb6f95e3acda980d17a6fa274b479b9a146cde52dc6ff7f9beb7c74312e4"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x4043bc",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "cgibin_print_http_status",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_4c148e825fe6f136",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 4,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 5,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 6,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 7,
+      "source_callee": "printf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "printf",
+      "kind": "sink",
+      "order": 8,
+      "source_callee": "printf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

@@ -1,0 +1,143 @@
+{
+  "artifact_digests": {
+    "aliases": "b2c1fe76ddbd091e54e8efd4fc12f108261a14b8d0a61eeb9b5385a61821f980",
+    "binary": "446ceffc68ee307f20bb7e45c41e344aa2e5ed9ad9293d89a93a03f60c39b51b",
+    "cfg_node_count": "031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa",
+    "contract": "5af4671947fa07032f2320124770913c7cedb0cf32ea47d187112b08022f8c45",
+    "contract_id": "ae28386378816614f4426c4a3d87f9264f461dcaa70c32a5bb7090ffc23631c9",
+    "event_reachability_dnf": "9246122cbb6d0207391ae660b9457b0af26ea2d93e6034feb0ba9444051a03ee",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "dbac5394eddb1fb237b2b0c811eb34de9f14e57c59007a8b912dd256e734fe4a",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "d88fb78590caada99aebe196d50b796c73f3ddfd6a414fcf3dfad13b2309cbb4",
+    "requested_function": "dbac5394eddb1fb237b2b0c811eb34de9f14e57c59007a8b912dd256e734fe4a",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "cca8bff21f15663c96ceed49a283a3e9913015f915f078359bcf164aff3921c1",
+    "sink_aliases": "7634ee95da7487cd9818e559ad20912357667e8c636aefce80d0ac31177c457e",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "35459a813e428d31e128f4ae065f205c70e3589eb7e9e0d4469933036efd4116",
+    "source_sha256": "5ec9cc660ca3d6dd4549e4fd2990161d7e6e6bb6d5639d1ef307ff73d6a68c06",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "nvram_match",
+        "pos": 944,
+        "variable": "result"
+      },
+      {
+        "callee": "nvram_match",
+        "pos": 1094,
+        "variable": "result"
+      },
+      {
+        "callee": "fopen",
+        "pos": 1293,
+        "variable": "result"
+      },
+      {
+        "callee": "fclose",
+        "pos": 2425,
+        "variable": "result"
+      }
+    ],
+    "cfg_node_count": 51,
+    "contract_id": "contract_a3e76b767548",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "get_ifconfig_resetting_bytes",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "fopen",
+        "identity": "fopen",
+        "pos": 9,
+        "raw_args": [
+          "\"/var/misc/ifconfig_info.txt\"",
+          "\"rb\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "get_ifconfig_resetting_bytes",
+    "role": "original",
+    "sink": "fopen",
+    "sink_aliases": [
+      "fopen",
+      "sink_hook_fopen",
+      "wrapped_fopen"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/42CEC4.c",
+    "source_sha256": "f5dc6b3787d20b79943ebc582ad40c83c7ae9490e11ccb3f4139af079f6adc22"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x42cec4",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "get_ifconfig_resetting_bytes",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_e655077d73fa2794",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "fopen",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "fopen"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

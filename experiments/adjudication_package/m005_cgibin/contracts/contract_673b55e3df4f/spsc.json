@@ -1,0 +1,105 @@
+{
+  "artifact_digests": {
+    "aliases": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "binary": "e5e76503cd9c508ccdc1de06f62c32e251415f1cd398e81cf62247157c668dd3",
+    "cfg_node_count": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+    "contract": "c3f717b75a3efa9d0be5189299bb6693505509010a8a99de0c638ad07f3c0d86",
+    "contract_id": "2f0a17a44cf8ac845dc3833ec93473b47eea0b9fffffe7be9acca5c34245b344",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "6fd4f7697aa7cfba053183a9979a8e496435652f88999b23ea559a44a7b741f6",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "26f747cab53cb5617405c53ff6491e65b75f03aee27dce8c80fe8f182cb2a048",
+    "requested_function": "6fd4f7697aa7cfba053183a9979a8e496435652f88999b23ea559a44a7b741f6",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0dc8cd0a92280156c12ba5073f5049586727ba0bef2ff72099577bd332db18f5",
+    "sink_aliases": "c01de4c9b17b8d5117cc762ff3e0ac23f446fc93649260181a096348a10d2129",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "63e5e7a6ca16a86f82b082b081636c039cd3094cd316a5557aaa18c8b5f29e3e",
+    "source_sha256": "2669bb4d92a5d866a7071f3b85d17b63d5b3358f1a1acd579f505f0c91ae2fce",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [],
+    "cfg_node_count": 6,
+    "contract_id": "contract_673b55e3df4f",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "lxmldbc_system",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 1,
+        "callee": "system",
+        "identity": "system",
+        "pos": 7,
+        "raw_args": [
+          "s"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "lxmldbc_system",
+    "role": "original",
+    "sink": "system",
+    "sink_aliases": [
+      "sink_hook_system",
+      "system",
+      "wrapped_system"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m005_cgibin_export_for_ai/decompile/415E34.c",
+    "source_sha256": "7e43582e7f01c01805b7ef1f491fd65b74293e549c1fb0fba16259a0dd3e8722"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x415e34",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "lxmldbc_system",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_2ae402946ce69c2c",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 1,
+      "args": [
+        "arg0"
+      ],
+      "condition": true,
+      "identity": "system",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "system"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

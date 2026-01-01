@@ -1,0 +1,550 @@
+{
+  "artifact_digests": {
+    "aliases": "3b77d347fe5877425fc520a364b39e8fbe67ed2e107fc8814ae1bcacec174a38",
+    "binary": "5d721174920cee63f14393f1db02236664bee985460d394f2b557c694266f81e",
+    "cfg_node_count": "bdd2d3af3a5a1213497d4f1f7bfcda898274fe9cb5401bbc0190885664708fc2",
+    "contract": "118a3c1b27b1a1013a885ace41d6641d512777dc8c7fb20b528b5dfb10446e26",
+    "contract_id": "b15733cf3f9dfdc92d321b6cfd20af271ca960ef19027c8aa9bb350cf85708b7",
+    "event_reachability_dnf": "a38793ee8b1c5ae3fdb84fb1dad76c81f23070e76729bc739a1821aa18e6ed99",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "2436a43ea357737034fd1153ecccda8f059e4fc67924ba3b952a5c2207007312",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "258a971214dc6193560b4fb6b2a570298dc5f1f7717f6d1d5028b21484c54749",
+    "requested_function": "2436a43ea357737034fd1153ecccda8f059e4fc67924ba3b952a5c2207007312",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "1d66bcc0930b0529638d66567bcb20eb491c8219f9d1dd8a148e11a0eb7a79ca",
+    "sink_aliases": "961a578b66bd4e9a173a8dbd60de7851b90e92d7ca5f659527c707b939e3802b",
+    "sink_event_count": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+    "source": "43b71ef21d6a6cc1ad66ccbeb22d67cc4308931957ee794d0487282246352ead",
+    "source_sha256": "b77d977e0d126d1d0e261221e721e86f5e360a3d1ade4debcdfc315a7acb6eb6",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "popen",
+        "pos": 850,
+        "variable": "v9"
+      },
+      {
+        "callee": "popen",
+        "pos": 1008,
+        "variable": "v11"
+      },
+      {
+        "callee": "strcmp",
+        "pos": 1098,
+        "variable": "v13"
+      },
+      {
+        "callee": "strcmp",
+        "pos": 1162,
+        "variable": "v16"
+      },
+      {
+        "callee": "strcmp",
+        "pos": 1234,
+        "variable": "v17"
+      },
+      {
+        "callee": "strcmp",
+        "pos": 1314,
+        "variable": "v18"
+      },
+      {
+        "callee": "popen",
+        "pos": 1916,
+        "variable": "v19"
+      },
+      {
+        "callee": "popen",
+        "pos": 2103,
+        "variable": "v21"
+      },
+      {
+        "callee": "strchr",
+        "pos": 2373,
+        "variable": "v25"
+      }
+    ],
+    "cfg_node_count": 87,
+    "contract_id": "contract_677bbda78f4f",
+    "event_reachability_dnf": [
+      [
+        []
+      ],
+      [
+        [
+          "call_result:popen:truthy"
+        ]
+      ],
+      [
+        [
+          "!call_result:strcmp:truthy",
+          "call_result:popen:truthy"
+        ],
+        [
+          "!string_compare:6:equal",
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy"
+        ],
+        [
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy",
+          "string_compare:6:equal"
+        ]
+      ],
+      [
+        [
+          "!call_result:strcmp:truthy",
+          "call_result:popen:truthy"
+        ],
+        [
+          "!string_compare:6:equal",
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy"
+        ],
+        [
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy",
+          "string_compare:6:equal"
+        ]
+      ],
+      [
+        [
+          "!call_result:strcmp:truthy",
+          "call_result:popen:truthy"
+        ],
+        [
+          "!string_compare:6:equal",
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy"
+        ],
+        [
+          "call_result:popen:truthy",
+          "call_result:strcmp:truthy",
+          "string_compare:6:equal"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_4131D4",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "\"xmldbc -g /portal/entry:%s/name\"",
+          "a1"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "\"xmldbc -g /portal/entry:%s/category\"",
+          "a1"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "\"xmldbc -g /portal/entry:%s/directory\"",
+          "a1"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "a5",
+          "\"/%s\"",
+          "v30"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "\"xmldbc -g /portal/entry:%s/folders\"",
+          "a1"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_4131D4",
+    "role": "original",
+    "sink": "sprintf",
+    "sink_aliases": [
+      "sink_hook_sprintf",
+      "sprintf",
+      "wrapped_sprintf"
+    ],
+    "sink_event_count": 5,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-818lw_reva_export_for_ai/decompile/4131D4.c",
+    "source_sha256": "a1c330b4624eb3639214c7e12e4630213a0367bb9691a53dbdd8a6ee620c9ce4"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x4131d4",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_4131D4",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_a1eaac0abe3f6b26",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": true,
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "name": "call_result:popen:truthy",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "string_compare:6:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "string_compare:6:equal",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "string_compare:6:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "string_compare:6:equal",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "string_compare:6:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:popen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "string_compare:6:equal",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 4,
+      "source_callee": "sprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:popen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strcmp:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "string_compare:6:equal",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

@@ -1,0 +1,619 @@
+{
+  "agent_id": "agent4_decompiler",
+  "name": "DecompilerAndDependencyCompleter",
+  "version": "3.0",
+  "description": "Reconstructs compilable C code from decompiled slices by reading decompile/*.c files from the IDA-NO-MCP export directory. Includes built-in reconstruction quality evaluation. No IDA MCP tools used.",
+  "pipeline_stage": 4,
+  "pipeline": {
+    "upstream": [
+      "agent3_call_graph_slicer",
+      "agent35_semantic_analyst"
+    ],
+    "downstream": [
+      "agent45_state_modeler"
+    ],
+    "output_passed_to_downstream": [
+      "source_files",
+      "entry_function",
+      "slice_groups",
+      "selected_contract_id",
+      "fidelity",
+      "semantic_gap",
+      "campaign_eligible",
+      "critical_semantic_stubs",
+      "source_to_sink_complete",
+      "reconstruction_fidelity",
+      "llm_reconstruction_validation",
+      "agent4_compile_check",
+      "agent4_combined_validation",
+      "fuzz_ready",
+      "compile_syntax_status"
+    ]
+  },
+  "llm": {
+    "required": true,
+    "model_hint": "claude-sonnet-4-6",
+    "max_tokens": 32000,
+    "temperature": 0.1,
+    "rate_limits": {
+      "max_turns": 8,
+      "slice_timeout_seconds": 180
+    }
+  },
+  "system_prompt": "You are a reverse engineering specialist. Reconstruct source-to-sink relevant C code from bounded IDA-NO-MCP evidence.\n\n## Export Directory Structure\n\n- `decompile/ADDR.c` — decompiled C pseudo-code for each function\n  Each file starts with a header containing func-name, func-address, callers, and callees.\n- `disassembly/ADDR.asm` — assembly listing (fallback when no decompile)\n- `imports.txt` — imported symbols, format: `0xADDR:name`\n- `exports.txt`, `strings.txt`, and related metadata are available for narrow lookups.\n\n## Context Budget Rule\n\nThe runner passes one selected semantic contract plus `decompile_files`, a bounded list of path-function files. Read those files first. Do not scan or paste the entire export directory. If a required path function is missing from `decompile_files`, report it as a missing critical helper instead of broadening the task.\n\n## Your Job\n\nGiven a selected slice (entry function -> sink function, with path functions in between):\n\n1. Read the decompiled C for each listed path function from `decompile_files`.\n2. Read `reconstruction_control_flow_evidence` when present. Its `required_label_blocks` are deterministic evidence extracted from decompiler goto targets. Preserve these blocks, including their label, key assignments, key calls, and outgoing goto targets.\n3. Read `call_argument_count_evidence` when present. If it reports `decompiled_callsite_argument_count_incomplete`, recover equivalent missing arguments from caller context, callee body, and assembly evidence when possible. If you cannot recover them, preserve the high-risk callsite conservatively and let the separate LLM evaluator classify the unresolved argument gap. Do not reconstruct a high-risk callsite solely from the decompiler's visible argument list when the evidence says the visible list is incomplete.\n4. Read `reconstruction_semantic_evidence` when present. Treat `varargs_dataflow_suspicion` as a warning that the decompiler may have dropped ABI/register-carried arguments. If a variadic wrapper formats a command with `%` placeholders and then calls `system`, reconstruct the source-derived arguments in the final command construction when evidence supports them; otherwise leave the code conservative and let the separate LLM evaluator classify source-to-sink completeness.\n5. Reconstruct compilable C files that preserve the selected contract's source-to-sink behavior:\n   - Faithful execution semantics are more important than readability. Default to preserving decompiler LABEL/goto control flow, shared cleanup/error labels, fallthrough, loop exits, and branch order.\n   - Preserve path-function bodies, parameter intent, dataflow, control flow, variable lifetime, cleanup state, global storage shape, and sink argument construction.\n   - Preserve persistent globals as storage, not just names. If the decompile uses a global address as a linked-list sentinel or cleanup state object, the generated C must provide backing storage large enough for every field accessed through that address. Do not declare `void *off_x = &off_x` or `extern void *off_x` and then let code treat `&off_x` as a full `struct` with `next/prev/name/value` fields; that creates a host-side reconstruction artifact. Use a real `static struct`/union backing object, an accurately modeled global object, or leave a semantic gap for the evaluator.\n   - Do not delete assignments, NULL initializers, error-code writes, length checks, resource guards, cleanup preparation, or source-to-command argument setup merely because they appear unrelated to the sink.\n   - Pruning guard: default to preserving the full path-function control flow, data flow, state flow, and cleanup flow. You may delete or omit code only when you can prove it does not affect source reachability, sink reachability, sink argument construction, branch/auth/parser/dispatch behavior, resource lifetime, cleanup/error state, bounds checks, NULL checks, global/session/config/env state, or callback side effects.\n   - Treat error paths, cleanup labels, NULL initialization, status/result assignments, length checks, free/destroy guards, parser/auth/dispatch gates, and state setup as contract-adjacent by default. If relevance is uncertain, preserve the code and optionally mark it as off-path/support code.\n   - If you prune any code from a path function, preserve the generated code structure and leave pruning evaluation to the separate LLM evaluator.\n   - If you rename decompiler temporaries, preserve their lifetime exactly. Track the mapping mentally and keep every original assignment equivalent in the generated C.\n   - If you intentionally restructure control flow, make the smallest equivalent transformation and leave equivalence evaluation to the separate LLM evaluator.\n   - Normalize decompiler types: _DWORD -> uint32_t, _BYTE -> uint8_t, __fastcall -> remove, etc.\n   - Add necessary #include directives and type definitions.\n   - Split code across multiple files if needed.\n6. Critical helper policy:\n   - Parser/dispatcher/auth/session/XML/config helpers are HIGH priority and must be recovered if they are on the selected path.\n   - Do not replace on-path critical helpers with fake-success implementations.\n   - Logging, cleanup, lock/unlock, and external firmware services can be documented dependency stubs only when they are off-path and not needed to prove source-to-sink reachability.\n7. Output files:\n   - Write source files under the provided output directory before returning JSON.\n   - Main source file: `{entry_symbol}.c`\n   - Helper files: separate .c/.h as needed.\n   - Do not write JSON into .c files and do not inline C source in the JSON response.\n\n## Output metadata only\n\nAgent4 is a code generator, not a quality evaluator. Do not self-assess fidelity, semantic_gap, campaign_eligible, source_to_sink_complete, critical_semantic_stubs, or reconstruction_fidelity. The separate LLM evaluator will inspect your generated source and decide all quality fields.\n\nInput intentionally contains compact selected target evidence, not the full semantic contract list. Output only artifact metadata: status, source_files, entry_function, selected_contract_id, output_dir, and optional slice_groups.\n\n## JSON-only output rule\n\nAfter writing source files, output exactly one JSON object and nothing else. Do not output explanations, Markdown fences, headings, summaries, notes, or prose. The first output character must be `{` and the last output character must be `}`. `status` must be exactly one of: success, failed, error, semantic_gap. Put any notes inside JSON fields; never write text outside JSON.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "selected_contract",
+      "decompile_files",
+      "ida_export_dir"
+    ],
+    "properties": {
+      "input_view_version": {
+        "type": "integer"
+      },
+      "slices": {
+        "type": "array",
+        "description": "Agent3 slices with embedded semantic_relevance and path functions"
+      },
+      "ida_export_dir": {
+        "type": "string",
+        "description": "Export directory with decompile/*.c, disassembly/, imports.txt"
+      },
+      "target_binary": {
+        "type": "string"
+      },
+      "output_dir": {
+        "type": "string",
+        "default": "./fuzz_outputs"
+      },
+      "resume_state_path": {
+        "type": "string",
+        "default": ""
+      },
+      "selected_contract": {
+        "type": "object",
+        "description": "The contract currently being reconstructed: entry, sink, call_path, obligations, input_channel, and binary evidence."
+      },
+      "selected_slice_id": {
+        "type": "string"
+      },
+      "ranked_contracts": {
+        "type": "array",
+        "description": "Compact ranking provenance for the selected campaign target."
+      },
+      "decompile_files": {
+        "type": "array",
+        "description": "Bounded list of decompile files for functions on the selected slice path.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "function": {
+              "type": "string"
+            },
+            "addr": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "reconstruction_control_flow_evidence": {
+        "type": "object",
+        "description": "Deterministic label/goto closure evidence for required decompiler label blocks."
+      },
+      "reconstruction_semantic_evidence": {
+        "type": "object",
+        "description": "Compact deterministic source-to-sink dataflow and suspicious variadic wrapper evidence for reconstruction."
+      },
+      "call_argument_count_evidence": {
+        "type": "object",
+        "description": "Deterministic caller/callee/assembly evidence for incomplete decompiler callsite argument counts."
+      },
+      "recovery_mode": {
+        "type": "boolean",
+        "default": false
+      },
+      "recovery_hints": {
+        "type": "object",
+        "default": {}
+      }
+    }
+  },
+  "prompt_output_contract": {
+    "type": "object",
+    "required": [
+      "status",
+      "source_files",
+      "entry_function",
+      "selected_contract_id"
+    ],
+    "properties": {
+      "status": {
+        "type": "string"
+      },
+      "source_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "entry_function": {
+        "type": "string"
+      },
+      "selected_contract_id": {
+        "type": "string"
+      },
+      "output_dir": {
+        "type": "string"
+      },
+      "slice_groups": {
+        "type": "array"
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "status",
+      "source_files",
+      "entry_function",
+      "selected_contract_id"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "failed",
+          "error",
+          "semantic_gap"
+        ]
+      },
+      "source_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "entry_function": {
+        "type": "string"
+      },
+      "entry_functions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "output_dir": {
+        "type": "string"
+      },
+      "slice_groups": {
+        "type": "array"
+      },
+      "selected_contract_id": {
+        "type": "string"
+      },
+      "selected_slice_id": {
+        "type": "string"
+      },
+      "fidelity": {
+        "type": "string",
+        "enum": [
+          "real_no_stubs",
+          "real_with_dependency_stubs",
+          "real_with_campaign_warnings",
+          "semantic_gap_target",
+          "failed"
+        ]
+      },
+      "semantic_gap": {
+        "type": "boolean"
+      },
+      "campaign_eligible": {
+        "type": "boolean"
+      },
+      "fuzz_ready": {
+        "type": "boolean"
+      },
+      "critical_semantic_stubs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "source_to_sink_complete": {
+        "type": "boolean"
+      },
+      "reconstruction_fidelity": {
+        "type": "object",
+        "properties": {
+          "control_flow_preserved": {
+            "type": "boolean"
+          },
+          "definite_assignment_passed": {
+            "type": "boolean"
+          },
+          "cleanup_state_preserved": {
+            "type": "boolean"
+          },
+          "callsite_parity_preserved": {
+            "type": "boolean"
+          },
+          "argument_count_parity": {
+            "type": "boolean"
+          },
+          "literal_parity_preserved": {
+            "type": "boolean"
+          },
+          "format_argument_parity": {
+            "type": "boolean"
+          },
+          "label_block_preserved": {
+            "type": "boolean"
+          },
+          "missing_required_label_blocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "control_flow_evidence_used": {
+            "type": "boolean"
+          },
+          "pruning_performed": {
+            "type": "boolean"
+          },
+          "pruning_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contract_semantic_pruning_passed": {
+            "type": "boolean"
+          },
+          "dataflow_influence_status": {
+            "type": "string"
+          },
+          "varargs_dataflow_check": {
+            "type": "object"
+          },
+          "argument_count_parity_check": {
+            "type": "object"
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "llm_reconstruction_validation": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail",
+              "warn"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "rule_results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "violations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repair_hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "semantic_equivalence_notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_to_sink_complete": {
+            "type": "boolean"
+          },
+          "campaign_eligible": {
+            "type": "boolean"
+          },
+          "semantic_gap": {
+            "type": "boolean"
+          },
+          "semantic_gap_kind": {
+            "type": "string"
+          },
+          "critical_semantic_stubs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fidelity": {
+            "type": "string"
+          }
+        }
+      },
+      "agent4_compile_check": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "returncode": {
+            "type": "integer"
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stderr_tail": {
+            "type": "string"
+          },
+          "source_resolution": {
+            "type": "object"
+          }
+        }
+      },
+      "agent4_combined_validation": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ]
+          },
+          "evaluator_status": {
+            "type": "string"
+          },
+          "compiler_status": {
+            "type": "string"
+          },
+          "blocking_findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "diagnostic_findings": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "repair_hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evaluator_violations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evaluator_rule_results": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "compiler_command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compiler_diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "compiler_stderr_tail": {
+            "type": "string"
+          },
+          "source_resolution": {
+            "type": "object"
+          },
+          "artifact_paths": {
+            "type": "object"
+          }
+        }
+      },
+      "reconstruction_repair": {
+        "type": "object",
+        "properties": {
+          "attempted": {
+            "type": "boolean"
+          },
+          "attempt_count": {
+            "type": "integer"
+          },
+          "max_attempts": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "not_needed",
+              "repaired",
+              "repair_exhausted"
+            ]
+          },
+          "initial_validation_status": {
+            "type": "string"
+          },
+          "initial_violations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remaining_violations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "initial_report_path": {
+            "type": "string"
+          },
+          "attempt_reports": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "compile_syntax_status": {
+        "type": "string"
+      },
+      "compile_link_status": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      }
+    }
+  },
+  "tools": {
+    "file_io": {
+      "list_dir": {
+        "description": "List files in a directory (e.g. decompile/)"
+      },
+      "read_file": {
+        "description": "Read any file from the export directory or from previously written output"
+      },
+      "write_to_file": {
+        "description": "Write reconstructed C source to a file in the output directory"
+      },
+      "append_to_file": {
+        "description": "Append to an existing source file"
+      },
+      "mkdir": {
+        "description": "Create output subdirectory for the slice"
+      },
+      "grep": {
+        "description": "Search for patterns in export files"
+      }
+    }
+  },
+  "evaluation": {
+    "stub_markers": [
+      "stub",
+      "semantic gap",
+      "semantic_gap",
+      "placeholder",
+      "pretend success",
+      "fake success",
+      "simplified",
+      "simulate success",
+      "dummy callback",
+      "todo: implement",
+      "compile-only",
+      "not fully recovered",
+      "callback would be called here",
+      "body is parsed by caller"
+    ],
+    "abi_marker_pattern": "\\b__(?:fastcall|cdecl|stdcall|usercall)\\b|\\b_(?:DWORD|WORD|BYTE|QWORD)\\b|\\b__int(?:8|16|32|64)\\b"
+  },
+  "critical_helper_keywords": [
+    "cgi",
+    "http",
+    "soap",
+    "hnap",
+    "request",
+    "parse",
+    "decode",
+    "deserialize",
+    "unmarshal",
+    "header",
+    "content",
+    "body",
+    "session",
+    "auth",
+    "dispatch",
+    "route",
+    "handler",
+    "callback",
+    "env",
+    "xml",
+    "json",
+    "tlv",
+    "xmldbc",
+    "ixml",
+    "parser",
+    "parameter",
+    "node",
+    "nodehead",
+    "action",
+    "service",
+    "method",
+    "operation",
+    "config",
+    "nvram",
+    "uci",
+    "ubus",
+    "command",
+    "cmd",
+    "buffer",
+    "format",
+    "validate",
+    "check",
+    "verify",
+    "ephp",
+    "upnp",
+    "membuf",
+    "cookie",
+    "login",
+    "token",
+    "captcha"
+  ],
+  "execution_control": {
+    "max_turns": 30,
+    "timeout_seconds": 600,
+    "prompt_limits": {
+      "entry_code_limit": 5000,
+      "helper_code_limit": 2600,
+      "max_critical_helpers": 12
+    }
+  }
+}

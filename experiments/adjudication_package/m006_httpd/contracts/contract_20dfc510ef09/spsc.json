@@ -1,0 +1,162 @@
+{
+  "artifact_digests": {
+    "aliases": "48403072fe69b8e03fc16304cad2e5893678c16f819d17eea19072e2ccbc66a9",
+    "binary": "7d9a039cc8ef86ff45c3394ab60be0263ddf2e768dfea931401048f858a5a603",
+    "cfg_node_count": "8722616204217eddb39e7df969e0698aed8e599ba62ed2de1ce49b03ade0fede",
+    "contract": "9415b082c0ec36a75e5ef9c7d8bb3b680c4e5d7c96e7ac28f23aaa6d2f71d918",
+    "contract_id": "b8c69b7e0907f4f4183e7401d35020f1b7f74a20996a2dd6593e68891d8d0d49",
+    "event_reachability_dnf": "cfe829d6118fc38a1c9d10254bc5714d49a327871ec31debf402e834fe986db0",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "a55a9c2ec25582c37516f587b845b3e0cad6118fa3df2b1a915db00c4e620212",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "013045f6ec7958aa2f1a409d44861d0937d756772bb278933d6b72bae04ee60f",
+    "requested_function": "a55a9c2ec25582c37516f587b845b3e0cad6118fa3df2b1a915db00c4e620212",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "adf4d08687e2c0a5730c92f38562113de63ec096369f34730ee8f004614d9314",
+    "sink_aliases": "95ca991d0c53054dd2aa1f9e2ca6e5c90765e032b497b85d955513f654d21bec",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "cc7f8814c286d2377dc05575fcac9320028eee28fca52941374b164b9daa78a3",
+    "source_sha256": "ccd2e5e0988101f3716e52947e681d7ad26a2530b0fa040d951de87942c5b2d7",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "fgets",
+        "pos": 765,
+        "variable": "v4"
+      },
+      {
+        "callee": "strpbrk",
+        "pos": 1319,
+        "variable": "v12"
+      },
+      {
+        "callee": "strcmp",
+        "pos": 1443,
+        "variable": "v14"
+      }
+    ],
+    "cfg_node_count": 72,
+    "contract_id": "contract_20dfc510ef09",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:fgets:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "proc_gen_fmt",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 4,
+        "callee": "fprintf",
+        "identity": "fprintf",
+        "pos": 0,
+        "raw_args": [
+          "stderr",
+          "\"warning: %s does not contain required field %s\\n\"",
+          "a1",
+          "v6"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "proc_gen_fmt",
+    "role": "original",
+    "sink": "fprintf",
+    "sink_aliases": [
+      "fprintf",
+      "sink_hook_fprintf",
+      "wrapped_fprintf"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/429EA8.c",
+    "source_sha256": "1896d2f112489a9dc122db446f82b5a2e42541740bc263cccf517612bfd14d94"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x429ea8",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "proc_gen_fmt",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_d89f86c27e71d1d7",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:fgets:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "fprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "fprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fgets:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

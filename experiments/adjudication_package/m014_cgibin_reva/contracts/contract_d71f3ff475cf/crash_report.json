@@ -1,0 +1,139 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/seeds",
+    "-max_total_time=10800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": -6,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_stack-buffer-overflow",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 1.9453923469409347,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 1.9453923469409347,
+  "expected_runtime_seconds": 10800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/crashes/crash-badbc47016d713e1c43cbf143fbe6b4c6e5f6a14"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/crashes/crash-badbc47016d713e1c43cbf143fbe6b4c6e5f6a14"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "not_non_memory_campaign",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "iler/weblogin_log_fuzzer+0x3e6c4) (BuildId: 1d1050a788fd079761974852d90f993b23e75f5e)\n    #7 0x565a2027 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x2b027) (BuildId: 1d1050a788fd079761974852d90f993b23e75f5e)\n    #8 0x565cd81b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x5681b) (BuildId: 1d1050a788fd079761974852d90f993b23e75f5e)\n    #9 0xf7934f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #10 0xf7935097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #11 0x565969f6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x1f9f6) (BuildId: 1d1050a788fd079761974852d90f993b23e75f5e)\n\nAddress 0xf63c07b8 is located in stack of thread T0 at offset 56 in frame\n    #0 0x566b9d47 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:22\n\n  This frame has 1 object(s):\n    [16, 56) 's' (line 23) <== Memory access at offset 56 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/002_strcpy.c:19:17 in strcpy\nShadow bytes around the buggy address:\n  0xf63c0500: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf63c0580: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf63c0600: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf63c0680: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf63c0700: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n=>0xf63c0780: f1 f1 00 00 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 f3\n  0xf63c0800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf63c0880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf63c0900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf63c0980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf63c0a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==899789==ABORTING\nMS: 1 CopyPart-; base unit: 0a6b8d11259d70104da847dc4d34a8cc2c9f1108\n0x79,0x2a,0xff,0xff,0x3a,0x3a,0x66,0x66,0x66,0x66,0x3a,0xdd,0x79,0x79,0x2a,0xff,0xff,0x3a,0x3a,0x66,0x66,0x66,0x66,0x3a,0xdd,0x79,0x2a,0xff,0xff,0x3a,0x3a,0x66,0x66,0x2a,0xff,0xff,0x3a,0x3a,0x66,0x66,0x66,0x66,0x3a,0xdd,\ny*\\377\\377::ffff:\\335yy*\\377\\377::ffff:\\335y*\\377\\377::ff*\\377\\377::ffff:\\335\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/crashes/crash-badbc47016d713e1c43cbf143fbe6b4c6e5f6a14\nBase64: eSr//zo6ZmZmZjrdeXkq//86OmZmZmY63Xkq//86OmZmKv//OjpmZmZmOt0=\n",
+  "stdout_tail": "",
+  "contract_id": "contract_d71f3ff475cf",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {},
+  "vulnerability_evidence": {
+    "contract_id": "contract_d71f3ff475cf",
+    "primary_class": "memory_corruption",
+    "classes": [
+      "memory_corruption"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control"
+    ],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "stack-buffer-overflow on address 0xf63c07b8 at pc 0x566ba50b bp 0xfffd7ce8 sp 0xfffd7ce0",
+    "firmware_stack_frames": [
+      "INFO:       10 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/seeds",
+      "#12\tINITED cov: 9 ft: 11 corp: 2/16b exec/s: 0 rss: 885Mb",
+      "#13\tNEW    cov: 9 ft: 12 corp: 3/23b lim: 8 exec/s: 0 rss: 885Mb L: 7/8 MS: 1 EraseBytes-",
+      "#20\tNEW    cov: 10 ft: 13 corp: 4/26b lim: 8 exec/s: 0 rss: 885Mb L: 3/8 MS: 2 ChangeBit-CrossOver-",
+      "#26\tREDUCE cov: 10 ft: 13 corp: 4/25b lim: 8 exec/s: 0 rss: 885Mb L: 6/8 MS: 1 EraseBytes-",
+      "#43\tNEW    cov: 11 ft: 14 corp: 5/33b lim: 8 exec/s: 0 rss: 885Mb L: 8/8 MS: 2 ChangeBit-CMP- DE: \"\\377\\377\\377\\377\"-",
+      "#46\tNEW    cov: 12 ft: 15 corp: 6/39b lim: 8 exec/s: 0 rss: 885Mb L: 6/8 MS: 3 EraseBytes-ChangeBit-CrossOver-",
+      "#78\tREDUCE cov: 12 ft: 15 corp: 6/37b lim: 8 exec/s: 0 rss: 885Mb L: 6/8 MS: 2 ShuffleBytes-CrossOver-",
+      "#114\tREDUCE cov: 12 ft: 15 corp: 6/36b lim: 8 exec/s: 0 rss: 885Mb L: 2/8 MS: 1 EraseBytes-",
+      "#119\tREDUCE cov: 12 ft: 15 corp: 6/35b lim: 8 exec/s: 0 rss: 885Mb L: 1/8 MS: 5 ChangeByte-ShuffleBytes-ChangeByte-ChangeByte-EraseBytes-",
+      "#123\tREDUCE cov: 12 ft: 15 corp: 6/34b lim: 8 exec/s: 0 rss: 885Mb L: 5/8 MS: 4 ShuffleBytes-ChangeByte-InsertByte-EraseBytes-",
+      "#172\tREDUCE cov: 12 ft: 15 corp: 6/32b lim: 8 exec/s: 0 rss: 885Mb L: 4/8 MS: 4 ShuffleBytes-CopyPart-CrossOver-EraseBytes-",
+      "#242\tREDUCE cov: 12 ft: 15 corp: 6/29b lim: 8 exec/s: 0 rss: 885Mb L: 5/8 MS: 5 CrossOver-CrossOver-EraseBytes-CopyPart-PersAutoDict- DE: \"\\377\\377\\377\\377\"-",
+      "#455\tREDUCE cov: 12 ft: 15 corp: 6/28b lim: 8 exec/s: 0 rss: 885Mb L: 4/8 MS: 3 ChangeBit-CopyPart-EraseBytes-",
+      "#574\tREDUCE cov: 12 ft: 15 corp: 6/27b lim: 8 exec/s: 0 rss: 885Mb L: 4/8 MS: 4 ShuffleBytes-ChangeByte-CrossOver-EraseBytes-",
+      "#1230\tREDUCE cov: 12 ft: 15 corp: 6/26b lim: 14 exec/s: 0 rss: 885Mb L: 5/8 MS: 1 EraseBytes-",
+      "#1542\tREDUCE cov: 12 ft: 15 corp: 6/25b lim: 17 exec/s: 0 rss: 885Mb L: 4/8 MS: 2 CopyPart-EraseBytes-",
+      "#5744\tNEW    cov: 13 ft: 16 corp: 7/83b lim: 58 exec/s: 0 rss: 885Mb L: 58/58 MS: 2 InsertRepeatedBytes-ChangeBinInt-",
+      "#5808\tREDUCE cov: 13 ft: 16 corp: 7/61b lim: 58 exec/s: 0 rss: 885Mb L: 36/36 MS: 4 CopyPart-ChangeBinInt-ChangeBit-EraseBytes-",
+      "#5974\tREDUCE cov: 13 ft: 16 corp: 7/50b lim: 58 exec/s: 0 rss: 885Mb L: 25/25 MS: 1 EraseBytes-",
+      "NEW_FUNC[1/1]: 0x566ba328 in strcpy /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/002_strcpy.c:16",
+      "#6385\tREDUCE cov: 27 ft: 30 corp: 8/61b lim: 58 exec/s: 0 rss: 885Mb L: 11/25 MS: 1 CMP- DE: \"::ffff:\"-",
+      "#6751\tNEW    cov: 27 ft: 31 corp: 9/73b lim: 58 exec/s: 0 rss: 885Mb L: 12/25 MS: 1 InsertByte-",
+      "#6922\tNEW    cov: 27 ft: 36 corp: 10/97b lim: 58 exec/s: 0 rss: 885Mb L: 24/25 MS: 1 CrossOver-",
+      "#6933\tNEW    cov: 27 ft: 41 corp: 11/134b lim: 58 exec/s: 0 rss: 885Mb L: 37/37 MS: 1 CrossOver-",
+      "#6940\tREDUCE cov: 27 ft: 41 corp: 11/123b lim: 58 exec/s: 0 rss: 885Mb L: 14/37 MS: 2 ShuffleBytes-EraseBytes-",
+      "#6947\tREDUCE cov: 27 ft: 41 corp: 11/119b lim: 58 exec/s: 0 rss: 885Mb L: 33/33 MS: 2 InsertByte-EraseBytes-",
+      "#7171\tREDUCE cov: 27 ft: 41 corp: 11/114b lim: 58 exec/s: 0 rss: 885Mb L: 9/33 MS: 4 InsertRepeatedBytes-EraseBytes-PersAutoDict-EraseBytes- DE: \"\\377\\377\\377\\377\"-",
+      "WRITE of size 1 at 0xf63c07b8 thread T0",
+      "#0 0x566ba50a in strcpy /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/002_strcpy.c:19:17",
+      "#1 0x566b9e67 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:30:7",
+      "#3 0x565b37ff in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x3c7ff) (BuildId: 1d1050a788fd079761974852d90f993b23e75f5e)"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  }
+}

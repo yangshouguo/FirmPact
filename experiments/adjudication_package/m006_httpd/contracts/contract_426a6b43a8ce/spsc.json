@@ -1,0 +1,219 @@
+{
+  "artifact_digests": {
+    "aliases": "3b387a8017343118b64a57ef4b5190cc2814f06d3444182dfbce6b83386483e4",
+    "binary": "71287847defa2206319789d68f5ca900bbae77dd4071836bc9ead287f459ed4a",
+    "cfg_node_count": "2fca346db656187102ce806ac732e06a62df0dbb2829e511a770556d398e1a6e",
+    "contract": "31b7c3bd9226f6290c30a51a129b1e92c7a44aa08394b2a8ab86083b32aaa0e8",
+    "contract_id": "81d0015cd83ab633d7900cf9f0b9551df3bbee6e5e3263232e8f76b003d6d46c",
+    "event_reachability_dnf": "e7c3826eeb383f7cd9804c91e3c644179ef3e71953cd2b18125eab341876e40e",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "ccbcdbbd76ad7aa49aa62525e24aa94f83cb935e7aebea110bb84847d4945ce0",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "22693890f12ba0ef8feb5750b45fe6d0d294340e0164f0bb2ab836e3273d92c9",
+    "requested_function": "ccbcdbbd76ad7aa49aa62525e24aa94f83cb935e7aebea110bb84847d4945ce0",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "033a0f5ebc004d3c12c5fe499abda34a52e3f3084f9ca59ab579d2756c4868cc",
+    "sink_aliases": "6d20ef67bed6ee33f023eb5f5ec892b09d0925e90f6ab10414ceec248f99aba2",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "622e83cb22ea7e452b60d8e01ea2607f632b817b8128b5e036d953cc5ddc5996",
+    "source_sha256": "0ee0e0d3f720238bb7e89ceb22acd8c4db04e2f42ac0a42a46d579f04981f309",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "fopen",
+        "pos": 735,
+        "variable": "v8"
+      },
+      {
+        "callee": "fgets",
+        "pos": 844,
+        "variable": "v10"
+      },
+      {
+        "callee": "strstr",
+        "pos": 976,
+        "variable": "v11"
+      },
+      {
+        "callee": "strstr",
+        "pos": 1107,
+        "variable": "v12"
+      },
+      {
+        "callee": "fgets",
+        "pos": 1508,
+        "variable": "v10"
+      },
+      {
+        "callee": "strstr",
+        "pos": 1601,
+        "variable": "v11"
+      }
+    ],
+    "cfg_node_count": 54,
+    "contract_id": "contract_426a6b43a8ce",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:strlen:truthy",
+          "call_result:fgets:truthy",
+          "call_result:fopen:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "read_ipv6addr",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a3",
+          "\",\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "read_ipv6addr",
+    "role": "original",
+    "sink": "strcat",
+    "sink_aliases": [
+      "sink_hook_strcat",
+      "strcat",
+      "wrapped_strcat"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/42AD30.c",
+    "source_sha256": "5dd8b5e6da78a325c4c328f6d5f1a5f84289934b216bdf3780ebefd163932f0b"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x42ad30",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "read_ipv6addr",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_881174749e7a9913",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "arg": {
+              "name": "call_result:strlen:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:fgets:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:fopen:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:strstr:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcat"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fgets:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strlen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strstr:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

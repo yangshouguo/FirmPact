@@ -1,0 +1,5 @@
+gpt-4o-mini: prompt 0.15/1M; completion 0.6/1M
+claude-opus-4-20250514: prompt 15/1M; completion 75/1M
+deepseek-r1: prompt 0.55/1M; completion 2.2/1M
+deepseek-R3: prompt 0.27/1M; completion 1.08/1M
+o1-mini: prompt 3/1M; completion 12/1M

@@ -1,0 +1,1 @@
+{"contract_id":"contract_55fc9e8ba8da","vulnerability_class":"path_traversal","sink":"fopen","original_sink":"fopen","path_sample":"/var/session/sesscfg","sink_invoked":true,"contains_fuzz_bytes":false,"input_influence_status":"not_observed","side_effect_blocked":true,"input_digest":"739d0383","observation_source":"runtime_hook","observation_hash":"9ada015b"}

@@ -1,0 +1,62 @@
+{
+  "agent_id": "agent8_fuzzer_runner",
+  "name": "FuzzerRunnerAndMonitor",
+  "version": "2.0",
+  "description": "Runs the compiled fuzzer binary with seed corpus and firmware_state_model_path, collects crashes, generates coverage summaries, state runtime reports, and crash reports. Fully deterministic — spawns subprocesses and parses output.",
+  "pipeline_stage": 8,
+  "pipeline": {
+    "upstream": ["agent6_compiler", "agent7_seed_generator"],
+    "downstream": [],
+    "final_stage": true
+  },
+  "llm": { "required": false },
+  "input_schema": {
+    "type": "object",
+    "required": ["binary_path", "seed_dir"],
+    "properties": {
+      "binary_path": { "type": "string", "description": "Path to compiled fuzzer binary (from Agent6)" },
+      "seed_dir": { "type": "string", "description": "Path to seed corpus directory (from Agent7)" },
+      "output_dir": { "type": "string", "default": "." },
+      "firmware_state_model": { "type": "object", "description": "Legacy inline model accepted for resume compatibility; new runs should prefer firmware_state_model_path." },
+      "firmware_state_model_path": { "type": "string", "description": "Preferred state model artifact path." },
+      "campaign_eligible": { "type": "boolean", "default": false },
+      "max_total_time": { "type": "integer", "default": 21600 },
+      "max_parallel": { "type": "integer", "default": 4 },
+      "continue_on_crash": { "type": "boolean", "default": true },
+      "max_crashes": { "type": "integer", "default": 50 },
+      "detect_leaks": { "type": "boolean", "default": false },
+      "run_tasks": { "type": "array", "items": { "type": "object" }, "default": [] }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "run_status"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "run_status": { "type": "string", "enum": ["completed", "crash_found", "early_crash_exit", "oom_found", "harness_artifact", "timeout", "failed"] },
+      "failure_kind": { "type": "string" },
+      "failure_subtype": { "type": "string", "description": "Detailed failure classification. Includes command_injection, path_traversal, ssrf, config_tampering, format_string, memory_corruption, asan_heap_buffer_overflow, asan_stack_buffer_overflow, asan_use_after_free, harness_artifact, harness_resource_artifact, reconstruction_artifact_suspected, etc." },
+      "diagnostic_confidence": { "type": "string" },
+      "diagnostic_evidence": { "type": "array", "items": { "type": "string" } },
+      "error": { "type": "string" },
+      "crash_report": { "type": "string" },
+      "coverage_summary": { "type": "string" },
+      "crash_dir": { "type": "string" },
+      "state_runtime_report": { "type": "string" },
+      "sink_observation_report": { "type": "string" },
+      "sink_observation_summary": { "type": "object" },
+      "vulnerability_evidence": { "type": "object" },
+      "artifact_summary": { "type": "object" },
+      "crash_artifacts": { "type": "array", "items": { "type": "string" } },
+      "oom_artifacts": { "type": "array", "items": { "type": "string" } },
+      "timeout_artifacts": { "type": "array", "items": { "type": "string" } },
+      "task_results": { "type": "array" }
+    }
+  },
+  "execution_control": {
+    "default_max_total_time": 21600,
+    "default_max_parallel": 4,
+    "default_max_crashes": 50,
+    "default_continue_on_crash": true
+  }
+}

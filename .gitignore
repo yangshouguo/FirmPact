@@ -1,0 +1,10 @@
+# Large regenerable artifacts intentionally excluded from the public artifact
+experiments/**/export_for_ai/
+experiments/**/target_binary/
+**/fuzz_*
+*.bin
+*.zip
+*.ZIP
+__pycache__/
+*.pyc
+proj.conf

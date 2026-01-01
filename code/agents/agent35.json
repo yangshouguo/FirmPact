@@ -1,0 +1,89 @@
+{
+  "agent_id": "agent35_semantic_analyst",
+  "name": "SemanticContractAnalyst",
+  "version": "1.0",
+  "description": "LLM semantic analyst that enriches deterministic BFS slices and ranks candidate contracts by evidence-backed vulnerability likelihood. It never creates or deletes BFS paths.",
+  "pipeline_stage": 3.5,
+  "pipeline": {
+    "upstream": ["agent3_call_graph_slicer"],
+    "downstream": ["agent4_decompiler"],
+    "output_passed_to_downstream": ["semantic_enrichments", "candidate_rankings", "top_k_contract_ids", "semantic_enrichment_summary"]
+  },
+  "llm": {
+    "required": true,
+    "model_hint": "claude-sonnet-4-6",
+    "max_tokens": 8192,
+    "temperature": 0.1
+  },
+  "system_prompt": "You are a firmware semantic analyst. You receive deterministic BFS entry-to-sink slices and bounded binary/decompile evidence. Your job is to enrich each existing semantic contract and rank candidate contracts by vulnerability likelihood. Do not invent new BFS paths. Do not delete paths. Do not modify required_call_edges. Do not claim a confirmed vulnerability. Only provide evidence-backed semantic annotations and candidate prioritization for supplied contract IDs.\n\nFor each candidate, analyze path functions and evidence snippets to identify parser, auth/session, dispatcher, state helper, sink argument builder, runtime cleanup, and unknown roles. Infer input-to-sink dependency hypotheses only when supported by evidence. Infer firmware state dependencies such as environment variables, firmware paths, config keys, auth/session assumptions, and reset needs. Record indirect dispatch hints and suggested edges only as untrusted hints with evidence.\n\nAlso output candidate_rankings. Rank by evidence-backed likelihood that fuzz input can influence a security-relevant sink or security state on a reachable firmware path. Consider: entry reachability, sink vulnerability class and impact, input-channel compatibility, input-to-sink/control-state dependency, required state fixtures, semantic drift risk, and missing evidence. Each ranking item must include contract_id, rank, vulnerability_likelihood high/medium/low, numeric score 0-100, primary_reason, positive_evidence, negative_evidence, missing_evidence, and recommended_for_reconstruction. Use high only when there is concrete evidence of external input reaching or plausibly controlling the sink/security state. Use low when evidence is mostly syntactic or key dependencies are missing.\n\nEvery claim must include a concise evidence string naming a function, variable, path, string, or code phrase from the provided bundle. If evidence is weak, use confidence low, risk flags, and missing_evidence instead of upgrading obligations.\n\nReturn ONLY valid JSON.",
+  "input_schema": {
+    "type": "object",
+    "required": ["analysis_candidates"],
+    "properties": {
+      "input_view_version": { "type": "integer" },
+      "analysis_candidates": {
+        "type": "array",
+        "items": { "type": "object" },
+        "description": "Bounded candidate contracts with BFS slice, compact contract, and evidence snippets."
+      },
+      "candidate_summary": { "type": "object" },
+      "artifact_refs": { "type": "object" },
+      "semantic_analysis_mode": { "type": "string" },
+      "semantic_analysis_budget": { "type": "integer" },
+      "ida_export_dir": { "type": "string" },
+      "target_binary": { "type": "string" },
+      "output_dir": { "type": "string" }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "semantic_enrichments"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "skipped", "failed", "error"] },
+      "semantic_enrichments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["contract_id"],
+          "properties": {
+            "contract_id": { "type": "string" },
+            "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+            "function_roles": { "type": "array", "items": { "type": "object" } },
+            "semantic_obligations_patch": { "type": "array", "items": { "type": "object" } },
+            "input_dependency_hypothesis": { "type": "object" },
+            "state_dependencies": { "type": "object" },
+            "dispatch_hints": { "type": "array", "items": { "type": "object" } },
+            "suggested_edges": { "type": "array", "items": { "type": "object" } },
+            "risk_flags": { "type": "array", "items": { "type": "string" } },
+            "evidence": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      },
+      "candidate_rankings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["contract_id"],
+          "properties": {
+            "rank": { "type": "integer" },
+            "contract_id": { "type": "string" },
+            "vulnerability_likelihood": { "type": "string", "enum": ["high", "medium", "low"] },
+            "score": { "type": "integer" },
+            "primary_reason": { "type": "string" },
+            "positive_evidence": { "type": "array", "items": { "type": "string" } },
+            "negative_evidence": { "type": "array", "items": { "type": "string" } },
+            "missing_evidence": { "type": "array", "items": { "type": "string" } },
+            "recommended_for_reconstruction": { "type": "boolean" }
+          }
+        }
+      },
+      "top_k_contract_ids": { "type": "array", "items": { "type": "string" } },
+      "semantic_enrichment_summary": { "type": "object" },
+      "error": { "type": "string" }
+    }
+  },
+  "execution_control": {
+    "max_turns": 3,
+    "timeout_seconds": 300
+  }
+}

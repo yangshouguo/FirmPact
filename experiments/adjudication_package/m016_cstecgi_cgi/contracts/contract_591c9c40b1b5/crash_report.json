@@ -1,0 +1,291 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/seeds",
+    "-max_total_time=600",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/crashes/",
+    "-rss_limit_mb=2048",
+    "-malloc_limit_mb=2048",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": 71,
+  "run_status": "harness_artifact",
+  "failure_kind": "harness_resource_artifact",
+  "failure_subtype": "environment_mutation_oom",
+  "diagnostic_confidence": "high",
+  "diagnostic_evidence": [
+    "oom artifact present",
+    "libFuzzer out-of-memory summary",
+    "stack/output contains setenv",
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "Harness OOM is consistent with persistent environment mutation; regenerate with the fixed-buffer environment shim.",
+  "elapsed_seconds": 1.0270124670059886,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 1.0270124670059886,
+  "expected_runtime_seconds": 600,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "rejected",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [],
+  "crash_artifacts": [],
+  "oom_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [
+    "oom-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "cleaned_fuzzer_artifact_count": 1,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "not_non_memory_campaign",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 0,
+    "oom_count": 1,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_05/agent7_fuzzer_generator/integration_sources/000_sub_402494.c:291:3\n    #3 0x566e93d9 in sub_402494 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_05/agent7_fuzzer_generator/integration_sources/000_sub_402494.c:92:9\n    #4 0x566e8f83 in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_05/agent7_fuzzer_generator/sub_402494_fuzzer.c:66:3\n    #5 0x565e27ff in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x3d7ff) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #6 0x565e1d6c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x3cd6c) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #7 0x565e38ac in fuzzer::Fuzzer::MutateAndTestOne() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x3e8ac) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #8 0x565e46c4 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x3f6c4) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #9 0x565d1027 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x2c027) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #10 0x565fc81b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x5781b) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #11 0xf795af5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n\n2623228 byte(s) (7%) in 1 allocation(s)\n    #0 0x5669ee01 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0xf9e01) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #1 0xf7d9f6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)\n    #2 0x565d048d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x2b48d) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #3 0x565fc81b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_06/agent8_compiler/sub_402494_fuzzer+0x5781b) (BuildId: 181b269e1466a817c4d46539e5235e2e287c0895)\n    #4 0xf795af5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n\nMS: 5 InsertRepeatedBytes-CMP-CMP-ShuffleBytes-PersAutoDict- DE: \"\\000\\000\\000\\000\\000\\000\\000\\000\"-\"\\000\\000\\000\\000\\000\\000\\000\\000\"-\"\\366*\\226\\206\"-; base unit: 2d84defb0f136efa06ed059b46f679eb74e35371\n\n\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709\nBase64: \nSUMMARY: libFuzzer: out-of-memory\n",
+  "stdout_tail": ",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n{\"enable\":\"\",\"server\":\"\",\"port\":\"\",\"password\":\"\",\"encryption\":\"\",\"timeout\":\"\",\"udpFlag\":\"\"}\n",
+  "contract_id": "contract_591c9c40b1b5",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {},
+  "vulnerability_evidence": {
+    "contract_id": "contract_591c9c40b1b5",
+    "primary_class": "information_leak",
+    "classes": [
+      "information_leak"
+    ],
+    "evidence_status": "rejected",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sensitive_source",
+      "output_sample",
+      "real_firmware_replay"
+    ],
+    "artifact_rejection_reason": "missing required runtime observations",
+    "sanitizer_report": false,
+    "sanitizer": "",
+    "sanitizer_error": "",
+    "firmware_stack_frames": [],
+    "harness_artifact_excluded": true,
+    "reproducible": false
+  },
+  "seed_triage": {
+    "enabled": true,
+    "seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/seeds",
+    "triage_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_591c9c40b1b5/seed_triage",
+    "seed_count": 18,
+    "triaged_count": 18,
+    "truncated": false,
+    "per_seed_timeout": 30,
+    "vulnerability_signal_classes": [],
+    "sanitizer_kinds": [],
+    "outcome_counts": {
+      "vulnerability_signal": 0,
+      "sanitizer_crash": 0,
+      "timeout": 0,
+      "error": 0,
+      "clean": 18
+    },
+    "results": [
+      {
+        "seed": "seed_00_empty.bin",
+        "size": 0,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_11_llm_poc_ascii_short.bin",
+        "size": 1,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_16_llm_poc_null_bytes.bin",
+        "size": 6,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_03_format_string.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_04_null_bytes.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_10_abi_stdin_probe.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_15_llm_poc_format_string.bin",
+        "size": 10,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_01_ascii_short.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_09_state_sink_command_words.bin",
+        "size": 29,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_07_shell_words.bin",
+        "size": 30,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_08_vuln_secret_markers.bin",
+        "size": 33,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_05_incremental.bin",
+        "size": 64,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_06_http_post.bin",
+        "size": 77,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_12_llm_poc_ascii_long.bin",
+        "size": 128,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_02_ascii_long.bin",
+        "size": 256,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_13_llm_poc_overflow_short.bin",
+        "size": 256,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_17_llm_poc_length_field_overflow.bin",
+        "size": 264,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_14_llm_poc_overflow_long.bin",
+        "size": 1023,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      }
+    ]
+  }
+}

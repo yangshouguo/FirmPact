@@ -1,0 +1,47 @@
+found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+#3035	REDUCE cov: 55 ft: 134 corp: 21/7745b lim: 16119 exec/s: 3035 rss: 5991Mb L: 27/4550 MS: 3 InsertByte-CMP-EraseBytes- DE: "\001\000\000\000\000\000\000\000"-
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+sh: 1: ifconfig: not found
+    #0 0x56652df1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0xf9df1) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #1 0xf7d206f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565844a6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0x2b4a6) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #3 0x565b080b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0x5780b) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #4 0xf78dbf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+11038720 byte(s) (30%) in 2695 allocation(s)
+    #0 0x56652df1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0xf9df1) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #1 0xf793230a in _IO_file_doallocate (/usr/lib32/libc.so.6+0x7c30a) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (7%) in 1 allocation(s)
+    #0 0x56652df1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0xf9df1) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #1 0xf7d206f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x5658447d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0x2b47d) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #3 0x565b080b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/phase_06/agent8_compiler/get_if_macaddr_fuzzer+0x5780b) (BuildId: d0b14dda51a6a13fcf27f7c6bde1f851f709945c)
+    #4 0xf78dbf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 5 InsertByte-ChangeBinInt-CrossOver-ChangeByte-InsertRepeatedBytes-; base unit: d7f4aeb31f62f05e72a0032cf14e3e9ec861ce5f
+0x1e,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0,
+\036\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_2e63891cbde3/crashes/oom-f318acea71624e2541d1b62ce6085e337ce76f85
+Base64: HgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+SUMMARY: libFuzzer: out-of-memory
+sh: 1: ifconfig: not found

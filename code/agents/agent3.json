@@ -1,0 +1,172 @@
+{
+  "agent_id": "agent3_call_graph_slicer",
+  "name": "CallGraphSlicer",
+  "version": "3.0",
+  "description": "Performs deterministic BFS call graph slicing, then applies coverage-aware entry, vulnerability-class, and path-quality selection before semantic relevance labeling is consumed downstream.",
+  "pipeline_stage": 3,
+  "pipeline": {
+    "upstream": ["agent1_entry_identifier", "agent2_sink_identifier"],
+    "downstream": ["agent35_semantic_analyst", "agent4_decompiler"],
+    "output_passed_to_downstream": ["slices", "semantic_contracts", "semantic_validations", "total_slices_found"],
+    "note": "Call graph built from decompile/ file headers, not from an external tool."
+  },
+  "llm": {
+    "required": false,
+    "note": "Fully deterministic BFS traversal + heuristic labeling. No LLM, no IDA tools."
+  },
+  "system_prompt": "Call Graph Slicing Agent — builds call graph from export directory files.\n\n## Call Graph Source: `decompile/*.c` Headers\n\nEach decompile file in the export directory has a header comment with func-name, func-address, callers, and callees. Scan all decompile/*.c files to build address/name mappings and callee edges.\n\n## Phase 1 — Call Graph Slicing\n\nFor each (entry_point, sink_function) pair, resolve addresses and BFS-traverse from entry to sink through callee edges. Bound traversal with max_paths_per_sink and max_path_depth from pipeline config. Do not let entry traversal order decide the global slice cap. Collect binary-supported candidates, preserve the best path for each reachable entry, expand unseen vulnerability classes per entry, and fill remaining capacity by path utility with diminishing returns for duplicate entry/class/path evidence.\n\n## Phase 2 — Semantic Relevance Labeling\n\nUse conservative labels. Entry and sink are always non_stub. Functions with source-to-sink parsing, dispatch, auth/session, config, command, format, memory-copy, ephp, or upnp keywords are non_stub semantic helpers. Stateful or side-effect helpers such as lock/unlock/release/cleanup/free/delete/unlink/remove/rename/write/save/commit are non_stub unless a later evidence gate permits stubbing. Ordinary on-path functions are non_stub because stubbing could change dataflow. Only off-path low-risk logging/timing helpers and off-path runtime helpers are stubbed aggressively.\n\nOutput selected slices, semantic_validations, semantic_contracts, slicing_config, and selection_summary.",
+  "input_schema": {
+    "type": "object",
+    "required": ["entry_points", "sink_functions", "ida_export_dir"],
+    "properties": {
+      "entry_points": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "address"],
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "receiver": { "type": "string" },
+            "reason": { "type": "string" }
+          }
+        }
+      },
+      "sink_functions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "category": { "type": "string" },
+            "danger_level": { "type": "string" }
+          }
+        }
+      },
+      "ida_export_dir": { "type": "string", "description": "Export directory containing decompile/*.c with call graph metadata" },
+      "max_output_slices": { "type": "integer", "default": 0 },
+      "agent3_max_paths_per_sink": { "type": "integer", "default": 8 },
+      "agent3_max_path_depth": { "type": "integer", "default": 32 }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "slices"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "slices": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["entry", "sink", "path"],
+          "properties": {
+            "entry": { "type": "string" },
+            "sink": { "type": "string" },
+            "path": { "type": "array", "items": { "type": "string" } },
+            "path_nodes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "index": { "type": "integer" },
+                  "name": { "type": "string" },
+                  "addr": { "type": "string" },
+                  "role": { "type": "string", "enum": ["entry", "sink", "intermediate"] }
+                }
+              }
+            },
+            "call_edges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "caller": { "type": "string" },
+                  "callee": { "type": "string" },
+                  "caller_addr": { "type": "string" },
+                  "callee_addr": { "type": "string" }
+                }
+              }
+            },
+            "source_to_sink_contract": { "type": "object" },
+            "candidate_metadata": { "type": "object" },
+            "selection": { "type": "object" },
+            "semantic_relevance": {
+              "type": "object",
+              "properties": {
+                "slice_id": { "type": "string" },
+                "entry": { "type": "string" },
+                "sink": { "type": "string" },
+                "functions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": { "type": "string" },
+                      "label": { "type": "string", "enum": ["non_stub", "stub"] },
+                      "reason": { "type": "string" },
+                      "role": { "type": "string" }
+                    }
+                  }
+                },
+                "non_stub_functions": { "type": "array", "items": { "type": "string" } },
+                "stub_functions": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      },
+      "semantic_contracts": {
+        "type": "array",
+        "description": "Entry-to-sink semantic contracts derived from slices. Each contract is <entry, sink, call_path, semantic_obligations, input_channel>."
+      },
+      "semantic_validations": { "type": "array" },
+      "slicing_config": { "type": "object" },
+      "total_slices_found": { "type": "integer" },
+      "total_candidates_discovered": { "type": "integer" },
+      "selection_summary": { "type": "object" },
+      "timed_out_roots": { "type": "array", "items": { "type": "object" } },
+      "skipped_roots": { "type": "array", "items": { "type": "object" } }
+    }
+  },
+  "tools": {
+    "file_io": {
+      "list_dir": { "description": "List decompile/*.c files to discover all functions" },
+      "read_file": { "description": "Read decompile/*.c file headers to extract callers/callees metadata" },
+      "grep": { "description": "Search for function names or addresses across files" }
+    }
+  },
+  "semantic_relevance_heuristics": {
+    "non_stub_keywords": [
+      "recv", "read", "getenv", "request", "query", "body", "content", "header",
+      "parse", "parser", "decode", "unescape", "dispatch", "handler", "callback",
+      "route", "auth", "session", "token", "cookie", "xml", "json", "tlv",
+      "ixml", "xmldb", "xmldbc", "config", "nvram", "uci", "ubus",
+      "param", "node", "action", "service", "method", "command", "cmd",
+      "format", "sprintf", "snprintf", "strcat", "strcpy", "memcpy", "ephp", "upnp"
+    ],
+    "safe_stub_keywords": [
+      "log", "debug", "trace", "print_status", "time", "date", "sleep"
+    ],
+    "stateful_or_side_effect_keywords": [
+      "lock", "unlock", "release", "cleanup", "free", "del", "delete",
+      "unlink", "remove", "rename", "write", "save", "commit"
+    ],
+    "runtime_functions": [
+      "abort", "atoi", "calloc", "close", "exit", "fclose", "fopen",
+      "fprintf", "free", "fread", "fwrite", "getenv", "getpid", "malloc",
+      "memcmp", "memcpy", "memset", "open", "printf", "puts", "read",
+      "realloc", "snprintf", "sprintf", "strcasecmp", "strcat", "strchr",
+      "strcmp", "strcpy", "strlen", "strncasecmp", "strncmp", "system",
+      "unlink", "write"
+    ]
+  },
+  "execution_control": {
+    "max_steps": 10,
+    "timeout_seconds": 600,
+    "input_source": "entry_points + sink_functions + decompile headers",
+    "max_paths_per_sink": 8,
+    "max_path_depth": 32
+  }
+}

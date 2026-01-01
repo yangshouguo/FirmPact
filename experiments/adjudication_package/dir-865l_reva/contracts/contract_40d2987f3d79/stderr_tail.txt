@@ -1,0 +1,47 @@
+0x9d77d) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #3 0x5660b6ca in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x3c6ca) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #4 0x5660ad5c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x3bd5c) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #5 0x5660cec9 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x3dec9) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #6 0x5660d40b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x3e40b) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #7 0x565fa017 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x2b017) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #8 0x5662580b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_06/agent8_compiler/sub_427AC4_fuzzer+0x5680b) (BuildId: c339d12e6f3bc74b3e9116cffbdb9ffb1ea8231e)
+    #9 0xf7984f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/phase_05/agent7_fuzzer_generator/integration_sources/000_sub_427AC4.c:46:51 in sub_4278E0
+Shadow bytes around the buggy address:
+  0xf5900400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900480: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900500: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900580: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900600: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+=>0xf5900680: fa fa fa fa fa fa 00 07 fa fa 00[fa]fa fa 00 fa
+  0xf5900700: fa fa 05 fa fa fa fd fa fa fa 00 00 fa fa 00 04
+  0xf5900780: fa fa 00 04 fa fa 00 00 fa fa fa fa fa fa fa fa
+  0xf5900800: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900880: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0xf5900900: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1879451==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x46,0x49,0x52,0x4d,0x46,0x55,0x5a,0x5a,
+FIRMFUZZ
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-865l_reva/contracts/contract_40d2987f3d79/crashes/crash-f1276bf3d474a38e286af2024dea1371714774df
+Base64: RklSTUZVWlo=

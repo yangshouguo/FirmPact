@@ -1,0 +1,15 @@
+{
+  "_provenance": {
+    "experiment": "Injected semantic-drift detection (evaluation.tex RQ1, Table tab:rq1-detection).",
+    "protocol": "40 admitted (bounded_path_equivalent) original/reconstructed SPSC pairs, manually confirmed semantically consistent. Nine mutation operators across three drift classes are injected; a mutation is 'caught' iff the admission gate verdict != bounded_path_equivalent. Not-applicable mutations are excluded from the denominator.",
+    "artifact_root": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1",
+    "recorded_in": "experiment/test-0818/数据提取(1).md (section 1), sections/evaluation.tex Table tab:rq1-detection",
+    "note": "Per-mutation outcomes are the human-confirmed ground truth of a completed injection campaign; this file records the adjudicated per-class tallies. RQ1.py recomputes DDR/FNR from them. The mutation harness (rq1_mutate.py) can regenerate outcomes from admitted SPSC pairs when the pairs and gate are available."
+  },
+  "classes": [
+    {"class": "Sink-argument replacement", "operator_group": "data-dependency drift (M1)", "injected": 65, "caught": 64},
+    {"class": "Path-guard deletion",       "operator_group": "control-dependency drift (M2)", "injected": 52, "caught": 52},
+    {"class": "ABI register permutation",  "operator_group": "interface drift (M3)",          "injected": 46, "caught": 44}
+  ],
+  "observation_projection_note": "Consistent-rename declared-input mutations are caught 0/10 (sink argument is a plain-string reference not bound to a declared input, invisible to the gate); excluded from the applicable set, not counted as misses."
+}

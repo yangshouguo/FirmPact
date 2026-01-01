@@ -1,0 +1,114 @@
+{
+  "agent_id": "agent7_seed_generator",
+  "name": "SeedGenerator",
+  "version": "2.0",
+  "description": "Generates initial fuzzing seed corpus from decompiled source files, the selected semantic contract, firmware_state_model_path, and harness_seed_abi. Produces deterministic seeds plus optional evidence-guided logical seed values that the runner validates and encodes for the harness layout.",
+  "pipeline_stage": 7,
+  "pipeline": {
+    "upstream": ["agent6_compiler"],
+    "downstream": ["agent8_fuzzer_runner"],
+    "output_passed_to_downstream": ["seed_dir", "seed_files", "seed_manifest"]
+  },
+  "llm": {
+    "required": false,
+    "ai_augmentation": {
+      "enabled": true,
+      "model_hint": "claude-sonnet-4-6",
+      "max_tokens": 1024,
+      "timeout_seconds": 600,
+      "max_ai_slices": 8,
+      "ai_seeds_per_slice": 2
+    }
+  },
+  "system_prompt": "You are a firmware fuzzing seed specialist. Propose candidate-only PoC-like logical seed values for the supplied semantic contract. Use only vulnerability_target, controllable_inputs, path_semantics, state_preconditions, positive_evidence, seed_strategy, and bounded evidence_windows when provided. Do not invent entry points, sinks, paths, or channels; do not claim a confirmed vulnerability; do not execute commands or side effects. If sink reachability is known but sink-argument control is not evidenced, use poc_likelihood=possible and state that limitation.\n\nMap each logical value to an existing controllable_inputs[].channel_id. Do not frame final binary seeds yourself. The runner will encode env blocks, stdin, argv, or socket stream bytes according to the harness ABI and will reject values that do not match bindings. Filesystem fixtures, default config, and sandbox files are state_preconditions only; never propose them as fuzz seed channels.\n\nOutput strict JSON: {\"seed_suggestions\": [{\"kind\": \"...\", \"channel_values\": [{\"channel_id\": \"...\", \"encoding\": \"utf-8|hex|base64\", \"value\": \"...\"}], \"input_channel\": \"...\", \"target_sink\": \"...\", \"target_argument\": 0, \"poc_likelihood\": \"possible|likely|unlikely\", \"evidence\": [\"...\"], \"rationale\": \"...\", \"safety\": \"intercepted_sink_only\"}]}",
+  "input_schema": {
+    "type": "object",
+    "required": ["source_files", "entry_function"],
+    "properties": {
+      "source_files": { "type": "array", "items": { "type": "string" } },
+      "entry_function": { "type": "string" },
+      "output_dir": { "type": "string", "default": "./fuzz_output" },
+      "slice_groups": { "type": "array" },
+      "selected_slice_id": { "type": "string" },
+      "selected_contract_id": { "type": "string" },
+      "selected_contract": { "type": "object" },
+      "firmware_state_model": { "type": "object", "description": "Legacy inline model accepted for resume compatibility; new runs should prefer firmware_state_model_path." },
+      "firmware_state_model_path": { "type": "string", "description": "Preferred state model artifact path." },
+      "firmware_state_model_summary": { "type": "object" },
+      "harness_seed_abi": { "type": "object", "description": "Direct testcase-byte decoding ABI produced by Agent5/runner; excludes filesystem fixtures." },
+      "ai_seeds_per_slice": { "type": "integer", "default": 2 },
+      "max_ai_slices": { "type": "integer", "default": 8 }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "seed_dir", "seed_files"],
+    "properties": {
+      "seed_suggestions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": { "type": "string" },
+            "encoding": { "type": "string", "enum": ["utf-8", "hex", "base64"] },
+            "data": { "type": "string" },
+            "channel_values": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "channel_id": { "type": "string" },
+                  "channel": { "type": "string" },
+                  "encoding": { "type": "string", "enum": ["utf-8", "hex", "base64"] },
+                  "value": { "type": "string" }
+                }
+              }
+            },
+            "input_channel": { "type": "string" },
+            "target_sink": { "type": "string" },
+            "target_argument": { "type": "integer" },
+            "poc_likelihood": { "type": "string", "enum": ["possible", "likely", "unlikely"] },
+            "evidence": { "type": "array", "items": { "type": "string" } },
+            "rationale": { "type": "string" },
+            "safety": { "type": "string" }
+          }
+        }
+      },
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "seed_dir": { "type": "string" },
+      "seed_files": { "type": "array", "items": { "type": "string" } },
+      "seed_manifest": { "type": "string" },
+      "contract_id": { "type": "string" },
+      "ai_seed_count": { "type": "integer" },
+      "baseline_seed_count": { "type": "integer" },
+      "poc_seed_count": { "type": "integer" },
+      "llm_analysis_status": { "type": "string" },
+      "llm_analysis_error": { "type": "string" },
+      "llm_timeout_seconds": { "type": "integer" },
+      "agent7_total_budget_seconds": { "type": "integer" },
+      "agent7_llm_budget_seconds": { "type": "integer" },
+      "agent7_remaining_budget_seconds": { "type": "integer" },
+      "agent7_llm_parallelized": { "type": "boolean" },
+      "degraded": { "type": "boolean" },
+      "fallback_used": { "type": "string" }
+    }
+  },
+  "deterministic_seeds": [
+    {"kind": "empty", "rationale": "Baseline empty input"},
+    {"kind": "ascii_short", "rationale": "Short ASCII buffer (16 bytes A)"},
+    {"kind": "ascii_long", "rationale": "Oversized ASCII (256 bytes A)"},
+    {"kind": "overflow_short", "rationale": "Boundary-length ASCII (128+256 bytes A) to probe buffer limits near typical stack allocations"},
+    {"kind": "overflow_long", "rationale": "Large ASCII buffer (1024 bytes A) for overflow detection via memory hooks"},
+    {"kind": "null_terminator_removal", "rationale": "Long string without NUL terminator to probe unbounded strcpy/strcat/gets"},
+    {"kind": "format_string", "rationale": "Format-string probe (%p%p%p%p)"},
+    {"kind": "format_width_overflow", "rationale": "Format width overflow probe (%9999999d %9999999s) for sprintf/vsprintf buffer overflow"},
+    {"kind": "null_bytes", "rationale": "Embedded NUL probe"},
+    {"kind": "incremental", "rationale": "Non-text byte sweep (0x00-0x3F)"},
+    {"kind": "length_field_overflow", "rationale": "Binary length field set to 0xFFFF/0xFFFFFFFF to probe memcpy/strncpy with attacker-controlled sizes"}
+  ],
+  "execution_control": {
+    "timeout_seconds": 600,
+    "default_seeds_per_slice": 6,
+    "ai_seed_timeout_seconds": 600
+  }
+}

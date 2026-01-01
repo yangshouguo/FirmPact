@@ -1,0 +1,52 @@
+/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x2c017) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)
+    #10 0x5665880b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x5780b) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)
+    #11 0xf7967f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #12 0xf7968097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #13 0x566219e6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x209e6) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)
+
+Address 0xf6803812 is located in stack of thread T0 at offset 18 in frame
+    #0 0x56747727 in replace_special_char /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_05/agent7_fuzzer_generator/integration_sources/005_replace_special_char.c:32
+
+  This frame has 2 object(s):
+    [16, 18) 'v17' (line 48) <== Memory access at offset 18 overflows this variable
+    [32, 1060) 'v19' (line 50)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x7ea8d) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf) in vsprintf
+Shadow bytes around the buggy address:
+  0xf6803580: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf6803600: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf6803680: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf6803700: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf6803780: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0xf6803800: f1 f1[02]f2 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf6803880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf6803900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf6803980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf6803a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf6803a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3493600==ABORTING
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x0,0x1,0x2,0x3,0x4,0x5,0x6,0x7,0x8,0x9,0xa,0xb,0xc,0xd,0xe,0xf,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1a,0x1b,0x1c,0x1d,0x1e,0x1f,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a,0x2b,0x2c,0x2d,0x2e,0x2f,0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x3a,0x3b,0x3c,0x3d,0x3e,0x3f,
+\000\001\002\003\004\005\006\007\010\011\012\013\014\015\016\017\020\021\022\023\024\025\026\027\030\031\032\033\034\035\036\037 !\"#$%&'()*+,-./0123456789:;<=>?
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/crash-c6138d514ffa2135bfce0ed0b8fac65669917ec7
+Base64: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==

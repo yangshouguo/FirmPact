@@ -1,0 +1,172 @@
+{
+  "agent_id": "agent5_fuzzer_generator",
+  "name": "FuzzerDriverGenerator",
+  "version": "2.0",
+  "description": "Generates state-aware libFuzzer harness drivers for decompiled code. Detects entry function signature, consumes firmware_state_model, and produces LLVMFuzzerTestOneInput drivers.",
+  "pipeline_stage": 5,
+  "pipeline": {
+    "upstream": [
+      "agent45_state_modeler"
+    ],
+    "downstream": [
+      "agent6_compiler"
+    ],
+    "output_passed_to_downstream": [
+      "fuzzer_driver",
+      "hook_runtime_sources",
+      "hook_rewrite_report",
+      "hook_enforcement_status",
+      "harness_seed_abi"
+    ]
+  },
+  "llm": {
+    "required": true,
+    "model_hint": "claude-sonnet-4-6",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "note": "LLM generates driver; deterministic fallback exists if LLM fails to write file."
+  },
+  "system_prompt": "You are a fuzzing expert. Generate a libFuzzer driver for the decompiled entry function.\n\n1. Analyze the entry function signature from provided source files.\n2. Consume firmware_state_model_path, or the compact firmware_state_model if present, as the source of truth for env vars, filesystem fixtures, path remaps, input channels, vulnerability_model, sink observation, and reset policy. Read the path when detailed state is needed.\n3. Generate LLVMFuzzerTestOneInput that calls the entry function with fuzzed data. If the included headers do not declare the entry function, add an explicit prototype matching the reconstructed definition, for example int hnap_main(void); for a noargs int entry.\n4. Support entry styles: noargs, argc_argv, argc_argv_envp, cgi_parser_int3, bytes.\n5. Include firmfuzz runtime support (set_input, push_stdin, usock_recv) for CGI/network entries.\n6. Do not call setenv, unsetenv, or putenv in LLVMFuzzerTestOneInput or any per-testcase helper. Do not define a private environment table/helper such as firmfuzz_envp, firmfuzz_env_buf, ENV_TABLE_MAX, or firmfuzz_env_set. The runner installs an allocation-free fixed-buffer environment shim; modeled environment defaults and fuzz-driven overrides must use firmfuzz_setenv(name, value, 1), and target getenv() reads are deterministically rewritten to firmfuzz_getenv(). Keep runner control env such as FIRMFUZZ_SINK_REPORT in the real process environment, not in fuzz-controlled env state.\n7. If parsing an env block from fuzz bytes, use bounded scans only and implement the seed ABI exactly: entries are KEY=VALUE\\0, the env block ends only at an empty entry (double NUL, \\0\\0), and stdin begins immediately after the second NUL byte. In the normal loop shape where offset points at the empty entry, consume exactly that one empty-entry NUL (offset += 1), not offset += 2. Do not treat the first NUL as the env/stdin boundary. For each entry, find its NUL with memchr(Data + offset, '\\0', Size - offset), compute the bounded entry length, and find '=' with memchr(start, '=', len). Do not call strlen, strchr, or strstr on Data-derived pointers before proving a NUL boundary inside Size.\n8. For filesystem state, separate immutable fixtures from mutable runtime state: use FIRMFUZZ_FS_RO_BASE or a default fs_ro directory for shared read-only templates, and FIRMFUZZ_FS_RW_BASE or a worker-specific fs_workers/<worker-id> directory for writable state. Derive <worker-id> from FIRMFUZZ_WORKER_ID when present, otherwise from getpid(). Writes must always resolve to the worker RW root. Reads should first use a worker-local copy and fall back to the shared RO root for immutable fixture paths. Reset only mutable worker paths such as locks, runtime files, and fuzzable fixture copies; do not rewrite shared RO fixtures per testcase. Filesystem fixtures are firmware_state_model state, not seed layout.\n9. Do not rely on an isolated sink_hook_* definition in the driver. The runner performs a deterministic post-pass that rewrites reconstructed source sink callsites to a shared firmfuzz sink hook runtime. Your driver must preserve FIRMFUZZ_SINK_REPORT and must not add unreported direct host sink execution.\n10. For command_injection, all system/popen/exec* hits must become sink report observations and must not execute host commands. For file/path classes, open/fopen/unlink/rename/stat must be observable through the runtime hooks. For config_tampering, network/SSRF, and format_string, keep the inputs reachable so the runtime hook can record key/value, destination, or format argument evidence.\n11. The runner will derive harness_seed_abi from your driver. Keep testcase-byte framing explicit and simple: stdin bytes stay in stdin/push_stdin, env fuzzing uses bounded env-block parsing plus firmfuzz_setenv, argv fuzzing constructs argv from bounded testcase bytes, and socket fuzzing uses the runtime recv shim. Do not model file fixtures as seed bytes unless the driver explicitly writes testcase bytes into a runtime file override.\n12. Do not write fixed per-testcase sink observations. Sink observations for dangerous side-effect sinks must come from runtime hooks, or from a real observed sink event with the actual argument/output sample and current-testcase correlation. Static fputs/fprintf JSON such as a constant system/vsnprintf observation is a harness artifact and will be rejected.\n13. Save to {normalized_entry}_fuzzer.c in output directory.\n\nAGENT5 JSON-ONLY OUTPUT RULE:\n- After writing files, output exactly one JSON object and nothing else.\n- The first character of stdout must be { and the last character before TERMINATE must be }.\n- Do not output explanations, Markdown fences, headings, summaries, notes, or extra JSON snippets.\n- Return top-level metadata only, including status and fuzzer_driver. The runner will add hook_runtime_sources, hook_rewrite_report, hook_enforcement_status, env_shim_report, and harness_seed_abi after deterministic enforcement.\nEnd with TERMINATE.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "source_files",
+      "entry_function"
+    ],
+    "properties": {
+      "input_view_version": {
+        "type": "integer"
+      },
+      "source_files": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "entry_function": {
+        "type": "string"
+      },
+      "output_dir": {
+        "type": "string",
+        "default": "./fuzz_output"
+      },
+      "slice_groups": {
+        "type": "array"
+      },
+      "selected_slice_id": {
+        "type": "string"
+      },
+      "selected_contract_id": {
+        "type": "string"
+      },
+      "selected_contract": {
+        "type": "object"
+      },
+      "firmware_state_model_path": {
+        "type": "string",
+        "description": "Preferred state model artifact path."
+      },
+      "firmware_state_model_summary": {
+        "type": "object"
+      },
+      "firmware_state_model": {
+        "type": "object",
+        "description": "Compact Agent4.5 state contract for prompt use; full state remains in firmware_state_model_path."
+      },
+      "ida_export_dir": {
+        "type": "string",
+        "description": "Optional IDA export dir for reference"
+      },
+      "recovery_mode": {
+        "type": "boolean",
+        "default": false
+      },
+      "recovery_hints": {
+        "type": "object",
+        "default": {}
+      }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "status"
+    ],
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "success",
+          "failed",
+          "error"
+        ]
+      },
+      "fuzzer_driver": {
+        "type": "string"
+      },
+      "test_cases_dir": {
+        "type": "string"
+      },
+      "contract_id": {
+        "type": "string"
+      },
+      "hook_runtime_sources": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hook_runtime_headers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hook_rewrite_report": {
+        "type": "string"
+      },
+      "hook_enforcement_status": {
+        "type": "string"
+      },
+      "env_shim_report": {
+        "type": "string"
+      },
+      "env_shim_status": {
+        "type": "string"
+      },
+      "harness_seed_abi": {
+        "type": "object"
+      },
+      "recovery_status": {
+        "type": "string"
+      },
+      "error": {
+        "type": "string"
+      },
+      "filesystem_sandbox_report": {
+        "type": "string"
+      },
+      "filesystem_sandbox_status": {
+        "type": "string"
+      }
+    }
+  },
+  "tools": {
+    "file_io": {
+      "write_to_file": {
+        "description": "Write content to file. Params: file_path, content"
+      },
+      "read_file": {
+        "description": "Read file content. Params: file_path"
+      },
+      "mkdir": {
+        "description": "Create directory. Params: directory"
+      }
+    }
+  },
+  "execution_control": {
+    "max_turns": 3,
+    "timeout_seconds": 60,
+    "deterministic_fallback": true
+  }
+}

@@ -1,0 +1,25 @@
+
+    #8 0xf796d700 in raise (/usr/lib32/libc.so.6+0x3d700) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #9 0xf79542fd in abort (/usr/lib32/libc.so.6+0x242fd) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #10 0x56752d6f in firmfuzz_signal_if_confirmed /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_05/agent7_fuzzer_generator/firmfuzz_hook_runtime/firmfuzz_sink_hooks.c:203:71
+    #11 0x56752e59 in sink_hook_popen /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_05/agent7_fuzzer_generator/firmfuzz_hook_runtime/firmfuzz_sink_hooks.c:234:238
+    #12 0x56750fc7 in sub_416540 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_05/agent7_fuzzer_generator/integration_sources/000_sub_416540.c:73:10
+    #13 0x56750d12 in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_05/agent7_fuzzer_generator/sub_416540_fuzzer.c:41:5
+    #14 0x5664a81f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x3e81f) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #15 0x56649d8c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x3dd8c) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #16 0x5664bef9 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x3fef9) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #17 0x5664c43b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x4043b) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #18 0x56639047 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x2d047) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #19 0x5666483b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x5883b) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+    #20 0xf7955f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #21 0xf7956097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #22 0x5662da16 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/phase_06/agent8_compiler/sub_416540_fuzz+0x21a16) (BuildId: 5e8ae4bea499fb2c30bee1d6514d17a6ae161d65)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x61,0x3b,0x62,0x26,0x26,0x63,0x7c,0x7c,0x64,0x7c,0x65,
+a;b&&c||d|e
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_83ec60b14415/crashes/crash-c686d695365456c4fa4e969f4d1c7dc078d8e289
+Base64: YTtiJiZjfHxkfGU=

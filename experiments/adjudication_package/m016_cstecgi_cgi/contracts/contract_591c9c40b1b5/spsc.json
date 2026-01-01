@@ -1,0 +1,186 @@
+{
+  "artifact_digests": {
+    "aliases": "018402c9034e20a53ec789899eb3e051ab977859f336df6639d1a0c90211ab4e",
+    "binary": "3c6450cbcb765ecf859786708aa9e6be7ef78b1d7dfadd2a36b4c8f6bf35df4e",
+    "cfg_node_count": "44cb730c420480a0477b505ae68af508fb90f96cf0ec54c6ad16949dd427f13a",
+    "contract": "de3b0f8b0d6b025d2399a9d25c452a89c7c90579b9a4f5dbbd4d090e0a303b5a",
+    "contract_id": "62ba770a251b60ad947053e6aeed38bc588ff4b807413ef81a335fc6195dd6bf",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "b4cf78818bd98d1f975b956f2945c26605d6d2f1b1bf5cbd905b19c96f5caaa5",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "79c88506d8735ed0344f083e4f559819144fd0d37ac07750aa92a81c04c4d0bd",
+    "requested_function": "b4cf78818bd98d1f975b956f2945c26605d6d2f1b1bf5cbd905b19c96f5caaa5",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "ba0ad7c18cab01d8e5503e0863a9ffa69b3086d79b70a03292fd2749fed42ebf",
+    "sink_aliases": "b2c6d4e25e286bd3f6f7ef6907313638e4744c23053db5633680262b889b6c42",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "80203db004e091c1c16bdc1507106d67f43156f3aabc95dfd73be1309773c300",
+    "source_sha256": "7fecd42c6615f9b7625592e0742f99be1a1a07951cbb42bf8f6773e1fc2c5ee3",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "cJSON_CreateObject",
+        "pos": 491,
+        "variable": "Object"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 524,
+        "variable": "v1"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 561,
+        "variable": "String"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 647,
+        "variable": "v3"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 685,
+        "variable": "v4"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 763,
+        "variable": "v5"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 798,
+        "variable": "v6"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 874,
+        "variable": "v7"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 908,
+        "variable": "v8"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 988,
+        "variable": "v9"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1025,
+        "variable": "v10"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1109,
+        "variable": "v11"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1148,
+        "variable": "v12"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1230,
+        "variable": "v13"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1265,
+        "variable": "v14"
+      },
+      {
+        "callee": "cJSON_Print",
+        "pos": 1347,
+        "variable": "v15"
+      }
+    ],
+    "cfg_node_count": 43,
+    "contract_id": "contract_591c9c40b1b5",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_402494",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 1,
+        "callee": "puts",
+        "identity": "puts",
+        "pos": 0,
+        "raw_args": [
+          "v15"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_402494",
+    "role": "original",
+    "sink": "puts",
+    "sink_aliases": [
+      "puts",
+      "sink_hook_puts",
+      "wrapped_puts"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m016_cstecgi_cgi_export_for_ai/decompile/402494.c",
+    "source_sha256": "a813fa56ac5cf55d78f01a83e4088df4162b9d634f5eb4f72b3d834ea5c3d8ee"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x402494",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_402494",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_7b969f91fc067cd8",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 1,
+      "args": [
+        "arg0"
+      ],
+      "condition": true,
+      "identity": "puts",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "puts"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

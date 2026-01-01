@@ -1,0 +1,132 @@
+{
+  "artifact_digests": {
+    "aliases": "d84b173c87ebcd97a3edb8afd2973d3cafc85a2e4328e829a025423c5b7e256a",
+    "binary": "56b6cf1c7c9e7a84f13dc13f45e602dc3f208c22c78dab62ca8326a40d9d1488",
+    "cfg_node_count": "3d914f9348c9cc0ff8a79716700b9fcd4d2f3e711608004eb8f138bcba7f14d9",
+    "contract": "3b2f3a6c0ce2241d122ea7ca99dfa419b11791069c12ea88b5c965b7253dd840",
+    "contract_id": "2171dbd4308a6be5a50a53073452e3759e638ce4e373a82597c52e075f4b10c3",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "6d07275073801829ca200336b31831fa6e4ac4f71dc9440aa7b112b62272cf21",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "57143fda557bc0e885ad6ac6fe7adc51baa2e2baf574e8a7ca8a1b145f24fd5f",
+    "requested_function": "6d07275073801829ca200336b31831fa6e4ac4f71dc9440aa7b112b62272cf21",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "07b514781713d0d946003021fef50307c16e8eaa9f077dbfa2665fb834ada71f",
+    "sink_aliases": "b531513ffd5c06d5ac7b599a0b02363d7864c2c85dc4f5e0578381a97b12f30e",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "839d37c9d39612c333c33c8480d09ce7ca7714f63d0b29bac9f1c57a8f197a85",
+    "source_sha256": "5801608ca130ef43636d314d70c716f2f05d7a35eb01945726ef581532ed112b",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "popen",
+        "pos": 546,
+        "variable": "v5"
+      },
+      {
+        "callee": "int",
+        "pos": 916,
+        "variable": "v11"
+      },
+      {
+        "callee": "fgetc",
+        "pos": 1000,
+        "variable": "v11"
+      },
+      {
+        "callee": "strlen",
+        "pos": 1129,
+        "variable": "v12"
+      }
+    ],
+    "cfg_node_count": 41,
+    "contract_id": "contract_156fcfbff6b5",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_414588",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 4,
+        "callee": "vsnprintf",
+        "identity": "vsnprintf",
+        "pos": 0,
+        "raw_args": [
+          "sa",
+          "0x400 u",
+          "a3",
+          "arg"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_414588",
+    "role": "original",
+    "sink": "vsnprintf",
+    "sink_aliases": [
+      "sink_hook_vsnprintf",
+      "vsnprintf",
+      "wrapped_vsnprintf"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m013_cgibin_export_for_ai/decompile/414588.c",
+    "source_sha256": "b288d69b1377fa38c5f9813db71eb8711d5b1c7b9bedc1ecf9e9f66807097fac"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x414588",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_414588",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_023cd34fad5d86c7",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": true,
+      "identity": "vsnprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "vsnprintf"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

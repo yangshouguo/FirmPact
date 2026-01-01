@@ -1,0 +1,138 @@
+{
+  "rows": [
+    {
+      "dataset": "Overall",
+      "attempts": 1543,
+      "compiled": 324,
+      "BSR_pct": 21.0,
+      "fuzz_entry": 223,
+      "CER_pct": 14.5,
+      "gate_fail": 1342,
+      "gate_denominator": 1543,
+      "GRR_pct": 87.0,
+      "withheld_after_compile": 101,
+      "withheld_pct_of_compiled": 31.2,
+      "admitted": 203,
+      "admitted_proven": 138,
+      "admitted_pending": 65
+    },
+    {
+      "dataset": "Prior-paper overlap",
+      "attempts": 593,
+      "compiled": 30,
+      "BSR_pct": 5.1,
+      "fuzz_entry": 20,
+      "CER_pct": 3.4,
+      "gate_fail": 572,
+      "gate_denominator": 593,
+      "GRR_pct": 96.5,
+      "withheld_after_compile": 10,
+      "withheld_pct_of_compiled": 33.3,
+      "admitted": 13,
+      "admitted_proven": 9,
+      "admitted_pending": 4
+    },
+    {
+      "dataset": "CVE anchors",
+      "attempts": 315,
+      "compiled": 24,
+      "BSR_pct": 7.6,
+      "fuzz_entry": 13,
+      "CER_pct": 4.1,
+      "gate_fail": 304,
+      "gate_denominator": 315,
+      "GRR_pct": 96.5,
+      "withheld_after_compile": 11,
+      "withheld_pct_of_compiled": 45.8,
+      "admitted": 0,
+      "admitted_proven": 0,
+      "admitted_pending": 0
+    },
+    {
+      "dataset": "Additional set",
+      "attempts": 71,
+      "compiled": 6,
+      "BSR_pct": 8.5,
+      "fuzz_entry": 2,
+      "CER_pct": 2.8,
+      "gate_fail": 68,
+      "gate_denominator": 71,
+      "GRR_pct": 95.8,
+      "withheld_after_compile": 4,
+      "withheld_pct_of_compiled": 66.7,
+      "admitted": 0,
+      "admitted_proven": 0,
+      "admitted_pending": 0
+    },
+    {
+      "dataset": "Unclassified",
+      "attempts": 564,
+      "compiled": 264,
+      "BSR_pct": 46.8,
+      "fuzz_entry": 188,
+      "CER_pct": 33.3,
+      "gate_fail": 398,
+      "gate_denominator": 564,
+      "GRR_pct": 70.6,
+      "withheld_after_compile": 76,
+      "withheld_pct_of_compiled": 28.8,
+      "admitted": 190,
+      "admitted_proven": 129,
+      "admitted_pending": 61
+    }
+  ],
+  "firmware_count": 40,
+  "firmware_by_pool": {
+    "additional": [
+      "dir859_103_v1",
+      "totolink_5822_v5"
+    ],
+    "cve-anchor": [
+      "Archer_AX21_US_V3_230219",
+      "DIR-850L_REVA_FIRMWARE_1.14B07.ZIP_v2",
+      "DIR-850L_REVB_FIRMWARE_2.07.B05.ZIP_cgibin",
+      "FW_E2000_1.0.06.001_US_20140310_code.bin",
+      "R6700v3_v1",
+      "dir859_105_v1",
+      "totolink_6134_v3"
+    ],
+    "prior-paper-overlap": [
+      "AC15_v2",
+      "DAP-2695_REVA_FIRMWARE_1.11.RC044",
+      "DIR-815_REVA_FIRMWARE_v1.01",
+      "DIR-817LW_REVA_FIRMWARE_1.00B05",
+      "DIR-825_REVB_FIRMWARE_2.03",
+      "DIR-878_REVA_FIRMWARE_v1.30B08.zip",
+      "R6400_v1",
+      "R7000_v2",
+      "ac18_v4",
+      "dir-825_revc",
+      "dsl3782_tr69_v2",
+      "tlwr940n_v1"
+    ],
+    "unclassified": [
+      "dir-505_reva",
+      "dir-506l_reva",
+      "dir-615_revi",
+      "dir-816l_revb",
+      "dir-818lw_reva",
+      "dir-860l_revb",
+      "dir-865l_reva",
+      "m001_httpd",
+      "m002_httpd",
+      "m003_tr69",
+      "m004_httpd",
+      "m005_cgibin",
+      "m006_httpd",
+      "m010_httpd",
+      "m011_httpd",
+      "m013_cgibin",
+      "m014_cgibin_reva",
+      "m016_cstecgi_cgi",
+      "m018_httpd"
+    ]
+  },
+  "run_roots": [
+    "(saved ledger)"
+  ]
+}

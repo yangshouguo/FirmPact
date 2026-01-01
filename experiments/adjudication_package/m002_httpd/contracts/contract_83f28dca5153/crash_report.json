@@ -1,0 +1,356 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/priority_seeds",
+    "-max_total_time=600",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/crashes/",
+    "-rss_limit_mb=2048",
+    "-malloc_limit_mb=2048",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": -6,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_addresssanitizer",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput",
+    "stack/output contains strlen"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 1.7886295089847408,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 1.7886295089847408,
+  "expected_runtime_seconds": 600,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "rejected",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/crashes/crash-347cd9c53ff77d41a7b22aa56c7b4efaf54658e3"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/crashes/crash-347cd9c53ff77d41a7b22aa56c7b4efaf54658e3"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [
+    "crash-c248c071b2404d1e7352aa3e6b38f4b8881346f2"
+  ],
+  "cleaned_fuzzer_artifact_count": 1,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": true,
+    "reason": "non_memory_poc_prepass",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/seeds",
+    "priority_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/priority_seeds",
+    "selected_seed_count": 8,
+    "selected_seed_files": [
+      "seed_12_llm_poc_ssrf_literal_ipv4_loopback.bin",
+      "seed_13_llm_poc_ssrf_literal_ipv4_port.bin",
+      "seed_14_llm_poc_ssrf_literal_hostname.bin",
+      "seed_15_llm_poc_ssrf_literal_internal_ip.bin",
+      "seed_16_llm_poc_format_string_destination_injection.bin",
+      "seed_17_llm_poc_format_width_overflow.bin",
+      "seed_18_llm_poc_stack_buffer_overflow_long.bin",
+      "seed_19_llm_poc_null_byte_truncation.bin"
+    ],
+    "baseline_seed_count": 12,
+    "total_corpus_count": 20
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/sink_observation_report.json",
+  "stderr_tail": "nterceptors.cpp.o\n    #2 0x565f78d6 in vsprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x7f8d6) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #3 0x565f89ec in sprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x809ec) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #4 0x566bd3b1 in sub_41E89C /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_05/agent7_fuzzer_generator/integration_sources/000_recon.c:46:3\n    #5 0x566bcf19 in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_05/agent7_fuzzer_generator/sub_41e89c_fuzzer.c:135:5\n    #6 0x565b682f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3e82f) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #7 0x565b5d9c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3dd9c) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #8 0x565b7f09 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3ff09) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #9 0x565b844b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x4044b) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #10 0x565a5057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x2d057) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #11 0x565d084b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x5884b) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n    #12 0xf78bbf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #13 0xf78bc097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #14 0x56599a26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x21a26) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)\n\n==95703==Register values:\neax = 0xffffffff  ebx = 0x5671bff4  ecx = 0x00000002  edx = 0xffffffff  \nedi = 0xf5a006b2  esi = 0x5671bff4  ebp = 0xff9d70c8  esp = 0xff9d6c4c  \nAddressSanitizer can not provide additional info.\nSUMMARY: AddressSanitizer: SEGV (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x116200) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4) in __sanitizer::internal_strlen(char const*)\n==95703==ABORTING\nMS: 0 ; base unit: 0000000000000000000000000000000000000000\n0x25,0x73,\n%s\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/crashes/crash-347cd9c53ff77d41a7b22aa56c7b4efaf54658e3\nBase64: JXM=\n",
+  "stdout_tail": "",
+  "contract_id": "contract_83f28dca5153",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/sink_observation_report.json",
+    "total_count": 1,
+    "unique_count": 1,
+    "duplicate_count": 0,
+    "sample_count": 1,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {
+    "enabled": true,
+    "worker_id": "agent8_73867_1792321385",
+    "rw_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/fs_workers/agent8_73867_1792321385",
+    "ro_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/fs_ro",
+    "method": "worker_rw_with_shared_ro_fallback"
+  },
+  "vulnerability_evidence": {
+    "contract_id": "contract_83f28dca5153",
+    "primary_class": "ssrf_network_side_effect",
+    "classes": [
+      "ssrf_network_side_effect"
+    ],
+    "evidence_status": "rejected",
+    "observations": [
+      {
+        "contract_id": "contract_83f28dca5153",
+        "vulnerability_class": "ssrf_network_side_effect",
+        "sink": "connect",
+        "original_sink": "connect",
+        "destination_sample": "sockaddr",
+        "sink_invoked": true,
+        "contains_fuzz_bytes": false,
+        "input_influence_status": "not_observed",
+        "side_effect_blocked": true,
+        "input_digest": "739d0383",
+        "observation_source": "runtime_hook",
+        "observation_hash": "32ca5e00"
+      }
+    ],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/sink_observation_report.json",
+      "total_count": 1,
+      "unique_count": 1,
+      "duplicate_count": 0,
+      "sample_count": 1,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "network_effect_replay"
+    ],
+    "artifact_rejection_reason": "candidate_crash_without_sink_evidence",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "SEGV on unknown address 0x00000002 (pc 0x5668e200 bp 0xff9d70c8 sp 0xff9d6c4c T0)",
+    "firmware_stack_frames": [
+      "INFO:       20 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/priority_seeds",
+      "#2 0x565f78d6 in vsprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x7f8d6) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#3 0x565f89ec in sprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x809ec) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#4 0x566bd3b1 in sub_41E89C /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_05/agent7_fuzzer_generator/integration_sources/000_recon.c:46:3",
+      "#6 0x565b682f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3e82f) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#7 0x565b5d9c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3dd9c) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#8 0x565b7f09 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x3ff09) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#9 0x565b844b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x4044b) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#10 0x565a5057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x2d057) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#11 0x565d084b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x5884b) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)",
+      "#12 0xf78bbf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#13 0xf78bc097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#14 0x56599a26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/phase_06/agent8_compiler/sub_41e89c_fuzz+0x21a26) (BuildId: 7c97f2782f9229e36ab19f92077958310cd1c1b4)"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  },
+  "seed_triage": {
+    "enabled": true,
+    "seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/seeds",
+    "triage_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m002_httpd/contracts/contract_83f28dca5153/seed_triage",
+    "seed_count": 20,
+    "triaged_count": 20,
+    "truncated": false,
+    "per_seed_timeout": 30,
+    "vulnerability_signal_classes": [],
+    "sanitizer_kinds": [
+      "SEGV",
+      "stack-buffer-overflow"
+    ],
+    "outcome_counts": {
+      "vulnerability_signal": 0,
+      "sanitizer_crash": 4,
+      "timeout": 0,
+      "error": 0,
+      "clean": 16
+    },
+    "results": [
+      {
+        "seed": "seed_00_empty.bin",
+        "size": 0,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_16_llm_poc_format_string_destination_injection.bin",
+        "size": 2,
+        "returncode": -6,
+        "outcome": "sanitizer_crash",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": "SEGV"
+      },
+      {
+        "seed": "seed_03_format_string.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_04_null_bytes.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_11_abi_stdin_probe.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_12_llm_poc_ssrf_literal_ipv4_loopback.bin",
+        "size": 9,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_14_llm_poc_ssrf_literal_hostname.bin",
+        "size": 9,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_17_llm_poc_format_width_overflow.bin",
+        "size": 9,
+        "returncode": -6,
+        "outcome": "sanitizer_crash",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": "SEGV"
+      },
+      {
+        "seed": "seed_19_llm_poc_null_byte_truncation.bin",
+        "size": 10,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_15_llm_poc_ssrf_literal_internal_ip.bin",
+        "size": 11,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_13_llm_poc_ssrf_literal_ipv4_port.bin",
+        "size": 12,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_01_ascii_short.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_10_state_sink_command_words.bin",
+        "size": 29,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_07_shell_words.bin",
+        "size": 30,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_09_vuln_internal_ips.bin",
+        "size": 30,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_08_vuln_urls.bin",
+        "size": 61,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_05_incremental.bin",
+        "size": 64,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_06_http_post.bin",
+        "size": 77,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_02_ascii_long.bin",
+        "size": 256,
+        "returncode": -6,
+        "outcome": "sanitizer_crash",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": "stack-buffer-overflow"
+      },
+      {
+        "seed": "seed_18_llm_poc_stack_buffer_overflow_long.bin",
+        "size": 300,
+        "returncode": -6,
+        "outcome": "sanitizer_crash",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": "stack-buffer-overflow"
+      }
+    ]
+  }
+}

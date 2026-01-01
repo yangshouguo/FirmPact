@@ -1,0 +1,178 @@
+[
+  {
+    "id": "IMG-001",
+    "label": "m001_httpd",
+    "benchmark_item_id": "M001",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-001/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m001_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-002",
+    "label": "m002_httpd",
+    "benchmark_item_id": "M002",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-002/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m002_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-003",
+    "label": "m003_tr69",
+    "benchmark_item_id": "M003",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-003/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m003_tr69_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-004",
+    "label": "m004_httpd",
+    "benchmark_item_id": "M004",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-004/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m004_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-005",
+    "label": "m005_cgibin",
+    "benchmark_item_id": "M005",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-005/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m005_cgibin_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-006",
+    "label": "m006_httpd",
+    "benchmark_item_id": "M006",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-006/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-010",
+    "label": "m010_httpd",
+    "benchmark_item_id": "M010",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-010/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m010_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-011",
+    "label": "m011_httpd",
+    "benchmark_item_id": "M011",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-011/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m011_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-013",
+    "label": "m013_cgibin",
+    "benchmark_item_id": "M013",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-013/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m013_cgibin_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-015",
+    "label": "m014_cgibin_reva",
+    "benchmark_item_id": "M014",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-015/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m014_cgibin_reva_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-018",
+    "label": "m016_cstecgi_cgi",
+    "benchmark_item_id": "M016",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-018/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m016_cstecgi_cgi_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "IMG-022",
+    "label": "m018_httpd",
+    "benchmark_item_id": "M018",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1/ida_no_mcp_export/IMG-022/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m018_httpd_export_for_ai",
+    "source": "rq1_staged"
+  },
+  {
+    "id": "dir-816l_revb",
+    "label": "dir-816l_revb",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-816l_revb/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-816l_revb_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-816L"
+  },
+  {
+    "id": "dir-818lw_reva",
+    "label": "dir-818lw_reva",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-818lw_reva/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-818lw_reva_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-818LW"
+  },
+  {
+    "id": "dir-865l_reva",
+    "label": "dir-865l_reva",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-865l_reva/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-865l_reva_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-865L"
+  },
+  {
+    "id": "dir-860l_revb",
+    "label": "dir-860l_revb",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-860l_revb/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-860l_revb_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-860L"
+  },
+  {
+    "id": "dir-506l_reva",
+    "label": "dir-506l_reva",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-506l_reva/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-506l_reva_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-506L"
+  },
+  {
+    "id": "dir-505_reva",
+    "label": "dir-505_reva",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-505_reva/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-505_reva_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-505"
+  },
+  {
+    "id": "dir-615_revi",
+    "label": "dir-615_revi",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-615_revi/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-615_revi_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-615"
+  },
+  {
+    "id": "dir-825_revc",
+    "label": "dir-825_revc",
+    "benchmark_item_id": "",
+    "target_binary": "/root/usenix-firmfuzz-paper/experiment_SP/expansion_staged/dir-825_revc/target_binary",
+    "export_dir": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-825_revc_export_for_ai",
+    "source": "expansion",
+    "pool": "additional",
+    "model": "DIR-825"
+  }
+]

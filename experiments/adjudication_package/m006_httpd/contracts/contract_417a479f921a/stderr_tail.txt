@@ -1,0 +1,42 @@
+annot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+    #0 0x56747e01 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0xf8e01) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #1 0xf7d046f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x566794b6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0x2a4b6) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #3 0x566a581b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0x5681b) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #4 0xf78bff5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent
+    #0 0x56747e01 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0xf8e01) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #1 0xf7d046f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x5667948d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0x2a48d) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #3 0x566a581b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/phase_06/agent8_compiler/display_wlan_frames_fuzzer+0x5681b) (BuildId: a0eb07cff7bd35db2b8f760dc35f26d6415f8eb9)
+    #4 0xf78bff5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 1 InsertByte-ShuffleBytes-; base unit: c78ebd3c85a39a596d9f5cfd2b8d240bc1b9c125
+0x80,0xa5,
+\200\245
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_417a479f921a/crashes/oom-03398a462643d8f19ad1dab2c93d95dd28b57f67
+Base64: gKU=
+SUMMARY: libFuzzer: out-of-memory
+sh: 1: cannot create /var/misc/frame.txt: Directory nonexistent

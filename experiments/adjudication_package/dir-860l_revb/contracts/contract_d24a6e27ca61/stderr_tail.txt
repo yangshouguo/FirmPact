@@ -1,0 +1,53 @@
+fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_06/agent8_compiler/sub_40CEC0_fuzzer+0x3f6f4) (BuildId: bca8239a86f907ced5a512d07edc7351f63cea8c)
+    #7 0x565e8057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_06/agent8_compiler/sub_40CEC0_fuzzer+0x2c057) (BuildId: bca8239a86f907ced5a512d07edc7351f63cea8c)
+    #8 0x5661384b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_06/agent8_compiler/sub_40CEC0_fuzzer+0x5784b) (BuildId: bca8239a86f907ced5a512d07edc7351f63cea8c)
+    #9 0xf78f1f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #10 0xf78f2097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #11 0x565dca26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_06/agent8_compiler/sub_40CEC0_fuzzer+0x20a26) (BuildId: bca8239a86f907ced5a512d07edc7351f63cea8c)
+
+Address 0xf672cc30 is located in stack of thread T0 at offset 1072 in frame
+    #0 0x56701067 in sub_40CEC0 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:130
+
+  This frame has 5 object(s):
+    [16, 28) 'v17' (line 146)
+    [48, 1072) 'v20' (line 147) <== Memory access at offset 1072 overflows this variable
+    [1200, 1212) 'v21' (line 148)
+    [1232, 1240) 'v22' (line 149)
+    [1264, 1272) 'v24' (line 150)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/phase_06/agent8_compiler/sub_40CEC0_fuzzer+0x72226) (BuildId: bca8239a86f907ced5a512d07edc7351f63cea8c) in strncasecmp
+Shadow bytes around the buggy address:
+  0xf672c980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf672ca00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf672ca80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf672cb00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf672cb80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0xf672cc00: 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0xf672cc80: f2 f2 f2 f2 f2 f2 00 04 f2 f2 00 f2 f2 f2 00 f3
+  0xf672cd00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0xf672cd80: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0xf672ce00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0xf672ce80: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1051494==ABORTING
+MS: 5 CrossOver-CopyPart-EraseBytes-CopyPart-CrossOver-; base unit: eb4536650d3654d21b3ea649a2a798183988e837
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_d24a6e27ca61/crashes/crash-39b3466932889c57cb271170b6dd237b9d26216e

@@ -1,0 +1,71 @@
+{
+  "agent_id": "agent1_entry_identifier",
+  "name": "ProtocolEntryIdentifier",
+  "version": "3.0",
+  "description": "Identifies protocol entry points (recv, read, getenv callers) by reading files from the IDA-NO-MCP export directory. No IDA MCP tools used — reads decompile/*.c, imports.txt, exports.txt, strings.txt directly.",
+  "pipeline_stage": 1,
+  "pipeline": {
+    "upstream": [],
+    "downstream": ["agent3_call_graph_slicer"],
+    "parallel_with": ["agent2_sink_identifier"],
+    "output_passed_to_downstream": ["entry_points", "ranked_processing_order"]
+  },
+  "llm": {
+    "required": true,
+    "model_hint": "claude-sonnet-4-6",
+    "max_tokens": 4096,
+    "temperature": 0.1
+  },
+  "system_prompt": "You are a firmware reverse engineering expert. Identify protocol entry points by reading files from the IDA-NO-MCP export directory.\n\n## Export Directory Structure\n\nThe export directory contains:\n- `imports.txt` — imported function symbols, format: `0xADDR:function_name`\n- `exports.txt` — exported function symbols, format: `0xADDR:function_name`\n- `strings.txt` — binary strings, each line is a string found in the binary\n- `decompile/` — decompiled C pseudo-code files named by address (e.g. `402770.c`)\n  Each file starts with a header comment:\n  ```\n  /*\n   * func-name: function_name\n   * func-address: 0x402770\n   * export-type: decompile\n   * callers: 0xaddr1, 0xaddr2\n   * callees: 0xaddr3, 0xaddr4\n   */\n  ```\n  Followed by the C pseudo-code body.\n- `disassembly/` — assembly files (fallback when decompile unavailable)\n- `disassembly_fallback.txt` — list of functions that only have assembly\n- `pointers.txt` — memory pointer data\n- `memory/` — raw memory dump files\n- `function_index.txt` — function index\n\n## Your Task\n\n**Definition:** Protocol entry points are functions that receive external protocol data — they call receiver functions like `recv`, `read`, `fread`, `getenv`, or access socket/environment data.\n\n**Entry points should NOT be called by other entry points.** If function A calls function B and B is also an entry point, then A is a dispatcher, not an entry point.\n\n**Workflow:**\n1. Read `imports.txt` — list all imported function symbols.\n2. Read `exports.txt` — list exported functions (these are often entry points).\n3. Read `strings.txt` — look for protocol-related strings: HTTP, CGI, SOAP, HNAP, POST, GET, Content-Type, etc.\n4. Scan `decompile/*.c` headers — read function names and caller/callee info from the header comments.\n5. Identify receiver functions: functions that import or call `recv`, `recvfrom`, `read`, `fread`, `getenv`, `fgets`, `getline`.\n6. Trace callers of receiver functions by reading decompile files. Use the `callers` field in headers to find who calls whom.\n7. Validate each candidate entry point by reading its decompile file to confirm it processes external input.\n8. Rank: prioritize functions with protocol-related names (cgi_main, http, soap, hnap, session, auth, firmware upgrade, etc.) over generic names (sub_*, helper_*).\n\n**Output** valid JSON with entry_points array (each entry: name, address, reason, receiver).",
+  "input_schema": {
+    "type": "object",
+    "required": ["ida_export_dir"],
+    "properties": {
+      "ida_export_dir": { "type": "string", "description": "Path to IDA-NO-MCP export directory (*_export_for_ai)" },
+      "input_view_version": { "type": "integer" },
+      "full_analysis": { "type": "boolean", "default": false }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "entry_points"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "entry_points": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "address", "reason", "receiver"],
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "reason": { "type": "string" },
+            "receiver": { "type": "string", "enum": ["http", "firmware", "filesystem", "socket", "env", "unknown"] },
+            "is_low_priority": { "type": "boolean" },
+            "priority_reason": { "type": "string" }
+          }
+        }
+      },
+      "total_entry_points_found": { "type": "integer" },
+      "ranked_processing_order": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "tools": {
+    "file_io": {
+      "read_file": { "description": "Read any file from the export directory. Path: {ida_export_dir}/filename" },
+      "list_dir": { "description": "List files in a directory. Path: {ida_export_dir}/decompile/" },
+      "grep": { "description": "Search for patterns in files" }
+    }
+  },
+  "execution_control": {
+    "max_steps": 20,
+    "timeout_seconds": 180,
+    "input_source": "ida_export_dir",
+    "json_extraction": { "method": "find_key_enclosing_json", "key": "entry_points" },
+    "ranking": {
+      "strong_markers": ["cgi", "hnap", "soap", "http", "session", "auth", "fwup", "scan", "service", "ssdp", "gena", "captcha", "conntrack", "scandir", "phpcgi"],
+      "medium_markers": ["login", "upgrade", "config", "web", "handler", "request"],
+      "noise_patterns": ["^sub_", "^\\.", "^_f(text|data)$"]
+    }
+  }
+}

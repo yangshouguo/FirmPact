@@ -1,0 +1,341 @@
+{
+  "artifact_digests": {
+    "aliases": "e8974e4883bf050135bdd17090526bd6e643b1cafa575ddc27520e28ddc1c45a",
+    "binary": "c6df2767179cbc58ba3edac7498165a6f5491089bbb78eb6dcffdc10e7e03b8d",
+    "cfg_node_count": "785f3ec7eb32f30b90cd0fcf3657d388b5ff4297f2f9716ff66e9b69c05ddd09",
+    "contract": "4dc930f60e4c52db356f43a3f91d9b4be12d4face771b0aabd1f02c2f70b070c",
+    "contract_id": "2b1c515c0e703f5f7337a392f9fd600ea7c24d6f5fb0f4fc8aa902c0b45fbf7c",
+    "event_reachability_dnf": "f4455e9fe497c8a9a762566ea611dd0f0674d2243ae92d20ba8adeec112c8c79",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "9ac11476847af6f41ebe3bccdda0d84d89c72741e00eb9537c4dbbda6c59ecad",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "7344b91d5bfc7f1d888e455cbb8524a1600e594d61039e56b0639f96c76019a7",
+    "requested_function": "9ac11476847af6f41ebe3bccdda0d84d89c72741e00eb9537c4dbbda6c59ecad",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "1d66bcc0930b0529638d66567bcb20eb491c8219f9d1dd8a148e11a0eb7a79ca",
+    "sink_aliases": "961a578b66bd4e9a173a8dbd60de7851b90e92d7ca5f659527c707b939e3802b",
+    "sink_event_count": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+    "source": "e6974c718b73d93193d294841e7bffd66bf4e92696f45f7df7f3d18973133a00",
+    "source_sha256": "d3ae480b0f4a307bc7676ed2f319b1de0f5c606d7cfc562a93d8cfb80e3121de",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "sprintf",
+        "pos": 570,
+        "variable": "v9"
+      },
+      {
+        "callee": "sprintf",
+        "pos": 860,
+        "variable": "v12"
+      },
+      {
+        "callee": "sprintf",
+        "pos": 984,
+        "variable": "v12"
+      },
+      {
+        "callee": "sprintf",
+        "pos": 1102,
+        "variable": "v12"
+      },
+      {
+        "callee": "sprintf",
+        "pos": 1180,
+        "variable": "v13"
+      },
+      {
+        "callee": "sprintf",
+        "pos": 1327,
+        "variable": "v13"
+      }
+    ],
+    "cfg_node_count": 22,
+    "contract_id": "contract_647e5131a88c",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_40F290",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 5,
+        "raw_args": [
+          "s",
+          "\"<s:Envelope xmlns:s=\\\"http://schemas.xmlsoap.org/soap/envelope/\\\" s:encodingStyle=\\\"http://schemas.xmlsoap.or\" \"g/soap/encoding/\\\">\\n\" \"<s:Body>\\n\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 8,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 6,
+        "raw_args": [
+          "v11",
+          "\"<u:%sResponse xmlns:u=\\\"%s\\\"><%s>%s</%s></u:%sResponse>\\n\"",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a4",
+          "a2"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 6,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 6,
+        "raw_args": [
+          "v11",
+          "\"<u:%sResponse xmlns:u=\\\"%s\\\"><%s/></u:%sResponse>\\n\"",
+          "a2",
+          "a3",
+          "a4",
+          "a2"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 6,
+        "raw_args": [
+          "& s [ v9 ]",
+          "\"<u:%sResponse xmlns:u=\\\"%s\\\" />\\n\"",
+          "a2",
+          "a3"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 18,
+        "raw_args": [
+          "& s [ v12 + v10 ]",
+          "\"</s:Body>\\n</s:Envelope>\\r\\n\\r\\n\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 6,
+        "raw_args": [
+          "s",
+          "\"<s:Envelope xmlns:s=\\\"http://schemas.xmlsoap.org/soap/envelope/ s:encodingStyle=\\\"http://schemas.xmlsoap.org\" \"/soap/encoding/\\\">\\n\" \"\\t<s:Body>\\n\" \"\\t\\t<s:Fault>\\n\" \"\\t\\t\\t<faultcode>s:Client</faultcode>\\n\" \"\\t\\t\\t<faultstring>UPnPError</faultstring>\\n\" \"\\t\\t\\t<detail>\\n\" \"\\t\\t\\t\\t<UPnPError xmlns=\\\"urn:schemas-upnp-org:control-1-0\\\">\\n\" \"\\t\\t\\t\\t\\t<errorCode>%d</errorCode>\\n\" \"\\t\\t\\t\\t\\t<errorDescription>%s</errorDescription>\\n\" \"\\t\\t\\t\\t</UPnPError>\\n\" \"\\t\\t\\t</detail>\\n\" \"\\t\\t</s:Fault>\\n\" \"\\t</s:Body>\\n\" \"</s:Envelope>\\r\\n\" \"\\r\\n\"",
+          "a1",
+          "\"Action Failed\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_40F290",
+    "role": "original",
+    "sink": "sprintf",
+    "sink_aliases": [
+      "sink_hook_sprintf",
+      "sprintf",
+      "wrapped_sprintf"
+    ],
+    "sink_event_count": 6,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-816l_revb_export_for_ai/decompile/40F290.c",
+    "source_sha256": "af5aa93494c704e077c21217cc0695008d93a16b06fda0090e6e79af493f92d9"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x40f290",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_40F290",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_fe02a9ac2897ee78",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 8,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3",
+        "arg4",
+        "arg5",
+        "arg6",
+        "arg7"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 6,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3",
+        "arg4",
+        "arg5"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 4,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 5,
+      "source_callee": "sprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

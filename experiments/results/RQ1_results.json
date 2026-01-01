@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "class": "Sink-argument replacement",
+      "injected": 65,
+      "caught": 64,
+      "DDR_pct": 98.5,
+      "FNR_pct": 1.5
+    },
+    {
+      "class": "Path-guard deletion",
+      "injected": 52,
+      "caught": 52,
+      "DDR_pct": 100.0,
+      "FNR_pct": 0.0
+    },
+    {
+      "class": "ABI register permutation",
+      "injected": 46,
+      "caught": 44,
+      "DDR_pct": 95.7,
+      "FNR_pct": 4.3
+    },
+    {
+      "class": "All",
+      "injected": 163,
+      "caught": 160,
+      "DDR_pct": 98.2,
+      "FNR_pct": 1.8
+    }
+  ],
+  "aggregate": {
+    "injected": 163,
+    "caught": 160,
+    "DDR_pct": 98.2,
+    "FNR_pct": 1.8
+  },
+  "provenance": {
+    "experiment": "Injected semantic-drift detection (evaluation.tex RQ1, Table tab:rq1-detection).",
+    "protocol": "40 admitted (bounded_path_equivalent) original/reconstructed SPSC pairs, manually confirmed semantically consistent. Nine mutation operators across three drift classes are injected; a mutation is 'caught' iff the admission gate verdict != bounded_path_equivalent. Not-applicable mutations are excluded from the denominator.",
+    "artifact_root": "/root/usenix-firmfuzz-paper/experiment/rq1_semantic_drift/FZ-2026-08-21-v1",
+    "recorded_in": "experiment/test-0818/\u6570\u636e\u63d0\u53d6(1).md (section 1), sections/evaluation.tex Table tab:rq1-detection",
+    "note": "Per-mutation outcomes are the human-confirmed ground truth of a completed injection campaign; this file records the adjudicated per-class tallies. RQ1.py recomputes DDR/FNR from them. The mutation harness (rq1_mutate.py) can regenerate outcomes from admitted SPSC pairs when the pairs and gate are available."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/seeds",
+    "-max_total_time=10800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": 77,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_addresssanitizer",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 0.10433289606589824,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 0.10433289606589824,
+  "expected_runtime_seconds": 10800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/crashes/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/crashes/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "not_non_memory_campaign",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x1239c3) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #12 0x566b017e in __ubsan::ScopedReport::~ScopedReport() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x13e17e) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #13 0x566b4be4 in handlePointerOverflowImpl(__ubsan::PointerOverflowData*, unsigned int, unsigned int, __ubsan::ReportOptions) ubsan_handlers.cpp.o\n    #14 0x566b47a7 in __ubsan_handle_pointer_overflow (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x1427a7) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #15 0x566b77e1 in base64encode /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:386:11\n    #16 0x566b6d86 in wfanotify_main /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:189:3\n    #17 0x566b6260 in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/wfanotify_main_fuzzer.c:198:9\n    #18 0x565af82f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3d82f) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #19 0x565b0df5 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3edf5) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #20 0x565b144b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3f44b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #21 0x5659e057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x2c057) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #22 0x565c984b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x5784b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n    #23 0xf7957f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #24 0xf7958097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #25 0x56592a26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x20a26) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)\n\nNOTE: libFuzzer has rudimentary signal handlers.\n      Combine libFuzzer with AddressSanitizer or similar for better crash reports.\nSUMMARY: libFuzzer: deadly signal\nMS: 0 ; base unit: 0000000000000000000000000000000000000000\n\n\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/crashes/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709\nBase64: \n",
+  "stdout_tail": "",
+  "contract_id": "contract_f6038b83cdc7",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {
+    "enabled": true,
+    "worker_id": "agent8_1039669_1791449852",
+    "rw_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/fs_workers/agent8_1039669_1791449852",
+    "ro_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/fs_ro",
+    "method": "worker_rw_with_shared_ro_fallback"
+  },
+  "vulnerability_evidence": {
+    "contract_id": "contract_f6038b83cdc7",
+    "primary_class": "memory_corruption",
+    "classes": [
+      "memory_corruption"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control"
+    ],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "",
+    "firmware_stack_frames": [
+      "INFO:        9 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/seeds",
+      "#0 0x566b77e1 in base64encode /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:386:11",
+      "#1 0x566b6d86 in wfanotify_main /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:189:3",
+      "#3 0x565af82f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3d82f) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#4 0x565b0df5 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3edf5) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#5 0x565b144b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3f44b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#6 0x5659e057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x2c057) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#7 0x565c984b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x5784b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#8 0xf7957f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#9 0xf7958097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#10 0x56592a26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x20a26) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#1 0x565c8b0a in fuzzer::PrintStackTrace() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x56b0a) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#2 0x565ae052 in fuzzer::Fuzzer::CrashCallback() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3c052) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#3 0x565adff2 in fuzzer::Fuzzer::StaticCrashSignalCallback() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3bff2) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#4 0x565c93c9 in fuzzer::CrashHandler(int, siginfo_t*, void*) FuzzerUtilPosix.cpp.o",
+      "#5 0xf7f8e56f  (linux-gate.so.1+0x56f) (BuildId: 3b24e1b1a840a98f5b9bdc26f43b27f8f7614483)",
+      "#6 0xf7f8e548  (linux-gate.so.1+0x548) (BuildId: 3b24e1b1a840a98f5b9bdc26f43b27f8f7614483)",
+      "#7 0xf79c7cde  (/usr/lib32/libc.so.6+0x95cde) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#8 0xf796f700 in raise (/usr/lib32/libc.so.6+0x3d700) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#9 0xf79562fd in abort (/usr/lib32/libc.so.6+0x242fd) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#15 0x566b77e1 in base64encode /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:386:11",
+      "#16 0x566b6d86 in wfanotify_main /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_05/agent7_fuzzer_generator/integration_sources/000_wfanotify_recon.c:189:3",
+      "#18 0x565af82f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3d82f) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#19 0x565b0df5 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3edf5) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#20 0x565b144b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x3f44b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#21 0x5659e057 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x2c057) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#22 0x565c984b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x5784b) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)",
+      "#23 0xf7957f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#24 0xf7958097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#25 0x56592a26 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_f6038b83cdc7/phase_06/agent8_compiler/wfanotify_main_fuzzer+0x20a26) (BuildId: 66570ca21a53afbe9ecce5f354422de94cee2d5b)"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  }
+}

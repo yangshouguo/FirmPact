@@ -1,0 +1,38 @@
+{
+  "_provenance": {
+    "experiment": "Vulnerability discovery (evaluation.tex RQ4, Table tab:rq4-discovered-vulnerabilities).",
+    "recorded_in": "sections/evaluation.tex, experiment/test-0818/最终汇总.md.",
+    "public_status_values": ["exact_cve", "related_family", "potential_0day"],
+    "exposure": {
+      "physical_image_exposure": {"exposed": 8, "eligible": 17, "note": "images with >=1 confirmed target"},
+      "deduplicated_anchor_exposure": {"exposed": 7, "anchors": 16, "note": "Rev.A/B DIR-850L deduplicated under one metadata anchor; not strict KVR"}
+    },
+    "tte_seconds": {
+      "formal_trigger_events": 12,
+      "event_median": 0.280,
+      "event_mean": 1803.14,
+      "event_max": 21630.15,
+      "event_max_source": "DIR-878 long-tail event (~6.01 h)",
+      "image_first_hit_median": 0.339,
+      "images_within_4_45s": "7/8",
+      "note": "One-time pipeline costs (discovery/reconstruction/validation) are reported separately and not folded into TTE."
+    }
+  },
+  "findings": [
+    {"id": "C02", "firmware": "DIR-859 Rev.A 1.03B04", "component": "ssdpcgi", "location": "ssdpcgi_main -> lxmldbc_system -> system", "class": "Command injection", "public_status": "related_family", "public_detail": "Related public CVE family; version mismatch"},
+    {"id": "C03", "firmware": "DIR-859 Rev.A 1.05B03", "component": "ssdpcgi", "location": "Same chain; UUID/URN slot", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2019-20215"},
+    {"id": "C16", "firmware": "DIR-817LW Rev.A 1.00B05", "component": "ssdpcgi", "location": "ssdpcgi_main -> lxmldbc_system -> system", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2025-7932"},
+    {"id": "C17", "firmware": "DIR-817LW Rev.A 1.00B05", "component": "ssdpcgi", "location": "Same chain; ssdpall slot", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2025-7932"},
+    {"id": "N11", "firmware": "DIR-817LW Rev.A 1.00B05", "component": "ssdpcgi", "location": "Same chain; M-SEARCH.sh slot", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2025-7932"},
+    {"id": "C19", "firmware": "DIR-850L Rev.A 1.14B07", "component": "ssdpcgi", "location": "ssdpcgi_main -> lxmldbc_system -> system", "class": "Command injection", "public_status": "potential_0day"},
+    {"id": "C22", "firmware": "DIR-850L Rev.B 2.07B05", "component": "ssdpcgi", "location": "Same chain; shell filename slot", "class": "Command injection", "public_status": "potential_0day"},
+    {"id": "C21", "firmware": "DIR-850L Rev.B 2.07B05", "component": "authcgi", "location": "authcgi_main -> file_write_out -> open", "class": "Path traversal", "public_status": "potential_0day"},
+    {"id": "N09", "firmware": "DIR-645 (version not recorded)", "component": "ssdpcgi", "location": "ssdpcgi_main; HTTP_ST slot", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2025-7192"},
+    {"id": "N10", "firmware": "DIR-645 (version not recorded)", "component": "ssdpcgi", "location": "ssdpcgi_main; shell filename slot", "class": "Command injection", "public_status": "exact_cve", "public_detail": "CVE-2025-7192"},
+    {"id": "C18", "firmware": "DIR-825 Rev.B 2.03", "component": "firmware_upgrade.cgi", "location": "do_upgrade_post -> sub_40ED24 -> strncpy", "class": "Stack overflow", "public_status": "potential_0day", "public_detail": "login prerequisite"},
+    {"id": "M1", "firmware": "DAP-2695 Rev.A 1.11.RC044", "component": "sbin/httpd CGI", "location": "init_cgi -> strncpy", "class": "Memory corruption", "public_status": "potential_0day"},
+    {"id": "M2", "firmware": "Archer AX21 US V3 230219", "component": "httpd CGI/apply", "location": "do_apply_post -> init_cgi -> strncpy", "class": "Memory corruption", "public_status": "potential_0day"},
+    {"id": "M3", "firmware": "DIR-825 Rev.B 2.03", "component": "httpd CGI", "location": "do_ej -> strcat", "class": "Stack overflow", "public_status": "potential_0day"},
+    {"id": "M4", "firmware": "DAP-2695 Rev.A 1.11.RC044", "component": "sbin/httpd CGI", "location": "do_apply_post -> init_cgi -> strncpy", "class": "Memory corruption", "public_status": "potential_0day"}
+  ]
+}

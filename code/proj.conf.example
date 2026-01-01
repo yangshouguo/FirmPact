@@ -1,0 +1,112 @@
+[LLM]
+MODEL = deepseek-v4-flash
+FALLBACK_MODELS =
+BASE_URL = https://api.deepseek.com
+PROVIDER = deepseek
+API_KEY = 
+TEMPERATURE = 0.3
+MAX_TOKENS = 4096
+FAMILY = openai
+# DeepSeek v4 thinking mode requires provider-specific reasoning_content
+# replay after tool calls. Keep it disabled until the client supports that.
+DEEPSEEK_THINKING = disabled
+
+[CLAUDE]
+# Claude Code CLI used by pipeline_runner.py for JSON-configured agents.
+CMD = /root/.local/bin/claude
+# Model passed to Claude Code CLI via --model for LLM-backed agents.
+MODEL = claude-sonnet-4-6
+# Non-interactive pipeline agents must be able to write generated files and run
+# local build commands without stopping for approval.
+PERMISSION_MODE = acceptEdits
+ALLOWED_TOOLS = Read,Write,Edit,MultiEdit,Bash
+
+[IDA_TOOLS]
+# Timeout for normal local IDA export tool calls in seconds.
+CALL_TIMEOUT = 180
+# Dedicated timeout for heavy decompile payload handling. Keep this below WATCHDOG BUSY_GRACE_SECONDS.
+DECOMPILE_TIMEOUT = 180
+
+[AGENT]
+# Max steps per agent
+MAX_STEPS = 50
+# Timeout per agent in seconds
+TIMEOUT_SECONDS = 3000
+# Per-slice timeout inside Agent4 before falling back to local materialization.
+AGENT4_SLICE_TIMEOUT_SECONDS = 180
+# DeepSeek thinking-mode tool calls can loop or fail across turns; keep Agent4 bounded.
+AGENT4_MAX_TURNS = 100
+
+[IDA_NO_MCP]
+# IDA-NO-MCP plugin source. The default points at the vendored submodule.
+SCRIPT_PATH = /root/FirmFuzz/third_party/IDA-NO-MCP/INP.py
+# Optional absolute path to idat/idat64/ida. If empty, PATH and /Applications are searched.
+IDA_PATH = /root/ida/idat
+# Export output used by the local index. EXPORT_DIR overrides EXPORT_ROOT when set.
+EXPORT_ROOT = ./fuzz_outputs/ida_no_mcp_exports
+EXPORT_DIR =
+# Headless export controls.
+EXPORT_TIMEOUT = 1800
+SKIP_AUTO_ANALYSIS = false
+FORCE_REEXPORT = false
+
+[WATCHDOG]
+# Seconds between health checks
+INTERVAL = 10
+# Max failures before restart
+MAX_FAILURES = 20
+# Max wait for server to be ready (seconds)
+STARTUP_TIMEOUT = 100
+# If the server keeps timing out while the process is still alive, treat it as hung after this many consecutive timeouts.
+MAX_BUSY_TIMEOUTS = 6
+# While an MCP tool call is actively running, allow the server to stay "busy" for this many seconds before watchdog restart is allowed.
+# This must stay above DECOMPILE_TIMEOUT so legitimate long decompile calls are not killed early.
+BUSY_GRACE_SECONDS = 300
+
+[PIPELINE]
+# Start agent (1-8)
+START = 1
+# Stop agent (1-8)
+STOP = 8
+# Enable full-analysis mode only when explicitly requested.
+FULL_ANALYSIS = false
+# Output directory for fuzzing results
+OUTPUT_DIR = ./fuzz_outputs
+# Debug default: keep Agent3 bounded to one source entry and one sink unless
+# the CLI explicitly overrides these limits.
+MAX_ENTRY_POINTS = 2
+MAX_SINK_FUNCTIONS = 2
+MAX_SLICES = 150
+AGENT3_MAX_PATHS_PER_SINK = 8
+AGENT3_MAX_PATH_DEPTH = 32
+MAX_RECONSTRUCTION_CONTRACTS = 30
+# LLM semantic analysis after deterministic BFS slicing. Use "off" to disable.
+SEMANTIC_ANALYSIS = llm
+SEMANTIC_ANALYSIS_BUDGET = 20
+CLAUDE_MAX_PROMPT_CHARS = 300000
+AGENT35_MAX_CANDIDATES_PER_BATCH = 20
+AGENT35_MAX_SNIPPETS_PER_CANDIDATE = 6
+AGENT35_MAX_SNIPPET_CHARS = 1200
+# Full-analysis Agent3 controls. These do not affect bounded mode.
+AGENT3_BATCH_SIZE = 10
+AGENT3_MAX_CALLGRAPH_PER_RUN = 0
+# Default long-running fuzzing time window (6 hours). Override with --fuzz-time for day-scale runs.
+FUZZ_MAX_TOTAL_TIME = 21600
+# Keep running after individual crash artifacts are found so longer fuzz campaigns can continue.
+FUZZ_CONTINUE_ON_CRASH = true
+# Bound the number of saved crash artifacts during a long run.
+FUZZ_MAX_CRASHES = 50
+# Disable LeakSanitizer during long fuzz runs so early leaks do not terminate campaigns.
+FUZZ_DETECT_LEAKS = false
+# Optional Agent7 LLM augmentation for evidence-guided PoC-like seeds.
+SEED_LLM_ANALYSIS = true
+AGENT7_MAX_POC_SEEDS = 8
+AGENT7_MAX_SOURCE_SNIPPETS = 6
+AGENT7_MAX_SOURCE_SNIPPET_CHARS = 1500
+AGENT7_MAX_POC_PAYLOAD_BYTES = 4096
+AGENT7_LLM_TIMEOUT = 600
+# Keep full sink observations in their artifact; only bounded unique samples enter state/output records.
+AGENT8_MAX_OBSERVATION_SAMPLES = 64
+AGENT8_MAX_TRACKED_UNIQUE_OBSERVATIONS = 100000
+# Re-enable leak detection when replaying saved crash artifacts for triage.
+REPLAY_DETECT_LEAKS = true

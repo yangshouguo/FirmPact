@@ -1,0 +1,23 @@
+4C0_fuzzer+0x3f6b4) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #10 0x565dd017 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x2c017) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #11 0x5660880b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x5780b) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #12 0xf796af5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+17347 byte(s) (0%) in 26 allocation(s)
+    #0 0x566aadf1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0xf9df1) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #1 0xf7daf6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565f0c01 in std::vector<unsigned char, std::allocator<unsigned char>>::operator=(std::vector<unsigned char, std::allocator<unsigned char>> const&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x3fc01) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #3 0x565eec4f in fuzzer::InputCorpus::AddToCorpus(std::vector<unsigned char, std::allocator<unsigned char>> const&, unsigned int, bool, bool, bool, std::chrono::duration<long long, std::ratio<1ll, 1000000ll>>, std::vector<unsigned int, std::allocator<unsigned int>> const&, fuzzer::DataFlowTrace const&, fuzzer::InputInfo const*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x3dc4f) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #4 0x565ee06e in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x3d06e) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #5 0x565ef89c in fuzzer::Fuzzer::MutateAndTestOne() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x3e89c) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #6 0x565f06b4 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x3f6b4) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #7 0x565dd017 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x2c017) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #8 0x5660880b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/phase_06/agent8_compiler/sub_4164C0_fuzzer+0x5780b) (BuildId: 9aa6ca8a9c3ca22b6a4643d6cce493db7ff350cb)
+    #9 0xf796af5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 5 CopyPart-CMP-ChangeByte-InsertByte-InsertByte- DE: "r>\350\315"-; base unit: 725b45bfabd4d464c120adb896cae90ce5864eec
+
+
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m013_cgibin/contracts/contract_3bfa6a5e9e48/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64: 
+SUMMARY: libFuzzer: out-of-memory
