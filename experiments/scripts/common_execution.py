@@ -250,11 +250,10 @@ def build_ledger(run_roots: Optional[List[Path]] = None) -> List[ContractRecord]
 # --------------------------------------------------------------------------- #
 def aggregate(records: List[ContractRecord]) -> Dict[str, Any]:
     def summarize(recs: List[ContractRecord]) -> Dict[str, int]:
-        gate_recorded = [r for r in recs if (r.gate_pass or r.gate_warn or r.gate_fail
-                                             or r.completed_phases or r.failed_phases)]
+        gate_recorded = sum(bool(r.gate_pass or r.gate_warn or r.gate_fail) for r in recs)
         return {
             "contracts": len(recs),
-            "gate_recorded": len(gate_recorded),
+            "gate_recorded": gate_recorded,
             "compiled": sum(1 for r in recs if r.compiled),
             "fuzz_entry": sum(1 for r in recs if r.fuzz_entry),
             "gate_fail": sum(1 for r in recs if r.gate_fail > 0),

@@ -12,13 +12,14 @@ summary is verified against it, not just transcribed.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "rq3_review.json"
-OUT_DIR = Path("/root/usenix-firmfuzz-paper/experiment_SP")
+OUT_DIR = HERE.parent / "recomputed"
 
 
 def _metrics(reviewed: int, confirmed: int, fp: int, non_vuln: int) -> dict:
@@ -49,7 +50,8 @@ def compute_rq3(data: dict) -> dict:
         "per_verdict": dict(tally),
         "fp_cause_breakdown": {k: v for k, v in fp_causes.items() if k},
         "matches_firmfuzz_config": (
-            tally.get("confirmed", 0) == data["configurations"]["FirmFuzz"]["confirmed"]
+            reviewed_records == data["configurations"]["FirmFuzz"]["reviewed"]
+            and tally.get("confirmed", 0) == data["configurations"]["FirmFuzz"]["confirmed"]
             and tally.get("false_positive", 0) == data["configurations"]["FirmFuzz"]["false_positive"]
             and tally.get("non_vuln", 0) == data["configurations"]["FirmFuzz"]["non_vuln"]
         ),
@@ -76,13 +78,17 @@ def to_latex(result: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Recompute RQ3 from the recorded review.")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    out_dir = parser.parse_args(argv).out_dir
+
     data = json.loads(DATA.read_text(encoding="utf-8"))
     result = compute_rq3(data)
     result["provenance"] = data.get("_provenance", {})
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "RQ3_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    (OUT_DIR / "RQ3_table.tex").write_text(to_latex(result), encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "RQ3_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (out_dir / "RQ3_table.tex").write_text(to_latex(result), encoding="utf-8")
 
     print("RQ3 false positives introduced")
     for name, m in result["configurations"].items():
@@ -92,7 +98,7 @@ def main() -> None:
     v = result["verification"]
     print(f"  per-record re-tally: {v['per_verdict']}  matches FirmFuzz config: {v['matches_firmfuzz_config']}")
     print(f"  FP cause (per-record): {v['fp_cause_breakdown']}  (paper: {result['fp_cause_breakdown_paper']})")
-    print(f"saved: {OUT_DIR/'RQ3_results.json'}  and  {OUT_DIR/'RQ3_table.tex'}")
+    print(f"saved: {out_dir/'RQ3_results.json'}  and  {out_dir/'RQ3_table.tex'}")
 
 
 if __name__ == "__main__":

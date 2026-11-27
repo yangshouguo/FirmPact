@@ -5,7 +5,7 @@ Metrics (all ratios over explicit denominators):
   BSR proxy = contracts producing a compiled ELF / attempted contracts
   CER proxy = contracts reaching the fuzzing phase / attempted contracts
   GRR proxy = contracts with >=1 gate failure / contracts that reached a gate
-  Withheld  = compiled - fuzz_entry, over compiled targets
+  Withheld  = compiled targets without a fuzz entry, over compiled targets
 
 Every value is read from the shared ledger (common_execution.build_ledger); this
 script performs no independent crawl and invents nothing.  When the parsed run
@@ -15,13 +15,19 @@ never ambiguous.
 """
 from __future__ import annotations
 
+import argparse
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, List
 
 from common_execution import (
-    DEFAULT_RUN_ROOTS, OUT_DIR, ContractRecord, aggregate, build_ledger, load_ledger,
+    ContractRecord, aggregate, build_ledger, load_ledger,
 )
+
+EXPERIMENTS = Path(__file__).resolve().parent.parent
+RESULTS_DIR = EXPERIMENTS / "results"
+OUT_DIR = EXPERIMENTS / "recomputed"
 
 POOL_ORDER = ["overall", "prior-paper-overlap", "cve-anchor", "additional", "unclassified"]
 POOL_LABEL = {
@@ -39,6 +45,7 @@ def _pct(num: int, den: int) -> float:
 
 def compute_rq2(records: List[ContractRecord]) -> Dict[str, Any]:
     agg = aggregate(records)
+    withheld_by_pool = Counter(r.pool for r in records if r.compiled and not r.fuzz_entry)
 
     def row(name: str, s: Dict[str, int]) -> Dict[str, Any]:
         attempts = s["contracts"]
@@ -46,7 +53,7 @@ def compute_rq2(records: List[ContractRecord]) -> Dict[str, Any]:
         compiled = s["compiled"]
         fuzz = s["fuzz_entry"]
         gate_fail = s["gate_fail"]
-        withheld = compiled - fuzz
+        withheld = sum(withheld_by_pool.values()) if name == "overall" else withheld_by_pool[name]
         return {
             "dataset": POOL_LABEL.get(name, name),
             "attempts": attempts,
@@ -98,26 +105,29 @@ def to_latex(result: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
-    import argparse
-
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description="Compute RQ2 reconstruction-success metrics.")
-    ap.add_argument("--run-root", action="append", default=None)
-    ap.add_argument("--from-ledger", action="store_true",
-                    help="Load the saved ledger instead of re-parsing the run tree.")
-    ap.add_argument("--out-dir", default=str(OUT_DIR))
-    args = ap.parse_args()
+    source = ap.add_mutually_exclusive_group()
+    source.add_argument("--run-root", type=Path, action="append",
+                        help="Read archived records from a run tree (repeatable).")
+    source.add_argument("--ledger-dir", type=Path,
+                        help="Directory containing ledger.json (default: bundled results).")
+    source.add_argument("--from-ledger", action="store_true",
+                        help="Read ledger.json from --out-dir if supplied, or the bundled results.")
+    ap.add_argument("--out-dir", type=Path)
+    args = ap.parse_args(argv)
 
-    out_dir = Path(args.out_dir)
-    if args.from_ledger:
-        records = load_ledger(out_dir)
-        roots = ["(saved ledger)"]
+    out_dir = args.out_dir or OUT_DIR
+    if args.run_root:
+        records = build_ledger(args.run_root)
+        roots = [str(root) for root in args.run_root]
     else:
-        roots = [Path(p) for p in args.run_root] if args.run_root else DEFAULT_RUN_ROOTS
-        records = build_ledger(roots)
+        ledger_dir = (args.out_dir if args.from_ledger else args.ledger_dir) or RESULTS_DIR
+        records = load_ledger(ledger_dir)
+        roots = ["(saved ledger)"]
 
     result = compute_rq2(records)
-    result["run_roots"] = [str(r) for r in roots]
+    result["run_roots"] = roots
 
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "RQ2_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")

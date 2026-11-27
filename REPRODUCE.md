@@ -1,31 +1,47 @@
 # Reproduction Notes
 
-This artifact separates **what the pipeline does** (`code/`) from **the recorded
-results** (`experiments/`). Full end-to-end reruns require firmware images, an
-IDA export, and an LLM endpoint; the records here let a reviewer re-derive every
-reported metric without that infrastructure.
+The recorded results in this artifact support offline recomputation. The
+pipeline implementation lives in `code/`. End-to-end execution requires
+firmware images, IDA exports, and an LLM endpoint.
 
 ## 1. Environment for the pipeline (`code/`)
-- Python 3.10+, `clang` with 32-bit multilib (see `code/CLAUDE.md`).
+- Python 3.11+, `clang` with 32-bit multilib (see `code/CLAUDE.md`).
 - The `claude` CLI, pointed at any OpenAI/Anthropic-compatible endpoint.
 - Copy `code/proj.conf.example` to `code/proj.conf` and fill in `API_KEY`
-  (left blank in this artifact). No credentials are distributed.
+  (left blank in the template).
 - Validate wiring: `python3 code/pipeline_runner.py --validate`.
 
-## 2. Recomputing the research questions (`experiments/`)
-Each `RQ*.py` reads the records under `experiments/results/` (and
-`experiments/scripts/data/`) and prints the figures the paper reports.
+## 2. Recomputing the research questions
 
-- **RQ1** — semantic-drift detection (DDR/FNR over the injected mutation set).
-- **RQ2** — build-and-fuzz-stage yield from `ledger.{json,csv}`.
-- **RQ3** — pipeline-introduced false positives (ACR, FPR, FP-cause split) from
-  `final_adjudication.csv` (169-record merged ledger).
-- **RQ4** — confirmed vulnerability instances, class distribution, and
-  public-record (CVE) status, plus time-to-exposure.
+Run these commands from the artifact root with Python 3.10 or newer.
 
-> The scripts contain absolute paths from the original environment. Point them at
-> this repository's `experiments/` directory (edit the path constants at the top
-> of each script, or set the documented environment variables) before running.
+```bash
+python3 experiments/scripts/run_all.py --out-dir experiments/recomputed
+```
+
+To recompute an individual result, use the corresponding command.
+
+```bash
+python3 experiments/scripts/RQ1.py --out-dir experiments/recomputed
+python3 experiments/scripts/RQ2.py --out-dir experiments/recomputed
+python3 experiments/scripts/RQ3.py --out-dir experiments/recomputed
+python3 experiments/scripts/RQ4.py --summary-only --out-dir experiments/recomputed
+```
+
+- **RQ1** reads `scripts/data/rq1_mutations.json` and recomputes DDR and FNR for
+  163 injected mutations. `results/RQ1_combined_results.json` records a separate
+  expanded experiment covering 3,914 mutations.
+- **RQ2** reads `results/ledger.json` and recomputes yield over 1,543 attempts.
+  It counts builds without a fuzz entry directly and computes the gate-failure
+  rate over the 1,541 attempts with a recorded pass, warning, or failure.
+  The 1,617-attempt RQ2 table in the comparison draft requires a different ledger.
+- **RQ3** reads `scripts/data/rq3_review.json` and recomputes ACR and FPR for
+  the 39-record comparison. The 130-row `results/final_adjudication.csv` is a
+  separate ledger.
+- **RQ4** reads `scripts/data/rq4_findings.json` and recomputes finding counts,
+  public-record and class breakdowns, and exposure percentages. The 0.280 s
+  event median comes from the recorded timing summary. Independent timing
+  recomputation requires the campaign timing records.
 
 ## 3. Inspecting individual findings
 `experiments/adjudication_package/<firmware>/contracts/<id>/` holds, per

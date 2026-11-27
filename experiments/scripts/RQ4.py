@@ -12,21 +12,18 @@ reported alongside, never silently substituted.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import statistics
 from collections import Counter
 from pathlib import Path
 from typing import List, Optional
 
+from common_execution import build_ledger
+
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "rq4_findings.json"
-OUT_DIR = Path("/root/usenix-firmfuzz-paper/experiment_SP")
-
-# Reuse the ledger to locate crash artifacts for TTE cross-check.
-try:
-    from common_execution import DEFAULT_RUN_ROOTS, build_ledger
-except Exception:  # pragma: no cover
-    DEFAULT_RUN_ROOTS, build_ledger = [], None
+OUT_DIR = HERE.parent / "recomputed"
 
 
 def _crash_tte_seconds(crash: dict) -> Optional[float]:
@@ -39,12 +36,10 @@ def _crash_tte_seconds(crash: dict) -> Optional[float]:
     return None
 
 
-def _artifact_tte() -> List[float]:
+def _artifact_tte(run_roots: list[Path]) -> List[float]:
     """Collect any TTE values recorded in crash_report.json across the run tree."""
-    if not build_ledger:
-        return []
     values: List[float] = []
-    for rec in build_ledger(DEFAULT_RUN_ROOTS):
+    for rec in build_ledger(run_roots):
         p = Path(rec.path) / "crash_report.json"
         if not p.is_file():
             continue
@@ -58,7 +53,7 @@ def _artifact_tte() -> List[float]:
     return values
 
 
-def compute_rq4(data: dict) -> dict:
+def compute_rq4(data: dict, run_roots: list[Path] | None = None) -> dict:
     findings = data["findings"]
     status = Counter(f["public_status"] for f in findings)
     by_class = Counter(f["class"] for f in findings)
@@ -66,7 +61,7 @@ def compute_rq4(data: dict) -> dict:
     exposure = prov["exposure"]
     tte = dict(prov["tte_seconds"])
 
-    art = _artifact_tte()
+    art = _artifact_tte(run_roots) if run_roots else []
     if art:
         tte["artifact_recorded_values"] = sorted(round(x, 3) for x in art)
         tte["artifact_median"] = round(statistics.median(art), 3)
@@ -74,8 +69,8 @@ def compute_rq4(data: dict) -> dict:
                                 "run tree present; compare against the published event_median.")
     else:
         tte["artifact_median"] = None
-        tte["artifact_note"] = ("No per-crash TTE field present in the archived run tree; "
-                                "published TTE retained from evaluation.tex ground truth.")
+        tte["artifact_note"] = ("No independent timing sample available. "
+                                "The event median comes from the recorded summary.")
 
     return {
         "total_findings": len(findings),
@@ -112,13 +107,26 @@ def to_latex(result: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Recompute RQ4 from the recorded findings.")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    parser.add_argument("--summary-only", action="store_true", help="Write only the aggregate JSON.")
+    parser.add_argument("--run-root", type=Path, action="append",
+                        help="Read archived timing records from a run tree (repeatable).")
+    args = parser.parse_args(argv)
+
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    result = compute_rq4(data)
-    result["provenance"] = data.get("_provenance", {})
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "RQ4_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    (OUT_DIR / "RQ4_table.tex").write_text(to_latex(result), encoding="utf-8")
+    result = compute_rq4(data, args.run_root)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    output = args.out_dir / "RQ4_results.json"
+    if args.summary_only:
+        del result["findings"]
+    else:
+        result["provenance"] = data.get("_provenance", {})
+        table = args.out_dir / "RQ4_table.tex"
+        table.write_text(to_latex(result), encoding="utf-8")
+        print(f"saved: {table}")
+    output.write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     print("RQ4 vulnerability discovery")
     print(f"  confirmed findings : {result['total_findings']}")
@@ -132,7 +140,7 @@ def main() -> None:
           f"({result['anchor_exposure_pct']}%)")
     print(f"  TTE event median   : {result['tte']['event_median']} s "
           f"(artifact-derived median: {result['tte'].get('artifact_median')})")
-    print(f"saved: {OUT_DIR/'RQ4_results.json'}  and  {OUT_DIR/'RQ4_table.tex'}")
+    print(f"saved: {output}")
 
 
 if __name__ == "__main__":

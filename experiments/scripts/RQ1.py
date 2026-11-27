@@ -12,12 +12,13 @@ experiment outcome.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "rq1_mutations.json"
-OUT_DIR = Path("/root/usenix-firmfuzz-paper/experiment_SP")
+OUT_DIR = HERE.parent / "recomputed"
 
 
 def compute_rq1(data: dict) -> dict:
@@ -55,20 +56,24 @@ def to_latex(result: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Recompute RQ1 from the recorded mutation tallies.")
+    parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    out_dir = parser.parse_args(argv).out_dir
+
     data = json.loads(DATA.read_text(encoding="utf-8"))
     result = compute_rq1(data)
     result["provenance"] = data.get("_provenance", {})
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUT_DIR / "RQ1_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
-    (OUT_DIR / "RQ1_table.tex").write_text(to_latex(result), encoding="utf-8")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "RQ1_results.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (out_dir / "RQ1_table.tex").write_text(to_latex(result), encoding="utf-8")
 
     print("RQ1 drift detection")
     print(f"{'Class':<28s} {'Inj':>4s} {'Caught':>6s} {'DDR':>7s} {'FNR':>6s}")
     for r in result["rows"]:
         print(f"{r['class']:<28s} {r['injected']:>4d} {r['caught']:>6d} "
               f"{r['DDR_pct']:>6.1f}% {r['FNR_pct']:>5.1f}%")
-    print(f"saved: {OUT_DIR/'RQ1_results.json'}  and  {OUT_DIR/'RQ1_table.tex'}")
+    print(f"saved: {out_dir/'RQ1_results.json'}  and  {out_dir/'RQ1_table.tex'}")
 
 
 if __name__ == "__main__":

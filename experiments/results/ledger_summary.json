@@ -1,7 +1,7 @@
 {
   "overall": {
     "contracts": 1543,
-    "gate_recorded": 1543,
+    "gate_recorded": 1541,
     "compiled": 324,
     "fuzz_entry": 223,
     "gate_fail": 1342,
@@ -54,7 +54,7 @@
     },
     "unclassified": {
       "contracts": 564,
-      "gate_recorded": 564,
+      "gate_recorded": 562,
       "compiled": 264,
       "fuzz_entry": 188,
       "gate_fail": 398,
