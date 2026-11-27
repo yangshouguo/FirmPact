@@ -1,0 +1,55 @@
+{
+  "agent_id": "agent45_state_modeler",
+  "name": "EnvironmentAndFilesystemStateSynthesizer",
+  "version": "1.0",
+  "description": "Deterministically synthesizes the minimal firmware environment and filesystem state model required by the selected entry-to-sink semantic contract before harness generation.",
+  "pipeline_stage": 4.5,
+  "pipeline": {
+    "upstream": ["agent4_decompiler"],
+    "downstream": ["agent5_fuzzer_generator"],
+    "output_passed_to_downstream": [
+      "firmware_state_model_path",
+      "state_model_report"
+    ]
+  },
+  "llm": {
+    "required": false
+  },
+  "input_schema": {
+    "type": "object",
+    "required": ["source_files", "entry_function"],
+    "properties": {
+      "source_files": { "type": "array", "items": { "type": "string" } },
+      "entry_function": { "type": "string" },
+      "output_dir": { "type": "string", "default": "./fuzz_output" },
+      "selected_contract": { "type": "object" },
+      "ida_export_dir": { "type": "string" },
+      "critical_semantic_stubs": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "firmware_state_model_path"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "firmware_state_model_path": { "type": "string" },
+      "state_model_report": { "type": "string" },
+      "contract_id": { "type": "string" },
+      "state_model_summary": { "type": "object" },
+      "state_warnings": { "type": "array", "items": { "type": "string" } },
+      "error": { "type": "string" }
+    }
+  },
+  "state_model_schema": {
+    "contract_id": "Selected semantic contract identifier.",
+    "entry": "Reconstructed entry function.",
+    "sink": "Security-relevant sink.",
+    "environment_variables": "Required envp state, defaults, source evidence, and fuzzability.",
+    "filesystem_fixtures": "Firmware absolute paths that must exist in the host sandbox.",
+    "filesystem_sandbox_policy": "General host-side filesystem method: worker-specific writable roots, shared read-only fixture roots, read/write resolution order, and required harness features.",
+    "path_remaps": "Firmware-to-host path prefix mappings used by harness/runtime shims.",
+    "input_channels": "External channels that may carry fuzz bytes into the target.",
+    "sink_observation": "Policies for intercepting security sinks without executing unsafe host effects.",
+    "reset_policy": "Per-testcase restoration/cleanup policy for mutable state."
+  }
+}

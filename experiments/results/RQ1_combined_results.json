@@ -1,0 +1,37 @@
+{
+ "protocol": "expanded-dataset RQ1 drift injection; caught iff gate verdict != bounded_path_equivalent; n/a excluded",
+ "admitted_pairs": 891,
+ "spsc_pairs_total": 1567,
+ "classes": [
+  {
+   "class": "sink_argument_replacement",
+   "injected": 2629,
+   "caught": 2575,
+   "not_applicable": 44,
+   "ddr_pct": 97.9,
+   "fnr_pct": 2.1
+  },
+  {
+   "class": "path_guard_deletion",
+   "injected": 653,
+   "caught": 648,
+   "not_applicable": 2020,
+   "ddr_pct": 99.2,
+   "fnr_pct": 0.8
+  },
+  {
+   "class": "abi_register_permutation",
+   "injected": 632,
+   "caught": 619,
+   "not_applicable": 259,
+   "ddr_pct": 97.9,
+   "fnr_pct": 2.1
+  }
+ ],
+ "overall": {
+  "injected": 3914,
+  "caught": 3842,
+  "ddr_pct": 98.2,
+  "fnr_pct": 1.8
+ }
+}

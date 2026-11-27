@@ -1,0 +1,611 @@
+{
+  "artifact_digests": {
+    "aliases": "242b016df6580c9003e816dbbfa3701c50f4f6d7166c98455decd00924c205dc",
+    "binary": "17946fac17dd5d95d4a0f3e7406d7cff99a731bcaf61d733cedba56204296817",
+    "cfg_node_count": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+    "contract": "f3d5d6527be9ddce3da8eaf1b7ae7670579e2f350b00b6f42100138de3fd3ac9",
+    "contract_id": "868306acad3f3d97fe8c8128f1c003b5b1a0db01fbb6f62cf25a253532fcd3c1",
+    "event_reachability_dnf": "b06055dfe7bbd5f2b217ba47680f9c0e8fa2048012db773a0ab76e3798aa4be6",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "7b0065572bcb6a826fe1274cff5b2ea59ae85ed10b9c757890b3bcb1bad4b4a9",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "7245848a511cbbece61b455a0e5a96cfac3c12b88f302f8d37e68dff6110e0a1",
+    "requested_function": "7b0065572bcb6a826fe1274cff5b2ea59ae85ed10b9c757890b3bcb1bad4b4a9",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "c646a6a725be0c71ac60ad6d245f451d11fbbde928ed82c64901d086296a510d",
+    "sink_aliases": "1f0cf7a0631ca2c5eceab5d6f8833e40daef86133d59f9141ef81c28d5c22bbe",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "6a69d54e9925e5f39c9d600c22ae082e5b3f1aaf967984807f9c6ec1bfa9ae2a",
+    "source_sha256": "dd561be907b2c5ebc58534248704eafb26590e8228a9881a4bbae9341fc67cf9",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "nvram_safe_get",
+        "pos": 606,
+        "variable": "v4"
+      },
+      {
+        "callee": "fopen",
+        "pos": 750,
+        "variable": "v5"
+      },
+      {
+        "callee": "ftell",
+        "pos": 850,
+        "variable": "v7"
+      },
+      {
+        "callee": "malloc",
+        "pos": 868,
+        "variable": "v8"
+      },
+      {
+        "callee": "strstr",
+        "pos": 992,
+        "variable": "v10"
+      },
+      {
+        "callee": "strchr",
+        "pos": 1045,
+        "variable": "v11"
+      },
+      {
+        "callee": "strstr",
+        "pos": 1161,
+        "variable": "v10"
+      },
+      {
+        "callee": "strchr",
+        "pos": 1214,
+        "variable": "v11"
+      }
+    ],
+    "cfg_node_count": 40,
+    "contract_id": "contract_e40884913808",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:ftell:truthy",
+          "!call_result:nvram_match:truthy",
+          "!call_result:strchr:truthy",
+          "!string_compare:string:equal",
+          "call_result:fopen:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:ftell:truthy",
+          "!call_result:nvram_match:truthy",
+          "!string_compare:string:equal",
+          "call_result:fopen:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:ftell:truthy",
+          "!call_result:strchr:truthy",
+          "call_result:fopen:truthy",
+          "call_result:nvram_match:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:ftell:truthy",
+          "call_result:fopen:truthy",
+          "call_result:nvram_match:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:nvram_match:truthy",
+          "!call_result:strchr:truthy",
+          "!string_compare:string:equal",
+          "call_result:fopen:truthy",
+          "call_result:malloc:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:nvram_match:truthy",
+          "!string_compare:string:equal",
+          "call_result:fopen:truthy",
+          "call_result:malloc:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:strchr:truthy",
+          "call_result:fopen:truthy",
+          "call_result:malloc:truthy",
+          "call_result:nvram_match:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "call_result:fopen:truthy",
+          "call_result:malloc:truthy",
+          "call_result:nvram_match:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_4260D0",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "memcpy",
+        "identity": "memcpy",
+        "pos": 0,
+        "raw_args": [
+          "& p_byte_bytes",
+          "v10",
+          "v11 - v10"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_4260D0",
+    "role": "original",
+    "sink": "memcpy",
+    "sink_aliases": [
+      "memcpy",
+      "sink_hook_memcpy",
+      "wrapped_memcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/4260D0.c",
+    "source_sha256": "e2d54f0cee6aa027a5120feea61a26f7308d2b11d29c9d3874a3056feab12d40"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x4260d0",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_4260D0",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_a17ba2eeff5f0e59",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:ftell:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:strchr:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:nvram_match:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:ftell:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:nvram_match:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:strchr:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:malloc:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:nvram_match:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:malloc:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:nvram_match:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:ftell:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:nvram_match:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:strchr:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "string_compare:string:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:ftell:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:nvram_match:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "string_compare:string:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:nvram_match:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:strchr:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "string_compare:string:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:malloc:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:nvram_match:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "string_compare:string:equal",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:malloc:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "memcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "memcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:ftell:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:malloc:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:nvram_match:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strchr:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strstr:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "string_compare:string:equal",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

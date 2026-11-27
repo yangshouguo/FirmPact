@@ -1,0 +1,128 @@
+{
+  "artifact_digests": {
+    "aliases": "a2f8769102656c6fb8472f9224db622064ad5c076bbef1e40919c82bf3b75395",
+    "binary": "ba834b12016c6dd07d7fc7b344a0a790e0f6a7099615d6152f5ef006506c1291",
+    "cfg_node_count": "86e50149658661312a9e0b35558d84f6c6d3da797f552a9657fe0558ca40cdef",
+    "contract": "9b4d35d08edb67db5038f9009919bebd5db6988386f824cabd75ba41f30378cb",
+    "contract_id": "456d9f1cdebfa20ce796ab21546b4e170567215e74a8e3b35b71469b2e1b3434",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "224f62452ff0dfceea77f45bafc4c0fbd27801a46d4b01775156f74ec6bafcfc",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "9e5873a5ef1da8c8f4e81e6797a2ff0fcd99db5c3b61de8fc6d7f5b5a3d6e441",
+    "requested_function": "224f62452ff0dfceea77f45bafc4c0fbd27801a46d4b01775156f74ec6bafcfc",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "20cc161adff909bf9168bd83d6f87e276fa2c7463344151a2bd53a72b49f7e93",
+    "sink_aliases": "42a27d9d6369d6266520b2cb992f197a0f250b42423629c58f0e57f242925075",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "ffa3851066d0b8ffa580fe41cdf6eb8004d2bfc7bf7163d7e119b6ef5d7f163c",
+    "source_sha256": "83dbf39f3ed34d9c46a4fd5468605d1f05b76faffcc5bbccc2870bb0a7d6c018",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "popen",
+        "pos": 392,
+        "variable": "v4"
+      },
+      {
+        "callee": "int",
+        "pos": 771,
+        "variable": "IO_write_base"
+      },
+      {
+        "callee": "fgetc",
+        "pos": 873,
+        "variable": "IO_write_base"
+      },
+      {
+        "callee": "strlen",
+        "pos": 1064,
+        "variable": "v9"
+      }
+    ],
+    "cfg_node_count": 34,
+    "contract_id": "contract_fe8f48a92428",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_414330",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "popen",
+        "identity": "popen",
+        "pos": 5,
+        "raw_args": [
+          "a1",
+          "\"r\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_414330",
+    "role": "original",
+    "sink": "popen",
+    "sink_aliases": [
+      "popen",
+      "sink_hook_popen",
+      "wrapped_popen"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-818lw_reva_export_for_ai/decompile/414330.c",
+    "source_sha256": "71f555ec7a351b29b3ff434a23fa44c892cd24a88cd9963460cd3d0ba76f7384"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x414330",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_414330",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_bbd2418ffa49f9b7",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": true,
+      "identity": "popen",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "popen"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

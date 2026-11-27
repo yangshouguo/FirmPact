@@ -1,0 +1,43 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Log files
+*.log
+
+# Generated fuzz outputs (entry point directories)
+*_main/
+*_fuzzer
+
+# Local Agent5 verification scratch dirs
+tmp_agent5_*/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# IDA MCP server (external repo)
+autogen_system/ida_mcp_server_github/
+
+mcp_examples/
+
+# Pipeline and evaluation artifacts
+fuzz_outputs/
+evaluation/
+
+# IDA databases
+*.i64
+
+# Test artifacts
+a.out
+*.o
+oom-*
+
+scandir_main/
+ida_no_mcp_exports/
+pipeline_output/

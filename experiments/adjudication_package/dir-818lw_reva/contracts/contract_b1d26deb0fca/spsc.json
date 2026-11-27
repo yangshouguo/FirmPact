@@ -1,0 +1,354 @@
+{
+  "artifact_digests": {
+    "aliases": "1cfc42f99051d78066e2488f3189c8092e60ab9b841925cb03f84f48c250e01a",
+    "binary": "4c338795e25b6553e55fd522b085a1675619018d736bf149bf3625961bd0913d",
+    "cfg_node_count": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+    "contract": "4581e039eff272815bfa1c47b642a944965d5e901126abca2f3907c2a7f6141f",
+    "contract_id": "0a3d0906f9ccfe1bb74ebf2aa8e53630b5e15e1e4384192b4781009cd2e7c4a0",
+    "event_reachability_dnf": "615eca76e7f89fe2b3834e93cc2953d6f00a2323e50c192af44697874b5db093",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "f72588ee3e9f582137f06b75f22ed8e02fc645fb9b84a92aca3a8f38b92e7095",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "e40e7446a1cb1f72f76b6385d8789d00e2cba0940c7510a9efbc20ee072aaaa6",
+    "requested_function": "f72588ee3e9f582137f06b75f22ed8e02fc645fb9b84a92aca3a8f38b92e7095",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "246108508210e96e9307313813c223f9194675982e66aba1947480d16216156f",
+    "source_sha256": "b9630550b21ad6525589691207a2a665d5b2a42322bd7ae9737becf70c267eab",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "sobj_new",
+        "pos": 417,
+        "variable": "v2"
+      },
+      {
+        "callee": "sobj_new",
+        "pos": 444,
+        "variable": "v4"
+      },
+      {
+        "callee": "getenv",
+        "pos": 471,
+        "variable": "v3"
+      },
+      {
+        "callee": "getenv",
+        "pos": 575,
+        "variable": "string"
+      },
+      {
+        "callee": "sobj_get_string",
+        "pos": 1451,
+        "variable": "string"
+      }
+    ],
+    "cfg_node_count": 60,
+    "contract_id": "contract_b1d26deb0fca",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:getenv:truthy",
+          "!call_result:sobj_strcmp:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:getenv:truthy",
+          "call_result:sobj_strcmp:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:sobj_new:truthy",
+          "!call_result:sobj_strcmp:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:sobj_new:truthy",
+          "call_result:sobj_strcmp:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "!call_result:sobj_strcmp:truthy",
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "call_result:sobj_new:truthy",
+          "call_result:sobj_strcmp:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_40B280",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "( char * ) ( a1 + 256 )",
+          "string"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_40B280",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-818lw_reva_export_for_ai/decompile/40B280.c",
+    "source_sha256": "48c641a4d67da0dd2c98d5de6efdc1593f347c16f9ac097aa787da87765ce380"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x40b280",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_40B280",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_4a1b278c9a44cc12",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:getenv:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:sobj_strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:getenv:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:sobj_strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:sobj_new:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "arg": {
+                  "name": "call_result:sobj_strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:sobj_new:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:sobj_strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:sobj_strcmp:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:sobj_new:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:sobj_new:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:sobj_strcmp:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:getenv:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sobj_new:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sobj_strcmp:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

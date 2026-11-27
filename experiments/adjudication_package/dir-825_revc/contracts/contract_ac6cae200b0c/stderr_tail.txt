@@ -1,0 +1,84 @@
+ 3 ShuffleBytes-ChangeBinInt-EraseBytes-
+#679656	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 70 rss: 1002Mb L: 94/4895 MS: 1 EraseBytes-
+#685029	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 68 rss: 1002Mb L: 2159/4895 MS: 3 CrossOver-CrossOver-CrossOver-
+#685941	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 68 rss: 1002Mb L: 569/4895 MS: 2 ChangeByte-EraseBytes-
+#686922	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 68 rss: 1002Mb L: 509/4895 MS: 1 EraseBytes-
+#687526	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 67 rss: 1002Mb L: 2276/4895 MS: 4 ShuffleBytes-EraseBytes-InsertRepeatedBytes-CrossOver-
+#688839	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 67 rss: 1002Mb L: 2105/4895 MS: 3 CopyPart-ChangeByte-EraseBytes-
+#689215	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 67 rss: 1002Mb L: 1992/4895 MS: 1 EraseBytes-
+#689987	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 67 rss: 1002Mb L: 150/4895 MS: 2 ChangeByte-EraseBytes-
+#692314	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 66 rss: 1002Mb L: 1436/4895 MS: 2 CMP-EraseBytes- DE: "\263rm"-
+#694161	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 66 rss: 1002Mb L: 2143/4895 MS: 2 ChangeBinInt-EraseBytes-
+#694823	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 66 rss: 1002Mb L: 1951/4895 MS: 2 CopyPart-EraseBytes-
+#695736	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 65 rss: 1002Mb L: 3641/4895 MS: 3 ChangeASCIIInt-ChangeByte-EraseBytes-
+#695810	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 65 rss: 1002Mb L: 93/4895 MS: 4 CopyPart-ChangeByte-ChangeBit-EraseBytes-
+#696516	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 65 rss: 1002Mb L: 145/4895 MS: 1 EraseBytes-
+#697225	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 65 rss: 1002Mb L: 1103/4895 MS: 4 InsertByte-ChangeBit-ChangeASCIIInt-EraseBytes-
+#698724	REDUCE cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 65 rss: 1002Mb L: 1432/4895 MS: 4 InsertByte-ShuffleBytes-ChangeByte-EraseBytes-
+#699684	DONE   cov: 103 ft: 278 corp: 53/49Kb lim: 5499 exec/s: 64 rss: 1002Mb
+###### Recommended dictionary. ######
+"CONTENT_LENGTH" # Uses: 1338
+"\365\245@i" # Uses: 1462
+"\377\377\377\377\377\377\377\377" # Uses: 1307
+"\000\000\000\000\000\000\000\000" # Uses: 1355
+"SHELL" # Uses: 1439
+"\377\377" # Uses: 1458
+"HTTP_COOKIE" # Uses: 1231
+"CONTENT_L~T" # Uses: 1332
+"\001\000" # Uses: 1431
+"QUERY'STRING" # Uses: 1256
+"\001\000\000\000" # Uses: 1421
+"\001\000\000\000\000\000\000\000" # Uses: 1358
+"\000\020\240\232" # Uses: 1360
+"\200\376\266\357" # Uses: 1412
+"CONTENT_TYPE" # Uses: 1258
+"|\017" # Uses: 1354
+"HTTP_" # Uses: 1380
+"\002\000" # Uses: 1422
+"K\000" # Uses: 1460
+"REQUS" # Uses: 1252
+"7\000\000\000" # Uses: 1273
+"\377\017\362\370" # Uses: 1287
+"3\000\240\366" # Uses: 1296
+"HTTP_SOAXACTIO" # Uses: 1153
+"\000\000" # Uses: 1283
+"\241C3\361" # Uses: 1263
+"\365\245\0004" # Uses: 1211
+"CONTENT_LENG" # Uses: 1084
+"^.\253\253RST]_M\215" # Uses: 1031
+"2 F" # Uses: 1178
+"e\000" # Uses: 1200
+"O\304" # Uses: 1164
+"\377\377\004s" # Uses: 1165
+"QUERY_STRING" # Uses: 1033
+"\000\000\000\000" # Uses: 1098
+"CONTENT" # Uses: 986
+"\366\252@\034" # Uses: 974
+"2fuzz;125559e7" # Uses: 813
+"'\200\245\366" # Uses: 899
+"\367\252\200i" # Uses: 914
+"\001\015" # Uses: 905
+"\001\000\0007" # Uses: 869
+"\355\020\241\366" # Uses: 873
+"\214\002" # Uses: 854
+"RST_METHOD\377\377\004s" # Uses: 667
+"HTTP_SOAPACTION" # Uses: 677
+"me\":i" # Uses: 586
+"\377\377\377\377" # Uses: 536
+"\366\254\300," # Uses: 527
+"\377m" # Uses: 549
+"\223\011" # Uses: 492
+"\207A\177V" # Uses: 412
+"RMQUEST_MEDr" # Uses: 328
+"EQUES" # Uses: 329
+"\001\031I\367" # Uses: 337
+"SHELmri" # Uses: 264
+"HTTP_SOAPACTIO" # Uses: 240
+"\340\220\250\366" # Uses: 297
+"REQUEST_METH" # Uses: 205
+"\377\377\377\367" # Uses: 116
+"\3248\207\177" # Uses: 112
+"8R\254\366" # Uses: 63
+"\263rm" # Uses: 8
+###### End of recommended dictionary. ######
+Done 699684 runs in 10801 second(s)

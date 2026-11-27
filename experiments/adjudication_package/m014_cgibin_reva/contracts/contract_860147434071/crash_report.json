@@ -1,0 +1,176 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/seeds",
+    "-max_total_time=10800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": 77,
+  "run_status": "vulnerability_found",
+  "failure_kind": "vulnerability_trigger",
+  "failure_subtype": "confirmed_non_memory_vulnerability",
+  "diagnostic_confidence": "high",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput",
+    "FIRMFUZZ_VULN_SIGNAL observed"
+  ],
+  "error": "",
+  "elapsed_seconds": 0.10598495102021843,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 0.10598495102021843,
+  "expected_runtime_seconds": 10800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "completed",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": true,
+  "vulnerability_signal_class": "command_injection",
+  "vulnerability_signal_sink": "popen",
+  "vulnerability_signal_reason": "fuzz_controlled_command_metacharacter",
+  "trigger_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/crash-c686d695365456c4fa4e969f4d1c7dc078d8e289"
+  ],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/crash-c686d695365456c4fa4e969f4d1c7dc078d8e289"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/crash-c686d695365456c4fa4e969f4d1c7dc078d8e289"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "no_valid_poc_seed_records",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/sink_observation_report.json",
+  "stderr_tail": "8 0xf7916700 in raise (/usr/lib32/libc.so.6+0x3d700) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #9 0xf78fd2fd in abort (/usr/lib32/libc.so.6+0x242fd) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #10 0x5671526f in firmfuzz_signal_if_confirmed /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_05/agent7_fuzzer_generator/firmfuzz_hook_runtime/firmfuzz_sink_hooks.c:203:71\n    #11 0x56715359 in sink_hook_popen /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_05/agent7_fuzzer_generator/firmfuzz_hook_runtime/firmfuzz_sink_hooks.c:234:238\n    #12 0x56719269 in sub_4148A0 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:151:10\n    #13 0x56713ca6 in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_05/agent7_fuzzer_generator/sub_4148A0_fuzzer.c:42:11\n    #14 0x5660d83f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3e83f) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #15 0x5660cdac in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3ddac) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #16 0x5660ef19 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3ff19) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #17 0x5660f45b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x4045b) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #18 0x565fc067 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x2d067) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #19 0x5662785b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x5885b) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n    #20 0xf78fef5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #21 0xf78ff097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #22 0x565f0a36 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x21a36) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)\n\nNOTE: libFuzzer has rudimentary signal handlers.\n      Combine libFuzzer with AddressSanitizer or similar for better crash reports.\nSUMMARY: libFuzzer: deadly signal\nMS: 0 ; base unit: 0000000000000000000000000000000000000000\n0x61,0x3b,0x62,0x26,0x26,0x63,0x7c,0x7c,0x64,0x7c,0x65,\na;b&&c||d|e\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/crashes/crash-c686d695365456c4fa4e969f4d1c7dc078d8e289\nBase64: YTtiJiZjfHxkfGU=\n",
+  "stdout_tail": "",
+  "contract_id": "contract_860147434071",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/sink_observation_report.json",
+    "total_count": 3,
+    "unique_count": 3,
+    "duplicate_count": 0,
+    "sample_count": 3,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {},
+  "vulnerability_evidence": {
+    "contract_id": "contract_860147434071",
+    "primary_class": "command_injection",
+    "classes": [
+      "command_injection"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [
+      {
+        "contract_id": "contract_860147434071",
+        "vulnerability_class": "command_injection",
+        "sink": "popen",
+        "original_sink": "popen",
+        "argument_sample": "",
+        "sink_invoked": true,
+        "contains_fuzz_bytes": false,
+        "input_influence_status": "not_observed",
+        "side_effect_blocked": true,
+        "input_digest": "739d0383",
+        "observation_source": "runtime_hook",
+        "observation_hash": "f101d7f8"
+      },
+      {
+        "contract_id": "contract_860147434071",
+        "vulnerability_class": "command_injection",
+        "sink": "popen",
+        "original_sink": "popen",
+        "argument_sample": "%p%p%p%p",
+        "sink_invoked": true,
+        "contains_fuzz_bytes": true,
+        "input_influence_status": "runtime_observed",
+        "side_effect_blocked": true,
+        "input_digest": "229080f3",
+        "observation_source": "runtime_hook",
+        "observation_hash": "ff391288"
+      },
+      {
+        "contract_id": "contract_860147434071",
+        "vulnerability_class": "command_injection",
+        "sink": "popen",
+        "original_sink": "popen",
+        "argument_sample": "a;b&&c||d|e",
+        "sink_invoked": true,
+        "contains_fuzz_bytes": true,
+        "input_influence_status": "runtime_observed",
+        "side_effect_blocked": true,
+        "shell_metacharacter_preservation": true,
+        "vulnerability_confirmed": true,
+        "vulnerability_signal": true,
+        "signal_reason": "fuzz_controlled_command_metacharacter",
+        "input_digest": "15af8e3",
+        "observation_source": "runtime_hook",
+        "observation_hash": "7b45adfa"
+      }
+    ],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/sink_observation_report.json",
+      "total_count": 3,
+      "unique_count": 3,
+      "duplicate_count": 0,
+      "sample_count": 3,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "",
+    "firmware_stack_frames": [
+      "INFO:       12 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/seeds",
+      "#1 0x56626b1a in fuzzer::PrintStackTrace() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x57b1a) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#2 0x5660c062 in fuzzer::Fuzzer::CrashCallback() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3d062) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#3 0x5660c002 in fuzzer::Fuzzer::StaticCrashSignalCallback() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3d002) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#4 0x566273d9 in fuzzer::CrashHandler(int, siginfo_t*, void*) FuzzerUtilPosix.cpp.o",
+      "#5 0xf7f3256f  (linux-gate.so.1+0x56f) (BuildId: 3b24e1b1a840a98f5b9bdc26f43b27f8f7614483)",
+      "#6 0xf7f32548  (linux-gate.so.1+0x548) (BuildId: 3b24e1b1a840a98f5b9bdc26f43b27f8f7614483)",
+      "#7 0xf796ecde  (/usr/lib32/libc.so.6+0x95cde) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#8 0xf7916700 in raise (/usr/lib32/libc.so.6+0x3d700) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#9 0xf78fd2fd in abort (/usr/lib32/libc.so.6+0x242fd) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#12 0x56719269 in sub_4148A0 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:151:10",
+      "#14 0x5660d83f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3e83f) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#15 0x5660cdac in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3ddac) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#16 0x5660ef19 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x3ff19) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#17 0x5660f45b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x4045b) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#18 0x565fc067 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x2d067) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#19 0x5662785b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x5885b) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)",
+      "#20 0xf78fef5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#21 0xf78ff097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#22 0x565f0a36 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m014_cgibin_reva/contracts/contract_860147434071/phase_06/agent8_compiler/fuzz_sub_4148A0+0x21a36) (BuildId: 6f40294a6aecdbf6606182a610e8ef2e03cc6ee2)"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true,
+    "vulnerability_signal": {
+      "class": "command_injection",
+      "sink": "popen",
+      "reason": "fuzz_controlled_command_metacharacter"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "artifact_digests": {
+    "aliases": "a5736a92e9ca51ace924d80aa0b17f4cbefe5ec8e4c219a1f1f1c79f1a884814",
+    "binary": "7000dc1779feaa86d22acd3bfbf56cee279b87604398ad82e8cf48a726bb8a1f",
+    "cfg_node_count": "535fa30d7e25dd8a49f1536779734ec8286108d115da5045d77f3b4185d8f790",
+    "contract": "664182bf43a032f620539ba79d7a4274d928c885991d2b325f15ed0cfdd0c000",
+    "contract_id": "bf9940854ed8af2f26383576cc085a52eaae239d6e465887281b1dc245ef4ee1",
+    "event_reachability_dnf": "e8450ef190cc522d5fcbee105f64a3a9c92b0780e5feb1deed2719669ffff39e",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "dda580b2bb36f6d37ffee6e7fe5b3ed96ba2fb1fe82ce498819e34480f030911",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "4a490887a3e1c205325bf2cd7efe8b4e7e79ae9270aa79aab8d3c35fc8efa214",
+    "requested_function": "dda580b2bb36f6d37ffee6e7fe5b3ed96ba2fb1fe82ce498819e34480f030911",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "8f50bb5f7daac3f80034a9321eb848f18cc03218e3adfae6e5a02978e82b6751",
+    "sink_aliases": "b43c6b5e77d57591a04d3479795ca26e02a620e3c6d4944879484665a1781bb4",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "9ee6f5318f3c0247e3bed7d67cd2624996301ba1f600a6bb842b456a9c0074f2",
+    "source_sha256": "56eafc7f994ccaac43c9045ba9739bfbc0d3cff63fbb73597c91b19532ee4475",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "fopen",
+        "pos": 417,
+        "variable": "v3"
+      },
+      {
+        "callee": "fread",
+        "pos": 516,
+        "variable": "v5"
+      }
+    ],
+    "cfg_node_count": 23,
+    "contract_id": "contract_13c04a26f4d6",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:fopen:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_451E9C",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "memset",
+        "identity": "memset",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "0",
+          "sizeof ( s )"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_451E9C",
+    "role": "original",
+    "sink": "memset",
+    "sink_aliases": [
+      "memset",
+      "sink_hook_memset",
+      "wrapped_memset"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/451E9C.c",
+    "source_sha256": "8bce04716b0d58d52da3130b077fb9c6756405ec5f6110f9f5b6b224fc00d785"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x451e9c",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_451E9C",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_3145877b72f2b441",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:fopen:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "memset",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "memset"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

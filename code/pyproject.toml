@@ -1,0 +1,23 @@
+[project]
+name = "firm-slice-fuzz"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.86.0",
+    "asyncio>=3.4.3",
+    "autogen-agentchat>=0.2.40",
+    "autogen-ext>=0.0.1",
+    "langchain-community",
+    "langchain-core>=0.3.68",
+    "langchain-ollama>=0.3.4",
+    "langgraph>=0.5.3",
+    "openai>=2.30.0",
+    "pillow>=12.1.1",
+    "tiktoken>=0.12.0",
+]
+
+[tool.uv.workspace]
+members = [
+]

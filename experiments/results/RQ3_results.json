@@ -1,0 +1,53 @@
+{
+  "configurations": {
+    "FirmFuzz": {
+      "reviewed": 39,
+      "confirmed": 15,
+      "false_positive": 16,
+      "non_vuln": 8,
+      "ACR_pct": 61.5,
+      "FPR_pct": 51.6,
+      "manual_reject_pct": 61.5
+    },
+    "Decompiler-C": {
+      "reviewed": 39,
+      "confirmed": 8,
+      "false_positive": 16,
+      "non_vuln": 15,
+      "ACR_pct": 79.5,
+      "FPR_pct": 66.7,
+      "manual_reject_pct": 79.5
+    }
+  },
+  "verification": {
+    "record_count": 39,
+    "per_verdict": {
+      "confirmed": 15,
+      "false_positive": 16,
+      "non_vuln": 8
+    },
+    "fp_cause_breakdown": {
+      "contract_scope": 13,
+      "host_model": 3
+    },
+    "matches_firmfuzz_config": true
+  },
+  "fp_cause_breakdown_paper": {
+    "host_model": 3,
+    "contract_scope": 13
+  },
+  "provenance": {
+    "experiment": "Manual adjudication of deduplicated crash / sink-event records (evaluation.tex RQ3, Table tab:rq3-artifact-crashes).",
+    "recorded_in": "experiment/test-0818/\u6700\u7ec8\u6c47\u603b.md (36-crash final review), experiment/test-0818/\u5206\u6b67\u4ef2\u88c1.md (divergence arbitration), experiment/test-0818/\u6570\u636e\u63d0\u53d6(1).md (section 3), sections/evaluation.tex.",
+    "reconciliation": "The 36-crash review doc (10 confirmed / 1 partial / 16 FP / 8 non-vuln / 1 unreviewable) is extended in the paper to 39 adjudicable records by adding the four memory_batch findings (M1-M4) and counting the partial C18 among confirmed, yielding 15 confirmed / 16 FP / 8 non-vuln (the unreviewable N04 is dropped from the adjudicable set). This file encodes the paper's final adjudication.",
+    "verdicts": [
+      "confirmed",
+      "false_positive",
+      "non_vuln"
+    ],
+    "fp_causes": [
+      "host_model",
+      "contract_scope"
+    ]
+  }
+}

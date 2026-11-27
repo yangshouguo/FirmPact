@@ -1,0 +1,150 @@
+{
+  "artifact_digests": {
+    "aliases": "c8e0d19ec72ae3712cd4f8adb651283b540ec4883115ab3e44bcef456acc944b",
+    "binary": "b867ca04ebb2ae101f37340c34c78177e7a0f6b04168d01191675b010007ff40",
+    "cfg_node_count": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+    "contract": "1dc665b702eac39853c68712b00c3da4278e96f66c7ca2ae244c64f2bec6af99",
+    "contract_id": "914bb316d93c99f9956d26098ad034e920c3b67e07ef99a01af748671eccf112",
+    "event_reachability_dnf": "bc61b4a6e38942a36dc57eef3d0623fbadd87e9bee06598bc2f6e46773da80da",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "f507e45777d92f1422e31861b342f2593ebccf4e55195faa4a06b79ca196d996",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "e437981d888bd0b50e9a836c8efaf863007c0d0b0b078cb037906468772f85db",
+    "requested_function": "f507e45777d92f1422e31861b342f2593ebccf4e55195faa4a06b79ca196d996",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "1d66bcc0930b0529638d66567bcb20eb491c8219f9d1dd8a148e11a0eb7a79ca",
+    "sink_aliases": "961a578b66bd4e9a173a8dbd60de7851b90e92d7ca5f659527c707b939e3802b",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "c767426d369efc7c6f7165a23995dfcaf681283946e3bff171106125365b4c16",
+    "source_sha256": "34735be3aee0f0556bc32fd24b9629cd6b284985660a88c9591bec30f0b7f78e",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "cJSON_GetObjectItem",
+        "pos": 1117,
+        "variable": "ObjectItem"
+      }
+    ],
+    "cfg_node_count": 19,
+    "contract_id": "contract_d76b089d750d",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:cjson_getobjectitem:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "websGetVar",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "& unk_44EBB0",
+          "\"%d\"",
+          "ObjectItem [ 5 ]"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "websGetVar",
+    "role": "original",
+    "sink": "sprintf",
+    "sink_aliases": [
+      "sink_hook_sprintf",
+      "sprintf",
+      "wrapped_sprintf"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m016_cstecgi_cgi_export_for_ai/decompile/432798.c",
+    "source_sha256": "b3f76a646276ed47bc8b4f3038fd98a86b73f91d737ad24ef2a42c31ed8ce55f"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x432798",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "websGetVar",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_6df54ab8a8b26fda",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:cjson_getobjectitem:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "sprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:cjson_getobjectitem:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

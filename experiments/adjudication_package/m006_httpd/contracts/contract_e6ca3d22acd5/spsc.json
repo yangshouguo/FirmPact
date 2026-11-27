@@ -1,0 +1,231 @@
+{
+  "artifact_digests": {
+    "aliases": "ecdb0e3ad6699774c98b8a801766080f878505b4b60b0f2a35b48ee733d0f7ba",
+    "binary": "f5452921fec2b6f4e8b1520b18918867257f16136695f8b5639591feeef3bf9f",
+    "cfg_node_count": "49d180ecf56132819571bf39d9b7b342522a2ac6d23c1418d3338251bfe469c8",
+    "contract": "ebd3c79ca6127236f551aee93524a03f770bc15ac03ba79957f9e21e7df6fd6b",
+    "contract_id": "2da41d5a9c87c7f2b135b71b37e02f8b7b9db224583720eea62d43cf39511e9f",
+    "event_reachability_dnf": "e3fe5d26656474d29eaf793fa33d4ef42ec953a7ae8f5f3249145a4e2add302d",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "4b6bb8c9921d816df1e0aa0e425efd89f0595be9ad81d03ee70bad6b22e7369c",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "58128296aeb8a938f4a79951d3f35e156715bcffd9f5e158c80fe461b5cde9d2",
+    "requested_function": "4b6bb8c9921d816df1e0aa0e425efd89f0595be9ad81d03ee70bad6b22e7369c",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "source": "c37b326f870b164335ec8ce8634c3857239736c5843d3fb6eb2bc2805c1c8761",
+    "source_sha256": "0fae691ed81adc551f7ab06aac865c4016a223011d928e02d076649c8b8e3c66",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "wan_statue",
+        "pos": 897,
+        "variable": "v4"
+      },
+      {
+        "callee": "strncmp",
+        "pos": 948,
+        "variable": "v5"
+      },
+      {
+        "callee": "wan_statue",
+        "pos": 1061,
+        "variable": "v8"
+      },
+      {
+        "callee": "strncmp",
+        "pos": 1120,
+        "variable": "v9"
+      },
+      {
+        "callee": "fopen",
+        "pos": 1216,
+        "variable": "v10"
+      },
+      {
+        "callee": "fopen",
+        "pos": 1460,
+        "variable": "v14"
+      },
+      {
+        "callee": "atol",
+        "pos": 1616,
+        "variable": "v3"
+      },
+      {
+        "callee": "uptime",
+        "pos": 1651,
+        "variable": "v12"
+      }
+    ],
+    "cfg_node_count": 67,
+    "contract_id": "contract_e6ca3d22acd5",
+    "event_reachability_dnf": [
+      [
+        [
+          "!string_compare:pppoe:equal",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable",
+          "string_compare:pppoe:equal"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "get_wan_connect_time",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "dest",
+          "v4"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "dest",
+          "v8"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "get_wan_connect_time",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 2,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/42E13C.c",
+    "source_sha256": "773673e541d9d564eac1410844a5fa4c7822793b1a4963e6acb1ee4d5d7ca529"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x42e13c",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "get_wan_connect_time",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_2751f925c8ade5c9",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "arg": {
+              "name": "string_compare:pppoe:equal",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "string_compare:pppoe:equal",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "string_compare:pppoe:equal",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

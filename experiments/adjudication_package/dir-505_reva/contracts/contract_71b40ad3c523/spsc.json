@@ -1,0 +1,138 @@
+{
+  "artifact_digests": {
+    "aliases": "fe33e00cc2e80221b31984ecf1040df79e049cf37038ab8c7f47e4d3232a745a",
+    "binary": "1d9cb2a5ea201ad91345bf57d17e99cb185f2793f4a9a5295e6894d639bdd4ae",
+    "cfg_node_count": "9f14025af0065b30e47e23ebb3b491d39ae8ed17d33739e5ff3827ffb3634953",
+    "contract": "a4665980a53411c95d64918859488fef1867bb79cd24e9874b186a537d27c5bc",
+    "contract_id": "2d3510802d52485e907ad854f8088c7d8e45b1b8de0d17d5fd89812540a8c08b",
+    "event_reachability_dnf": "9246122cbb6d0207391ae660b9457b0af26ea2d93e6034feb0ba9444051a03ee",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "9cf085e6935a001339a075df3ff6b4c82d762df191eb4d8404e57c908e80a261",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "4a5f74c071863cb4f797d1a93138b4e291dd9156f40aa64e7626458d85e2f2a9",
+    "requested_function": "9cf085e6935a001339a075df3ff6b4c82d762df191eb4d8404e57c908e80a261",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "e8924ecc2b68bc73ae63f5ead27ad4f47793cedccb970e2f3a2802fa296c437e",
+    "source_sha256": "7ab6fb61a3ad0fc322b4650369133e9f227de31555efda8e635df6678410bda5",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "strlen",
+        "pos": 483,
+        "variable": "v4"
+      },
+      {
+        "callee": "strlen",
+        "pos": 818,
+        "variable": "v10"
+      },
+      {
+        "callee": "strstr",
+        "pos": 891,
+        "variable": "v11"
+      }
+    ],
+    "cfg_node_count": 35,
+    "contract_id": "contract_71b40ad3c523",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "check_access",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "( char * ) v14",
+          "( const char * ) ( a3 + 1027 * v9 ++ + 88 )"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "check_access",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-505_reva_export_for_ai/decompile/414D0C.c",
+    "source_sha256": "39e4eafb11c5782e8efd0fd9bcc165c17c7be01f04ef842cc8195a064a84be34"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x414d0c",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "check_access",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_2fffa7da563520b5",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

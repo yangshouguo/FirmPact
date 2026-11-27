@@ -1,0 +1,148 @@
+{
+  "artifact_digests": {
+    "aliases": "42c9727495b0b67ef3b5e2ac6746fd7d7d828dd1ce817ad25b2581cdb77662ca",
+    "binary": "65a8718745cb3cfa5d7587f0fe2ca336cb7a4d534bef3413099d0647e86c2dcc",
+    "cfg_node_count": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb",
+    "contract": "5f0e68b1aeebad403538b7de0c9e4d4e771979fba78c744773e5c734ed130317",
+    "contract_id": "fa2b8316baf7258f737c77658966342a61d6d78b056e0f2bbfc95ac3ad585bb8",
+    "event_reachability_dnf": "2d5eed6774469d7e43d3020ae7d81bd299a50bed04190265ed86cffe85ce32f4",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "55305707cd3edb0c160e2e35f0826fa13b93fc0768fa6880373b26c27e074f68",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "fe3f50c269a991d9523d72802d1e89dcb380a8ae82df117a7bb29522fe276373",
+    "requested_function": "55305707cd3edb0c160e2e35f0826fa13b93fc0768fa6880373b26c27e074f68",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "6da51a97e68cd489092be78c11f1963e487ff0e98dfb0ec01c9c56f59c3db339",
+    "source_sha256": "ca7318f78f7ae10c341857f5577b8c57549ac04af3414fdfe10beacd50eb05c9",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "strlen",
+        "pos": 601,
+        "variable": "v4"
+      }
+    ],
+    "cfg_node_count": 15,
+    "contract_id": "contract_a8f93df41221",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:strlen:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sobj_add_string",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "a1 [ 5 ] + a1 [ 4 ]",
+          "a2"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sobj_add_string",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-860l_revb_export_for_ai/decompile/427888.c",
+    "source_sha256": "f0a28beb97d8331acdf54bbae54c88b05c60c5430f4fd3e82c191d7186288cc0"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x427888",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sobj_add_string",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_a523793d307c1b6d",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:strlen:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:strlen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

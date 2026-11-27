@@ -1,0 +1,215 @@
+{
+  "artifact_digests": {
+    "aliases": "4c54fe02ed4ce049bd961e68c180790251abf3b353d024f04d0d2de046ecf1af",
+    "binary": "8c2f5aac440be6389b369d277747d4b7335a68bc047015dbc6216160c11abc97",
+    "cfg_node_count": "482d9673cfee5de391f97fde4d1c84f9f8d6f2cf0784fcffb958b4032de7236c",
+    "contract": "15233e248956a55af69ccfb334819e6c6bee5533b6934431570c1057671180c1",
+    "contract_id": "76759ec7328f5ca7205f43c6e7485b3efd4b8481da6605702c078ff7cdd10304",
+    "event_reachability_dnf": "341e52e4619fa2a01747a6863fe2757ee1007addc7d6065da53d147fe1a2c007",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "4f21508a858f726f009c7a92b3d5796bb83a3ca339c7f74a74bbb61afe36088a",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "886f51942bbbaa1d14b95409ffddc4e7eefbdfcf598db03b16fed9d0edcb5960",
+    "requested_function": "4f21508a858f726f009c7a92b3d5796bb83a3ca339c7f74a74bbb61afe36088a",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "1d66bcc0930b0529638d66567bcb20eb491c8219f9d1dd8a148e11a0eb7a79ca",
+    "sink_aliases": "961a578b66bd4e9a173a8dbd60de7851b90e92d7ca5f659527c707b939e3802b",
+    "sink_event_count": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "source": "c95c89321684b3998bd2b7c83045dd6b9775ed12b1b65fe9cff10975cf85a40d",
+    "source_sha256": "16514a34e798a5ae176878543feefe570ca4281a84f6371fb22489d7fae26244",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "fopen",
+        "pos": 2004,
+        "variable": "result"
+      },
+      {
+        "callee": "fopen",
+        "pos": 2076,
+        "variable": "v6"
+      }
+    ],
+    "cfg_node_count": 106,
+    "contract_id": "contract_499bdd0785fe",
+    "event_reachability_dnf": [
+      [
+        []
+      ],
+      [
+        [
+          "call_result:fgets:truthy",
+          "call_result:fopen:truthy",
+          "call_result:sscanf:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_4FEAB0",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 4,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "v30",
+          "\"cat %s > %s \"",
+          "\"/proc/net/arp\"",
+          "\"/tmp/arp\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "sprintf",
+        "identity": "sprintf",
+        "pos": 0,
+        "raw_args": [
+          "v42",
+          "\"arping -q -w %d -f -I br0 %s\"",
+          "v9",
+          "v24"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_4FEAB0",
+    "role": "original",
+    "sink": "sprintf",
+    "sink_aliases": [
+      "sink_hook_sprintf",
+      "sprintf",
+      "wrapped_sprintf"
+    ],
+    "sink_event_count": 2,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m001_httpd_export_for_ai/decompile/4FEAB0.c",
+    "source_sha256": "170b01855d87057b6532e56d749e7d74965d10aab9c63f34c47ddd2a0924d4f1"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x4feab0",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_4FEAB0",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_1382c5d728fb32c2",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": true,
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "sprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:fgets:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:fopen:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sscanf:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "sprintf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "sprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fgets:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sscanf:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

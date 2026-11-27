@@ -1,0 +1,31 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2950353442
+INFO: Loaded 1 modules   (670 inline 8-bit counters): 670 [0x56741d7c, 0x5674201a), 
+INFO: Loaded 1 PC tables (670 PCs): 670 [0x5674201c,0x5674350c), 
+INFO:       18 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/priority_seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 9728 bytes
+INFO: seed corpus: files: 18 min: 5b max: 9728b total: 10369b rss: 5991Mb
+==12669== ERROR: libFuzzer: out-of-memory (used: 5991Mb; limit: 2048Mb)
+   To change the out-of-memory limit use -rss_limit_mb=<N>
+
+Live Heap Allocations: 23897981 bytes in 258 chunks; quarantined: 63725602 bytes in 2444604 chunks; 124018 other chunks; total chunks: 2568880; showing top 95% (at most 8 unique contexts)
+21233832 byte(s) (88%) in 1 allocation(s)
+    #0 0x56692e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0xfbe21) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #1 0xf7d566f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565c44d6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0x2d4d6) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #3 0x565f083b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0x5983b) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #4 0xf7911f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x56692e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0xfbe21) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #1 0xf7d566f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565c44ad in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0x2d4ad) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #3 0x565f083b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/phase_06/agent8_compiler/sub_408CDC_fuzzer+0x5983b) (BuildId: bc7299750dfd5e1878baf66047f7d75d15bb9367)
+    #4 0xf7911f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 0 ; base unit: 0000000000000000000000000000000000000000
+0x73,0x63,0x68,0x5f,0x70,0x61,0x72,0x65,0x6e,0x74,0x61,0x6c,0x5f,0x65,0x6e,0x61,0x62,0x6c,0x65,0x3d,0x66,0x69,0x72,0x6d,0x66,0x75,0x7a,0x7a,0x0,0x73,0x63,0x68,0x5f,0x70,0x61,0x72,0x65,0x6e,0x74,0x61,0x6c,0x5f,0x6e,0x75,0x6d,0x3d,0x66,0x69,0x72,0x6d,0x66,0x75,0x7a,0x7a,0x0,0x0,
+sch_parental_enable=firmfuzz\000sch_parental_num=firmfuzz\000\000
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_071e602603f0/crashes/oom-0b00e24b89d63b9420f5f857f3a234ea671f47b1
+Base64: c2NoX3BhcmVudGFsX2VuYWJsZT1maXJtZnV6egBzY2hfcGFyZW50YWxfbnVtPWZpcm1mdXp6AAA=
+SUMMARY: libFuzzer: out-of-memory

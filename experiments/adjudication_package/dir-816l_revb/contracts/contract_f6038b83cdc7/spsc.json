@@ -1,0 +1,210 @@
+{
+  "artifact_digests": {
+    "aliases": "2d94c4c51e5264ba8ffef1c512aa781bc1f7fc5c9f4c60e341c07394e8dce8c5",
+    "binary": "322c8775bf2bb6558e862444c140bae90c037e97abab4da114c882eb95ac37d6",
+    "cfg_node_count": "3038bfb575bee6a0e61945eff8784835bb2c720634e42734678c083994b7f018",
+    "contract": "790cda2b2e97548feee29bd2eed0749cc54a73c1da1e919f3c6c0a777e3345f5",
+    "contract_id": "4c6cf6f45b48077ba4d10bb3bc23441fe3de06b7ecba2950e7445d706a91d2df",
+    "event_reachability_dnf": "d21454050b4355ed4b561761d04b4bdc4ddf5b72a29aa1c921f9cbce1ed8dba6",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "10df226b2ca3e60e9f189816f35c85ca3efee53087bb0277b1ba030f47c0c29c",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "703b7282b2ede66ac0e5fa15006cc44106c7b13245acd12a5df19a764dce42b8",
+    "raw_sink_calls": "3b02330ae249a78a9d1f4151606e74613f70061e8c267b3b6fd9ecf1b03e8963",
+    "requested_function": "10df226b2ca3e60e9f189816f35c85ca3efee53087bb0277b1ba030f47c0c29c",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "a2be5a122d8968114098548725df1086c233f13496f81767ef43c318cdb81843",
+    "source_sha256": "c91e5325c21d6a12847d661e73be70cd450dd8188a74ac73445fcd1aadb06b4e",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "getopt",
+        "pos": 829,
+        "variable": "v4"
+      },
+      {
+        "callee": "atoi",
+        "pos": 1516,
+        "variable": "byte_4371B0"
+      },
+      {
+        "callee": "fopen",
+        "pos": 1898,
+        "variable": "v6"
+      },
+      {
+        "callee": "fread",
+        "pos": 2031,
+        "variable": "v7"
+      },
+      {
+        "callee": "sub_410824",
+        "pos": 2641,
+        "variable": "v9"
+      },
+      {
+        "callee": "atoi",
+        "pos": 2853,
+        "variable": "v11"
+      },
+      {
+        "callee": "fopen",
+        "pos": 3077,
+        "variable": "v13"
+      }
+    ],
+    "cfg_node_count": 119,
+    "contract_id": "contract_f6038b83cdc7",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:atoi:nonnegative",
+          "prefix_reachable"
+        ],
+        [
+          "call_result:atoi:nonnegative",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "wfanotify_main",
+    "notes": [
+      "switch_desugared_to_if_chain"
+    ],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "dest",
+          "dword_439124"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "wfanotify_main",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-816l_revb_export_for_ai/decompile/410A6C.c",
+    "source_sha256": "57fc96e1c3e9f5f61f27a5756acb753c4220ad77ef2cc6ab250726310044dd1c"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x410a6c",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "wfanotify_main",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_3458b508db3d23b6",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:atoi:nonnegative",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:atoi:nonnegative",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:atoi:nonnegative",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

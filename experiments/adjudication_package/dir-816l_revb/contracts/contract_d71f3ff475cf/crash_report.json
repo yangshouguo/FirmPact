@@ -1,0 +1,138 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/seeds",
+    "-max_total_time=10800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": -6,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_stack-buffer-overflow",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 1.957725863903761,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 1.957725863903761,
+  "expected_runtime_seconds": 10800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/crashes/crash-02a6217c4de8b699823e244520aea948fdc12f24"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/crashes/crash-02a6217c4de8b699823e244520aea948fdc12f24"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "not_non_memory_campaign",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "78885ad194c75a67ff8c4c6dd57b1e749c)\n    #9 0xf7951f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #10 0xf7952097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #11 0x5665a9f6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x1f9f6) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)\n\nAddress 0xf635b2b8 is located in stack of thread T0 at offset 56 in frame\n    #0 0x5677de47 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:38\n\n  This frame has 1 object(s):\n    [16, 56) 's' (line 39) <== Memory access at offset 56 overflows this variable\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0xde8f2) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c) in strcpy\nShadow bytes around the buggy address:\n  0xf635b000: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b080: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b100: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b180: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b200: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n=>0xf635b280: f1 f1 00 00 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 f3\n  0xf635b300: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b380: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b400: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b480: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf635b500: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1082278==ABORTING\nMS: 3 PersAutoDict-CopyPart-InsertRepeatedBytes- DE: \"\\377\\377\\377\\377\\377\\377\\377\\377\"-; base unit: 92f30879066ae654d8062c2e4a15ab31ec43dab1\n0x0,0x0,0x0,0x0,0x3a,0x3a,0x66,0x66,0x66,0x66,0x3a,0x48,0xff,0xff,0xff,0xff,0xff,0x66,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x4e,0x66,0x66,0x66,\n\\000\\000\\000\\000::ffff:H\\377\\377\\377\\377\\377fNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNfff\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/crashes/crash-02a6217c4de8b699823e244520aea948fdc12f24\nBase64: AAAAADo6ZmZmZjpI//////9mTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OZmZm\n",
+  "stdout_tail": "",
+  "contract_id": "contract_d71f3ff475cf",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {},
+  "vulnerability_evidence": {
+    "contract_id": "contract_d71f3ff475cf",
+    "primary_class": "memory_corruption",
+    "classes": [
+      "memory_corruption"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control"
+    ],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "stack-buffer-overflow on address 0xf635b2b8 at pc 0x567198f3 bp 0xfff505e8 sp 0xfff501bc",
+    "firmware_stack_frames": [
+      "INFO:        9 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/seeds",
+      "#11\tINITED cov: 9 ft: 11 corp: 2/16b exec/s: 0 rss: 505Mb",
+      "#12\tNEW    cov: 9 ft: 12 corp: 3/20b lim: 8 exec/s: 0 rss: 505Mb L: 4/8 MS: 1 EraseBytes-",
+      "#13\tNEW    cov: 10 ft: 13 corp: 4/23b lim: 8 exec/s: 0 rss: 505Mb L: 3/8 MS: 1 EraseBytes-",
+      "#19\tNEW    cov: 11 ft: 14 corp: 5/29b lim: 8 exec/s: 0 rss: 505Mb L: 6/8 MS: 1 InsertRepeatedBytes-",
+      "#20\tREDUCE cov: 11 ft: 14 corp: 5/26b lim: 8 exec/s: 0 rss: 505Mb L: 5/8 MS: 1 EraseBytes-",
+      "#87\tREDUCE cov: 11 ft: 14 corp: 5/24b lim: 8 exec/s: 0 rss: 505Mb L: 4/8 MS: 2 ChangeBit-EraseBytes-",
+      "#93\tREDUCE cov: 11 ft: 14 corp: 5/23b lim: 8 exec/s: 0 rss: 505Mb L: 4/8 MS: 1 EraseBytes-",
+      "#140\tNEW    cov: 12 ft: 15 corp: 6/31b lim: 8 exec/s: 0 rss: 505Mb L: 8/8 MS: 2 ChangeBit-CMP- DE: \"\\377\\377\\377\\377\\377\\377\\377\\377\"-",
+      "#147\tREDUCE cov: 12 ft: 15 corp: 6/30b lim: 8 exec/s: 0 rss: 505Mb L: 7/8 MS: 2 ShuffleBytes-EraseBytes-",
+      "#164\tREDUCE cov: 12 ft: 15 corp: 6/29b lim: 8 exec/s: 0 rss: 505Mb L: 2/8 MS: 2 InsertByte-EraseBytes-",
+      "#171\tREDUCE cov: 12 ft: 15 corp: 6/28b lim: 8 exec/s: 0 rss: 505Mb L: 1/8 MS: 2 ChangeBinInt-EraseBytes-",
+      "#407\tREDUCE cov: 12 ft: 15 corp: 6/25b lim: 8 exec/s: 0 rss: 505Mb L: 4/8 MS: 1 EraseBytes-",
+      "#1386\tNEW    cov: 16 ft: 19 corp: 7/38b lim: 17 exec/s: 0 rss: 505Mb L: 13/13 MS: 4 InsertRepeatedBytes-ChangeByte-ChangeBinInt-CMP- DE: \"::ffff:\"-",
+      "#1474\tREDUCE cov: 17 ft: 20 corp: 8/43b lim: 17 exec/s: 0 rss: 505Mb L: 5/13 MS: 3 ShuffleBytes-CrossOver-ChangeBinInt-",
+      "#2550\tREDUCE cov: 17 ft: 20 corp: 8/42b lim: 25 exec/s: 0 rss: 505Mb L: 4/13 MS: 1 EraseBytes-",
+      "WRITE of size 111 at 0xf635b2b8 thread T0",
+      "#0 0x567198f2 in strcpy (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0xde8f2) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#1 0x5677df55 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:46:7",
+      "#3 0x566777ff in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x3c7ff) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#4 0x56676d6c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x3bd6c) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#5 0x566788ac in fuzzer::Fuzzer::MutateAndTestOne() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x3d8ac) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#6 0x566796c4 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x3e6c4) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#7 0x56666027 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x2b027) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#8 0x5669181b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x5681b) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "#9 0xf7951f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#10 0xf7952097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#11 0x5665a9f6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x1f9f6) (BuildId: 24336578885ad194c75a67ff8c4c6dd57b1e749c)",
+      "Address 0xf635b2b8 is located in stack of thread T0 at offset 56 in frame",
+      "#0 0x5677de47 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-816l_revb/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:38",
+      "[16, 56) 's' (line 39) <== Memory access at offset 56 overflows this variable"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  }
+}

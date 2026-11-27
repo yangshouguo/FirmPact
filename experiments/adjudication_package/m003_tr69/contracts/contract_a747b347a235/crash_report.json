@@ -1,0 +1,155 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/priority_seeds",
+    "-max_total_time=1800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": 77,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_addresssanitizer",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 0.24188716401113197,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 0.24188716401113197,
+  "expected_runtime_seconds": 1800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/crashes/crash-3301e05bfa7bd20e2c476c801eb0e2df2908aabe"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/crashes/crash-3301e05bfa7bd20e2c476c801eb0e2df2908aabe"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": true,
+    "reason": "non_memory_poc_prepass",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/seeds",
+    "priority_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/priority_seeds",
+    "selected_seed_count": 5,
+    "selected_seed_files": [
+      "seed_12_llm_poc_format_string.bin",
+      "seed_13_llm_poc_format_width_overflow.bin",
+      "seed_14_llm_poc_format_string.bin",
+      "seed_15_llm_poc_null_terminator_removal.bin",
+      "seed_16_llm_poc_incremental.bin"
+    ]
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "63d1a in handleTypeMismatchImpl(__ubsan::TypeMismatchData*, unsigned int, __ubsan::ReportOptions) ubsan_handlers.cpp.o\n    #14 0x5676398f in __ubsan_handle_type_mismatch_v1 (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x14298f) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #15 0x5676aebe in sub_42D424 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:271:12\n    #16 0x5676aa8e in sub_42D4B8 /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:140:7\n    #17 0x5676a22e in cwmpFreeSoapMemory /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:114:14\n    #18 0x5676942e in LLVMFuzzerTestOneInput /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/cwmpFreeSoapMemory_fuzzer.c:234:5\n    #19 0x5666280f in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x4180f) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #20 0x56661d7c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x40d7c) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #21 0x566638bc in fuzzer::Fuzzer::MutateAndTestOne() (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x428bc) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #22 0x566646d4 in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x436d4) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #23 0x56651037 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x30037) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #24 0x5667c82b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x5b82b) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n    #25 0xf7948f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #26 0xf7949097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #27 0x56645a06 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_06/agent8_compiler/cwmpFreeSoapMemory_fuzzer+0x24a06) (BuildId: 21b59d1791c43836d42d01ccd9581a19eff91b88)\n\nNOTE: libFuzzer has rudimentary signal handlers.\n      Combine libFuzzer with AddressSanitizer or similar for better crash reports.\nSUMMARY: libFuzzer: deadly signal\nMS: 1 PersAutoDict- DE: \"\\001\\000\\000\\000\"-; base unit: 12eeed66fc9b9e09158933de9c4f4d95c2105a71\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/crashes/crash-3301e05bfa7bd20e2c476c801eb0e2df2908aabe\n",
+  "stdout_tail": "",
+  "contract_id": "contract_a747b347a235",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {
+    "enabled": true,
+    "worker_id": "agent8_103047_1790850468",
+    "rw_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/fs_workers/agent8_103047_1790850468",
+    "ro_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/fs_ro",
+    "method": "worker_rw_with_shared_ro_fallback"
+  },
+  "vulnerability_evidence": {
+    "contract_id": "contract_a747b347a235",
+    "primary_class": "memory_corruption",
+    "classes": [
+      "memory_corruption",
+      "format_string"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control",
+      "format_argument",
+      "format_payload_preservation",
+      "sanitizer_or_hook_effect"
+    ],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "",
+    "firmware_stack_frames": [
+      "INFO:        6 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/priority_seeds",
+      "#7\tINITED cov: 59 ft: 63 corp: 2/8990b exec/s: 0 rss: 2053Mb",
+      "#8\tNEW    cov: 60 ft: 65 corp: 3/17Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 8959/8959 MS: 1 ChangeBinInt-",
+      "#9\tREDUCE cov: 60 ft: 65 corp: 3/16Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 8353/8959 MS: 1 CrossOver-",
+      "NEW_FUNC[1/7]: 0x56769508 in build_node /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/cwmpFreeSoapMemory_fuzzer.c:66",
+      "NEW_FUNC[2/7]: 0x5676c858 in ixmlNode_free_new /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_a747b347a235/phase_05/agent7_fuzzer_generator/integration_sources/000_reconstruction.c:466",
+      "#11\tREDUCE cov: 174 ft: 184 corp: 4/25Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 8353/8959 MS: 1 CrossOver-",
+      "#19\tNEW    cov: 182 ft: 247 corp: 5/25Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 35/8959 MS: 2 ChangeByte-CMP- DE: \"\\000\\000\\001\\365\"-",
+      "#20\tREDUCE cov: 182 ft: 247 corp: 5/24Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 8010/8353 MS: 1 EraseBytes-",
+      "#22\tNEW    cov: 183 ft: 248 corp: 6/28Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 4717/8353 MS: 1 CrossOver-",
+      "#39\tNEW    cov: 183 ft: 250 corp: 7/28Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 49/8353 MS: 1 InsertRepeatedBytes-",
+      "#45\tNEW    cov: 183 ft: 265 corp: 8/28Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 74/8353 MS: 3 InsertByte-CMP-CopyPart- DE: \"HTTP_SOAPACTI\"-",
+      "#49\tREDUCE cov: 183 ft: 265 corp: 8/28Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 4419/8353 MS: 2 ChangeByte-EraseBytes-",
+      "#70\tREDUCE cov: 183 ft: 265 corp: 8/25Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 4801/8353 MS: 1 EraseBytes-",
+      "#89\tNEW    cov: 184 ft: 268 corp: 9/25Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 87/8353 MS: 2 ShuffleBytes-CopyPart-",
+      "#109\tNEW    cov: 184 ft: 273 corp: 10/29Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 3910/8353 MS: 5 InsertByte-InsertByte-InsertRepeatedBytes-EraseBytes-CrossOver-",
+      "#128\tREDUCE cov: 184 ft: 276 corp: 11/34Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 4805/8353 MS: 2 ChangeBinInt-PersAutoDict- DE: \"\\000\\000\\001\\365\"-",
+      "#141\tREDUCE cov: 184 ft: 277 corp: 12/42Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 8358/8358 MS: 2 InsertRepeatedBytes-CrossOver-",
+      "#149\tNEW    cov: 184 ft: 303 corp: 13/42Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 53/8358 MS: 4 CMP-ChangeBinInt-PersAutoDict-ChangeBinInt- DE: \"CONTENT_LENGTH\"-\"\\000\\000\\001\\365\"-",
+      "#150\tNEW    cov: 185 ft: 304 corp: 14/42Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 18/8358 MS: 1 EraseBytes-",
+      "#164\tNEW    cov: 185 ft: 314 corp: 15/42Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 53/8358 MS: 5 CrossOver-ChangeBinInt-CopyPart-ChangeBinInt-CMP- DE: \"QUERY_STRING\"-",
+      "#202\tNEW    cov: 185 ft: 317 corp: 16/42Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 97/8358 MS: 3 InsertByte-ChangeBit-InsertRepeatedBytes-",
+      "#204\tNEW    cov: 197 ft: 381 corp: 17/48Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 5722/8358 MS: 1 CrossOver-",
+      "#208\tREDUCE cov: 197 ft: 381 corp: 17/48Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 68/8358 MS: 2 InsertByte-EraseBytes-",
+      "#236\tREDUCE cov: 197 ft: 390 corp: 18/48Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 938/8358 MS: 4 CopyPart-ShuffleBytes-ChangeByte-CrossOver-",
+      "#238\tREDUCE cov: 197 ft: 390 corp: 18/47Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 2801/8358 MS: 1 EraseBytes-",
+      "#252\tNEW    cov: 197 ft: 391 corp: 19/48Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 117/8358 MS: 2 InsertRepeatedBytes-EraseBytes-",
+      "#277\tREDUCE cov: 197 ft: 392 corp: 20/50Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 2801/8358 MS: 3 CopyPart-CopyPart-CopyPart-",
+      "#286\tNEW    cov: 197 ft: 393 corp: 21/53Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 2547/8358 MS: 5 InsertRepeatedBytes-InsertRepeatedBytes-CrossOver-EraseBytes-PersAutoDict- DE: \"\\000\\000\\001\\365\"-",
+      "#288\tREDUCE cov: 197 ft: 397 corp: 22/53Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 45/8358 MS: 1 EraseBytes-",
+      "#306\tREDUCE cov: 197 ft: 397 corp: 22/52Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 1915/8358 MS: 4 ChangeBinInt-CopyPart-ChangeBit-EraseBytes-",
+      "#315\tNEW    cov: 197 ft: 406 corp: 23/52Kb lim: 8959 exec/s: 0 rss: 2053Mb L: 127/8358 MS: 3 ChangeBinInt-InsertRepeatedBytes-PersAutoDict- DE: \"\\000\\000\\001\\365\"-"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  }
+}

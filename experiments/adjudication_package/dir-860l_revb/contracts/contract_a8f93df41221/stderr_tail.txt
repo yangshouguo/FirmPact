@@ -1,0 +1,31 @@
+ov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4982 rss: 2010Mb L: 120/4708 MS: 3 ShuffleBytes-ChangeBinInt-EraseBytes-
+#164541	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4986 rss: 2011Mb L: 820/4708 MS: 1 EraseBytes-
+#164612	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4988 rss: 2011Mb L: 9/4708 MS: 1 EraseBytes-
+#165072	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5002 rss: 2014Mb L: 18/4708 MS: 5 CopyPart-ChangeByte-EraseBytes-EraseBytes-InsertByte-
+#165428	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5012 rss: 2016Mb L: 17/4708 MS: 1 EraseBytes-
+#165540	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5016 rss: 2017Mb L: 37/4708 MS: 2 ChangeBinInt-EraseBytes-
+#167251	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5068 rss: 2027Mb L: 669/4708 MS: 1 EraseBytes-
+#167562	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5077 rss: 2029Mb L: 20/4708 MS: 1 EraseBytes-
+#167763	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4934 rss: 2031Mb L: 11/4708 MS: 1 EraseBytes-
+#167802	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4935 rss: 2031Mb L: 36/4708 MS: 4 ChangeByte-ChangeByte-CopyPart-EraseBytes-
+#168520	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4956 rss: 2038Mb L: 19/4708 MS: 3 ChangeASCIIInt-ShuffleBytes-EraseBytes-
+#168792	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4964 rss: 2039Mb L: 88/4708 MS: 2 PersAutoDict-EraseBytes- DE: "\365E43"-
+#168980	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 4970 rss: 2039Mb L: 175/4708 MS: 3 CMP-InsertByte-EraseBytes- DE: "\000\000"-
+#170689	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5020 rss: 2039Mb L: 30/4708 MS: 4 ChangeBinInt-ChangeBit-ChangeBit-EraseBytes-
+#170985	REDUCE cov: 211 ft: 1308 corp: 138/98Kb lim: 4708 exec/s: 5028 rss: 2039Mb L: 484/4708 MS: 1 EraseBytes-
+#171688	REDUCE cov: 211 ft: 1308 corp: 138/97Kb lim: 4708 exec/s: 5049 rss: 2039Mb L: 1599/4708 MS: 3 InsertByte-EraseBytes-PersAutoDict- DE: "\001\000"-
+#172371	REDUCE cov: 211 ft: 1308 corp: 138/97Kb lim: 4708 exec/s: 5069 rss: 2040Mb L: 58/4708 MS: 3 CMP-ChangeByte-EraseBytes- DE: "]\000\000\000"-
+#172523	NEW    cov: 211 ft: 1309 corp: 139/97Kb lim: 4708 exec/s: 5074 rss: 2040Mb L: 12/4708 MS: 2 CopyPart-PersAutoDict- DE: "B\3628D"-
+#173250	REDUCE cov: 211 ft: 1309 corp: 139/97Kb lim: 4708 exec/s: 5095 rss: 2042Mb L: 174/4708 MS: 2 ChangeBit-EraseBytes-
+#173399	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5099 rss: 2043Mb L: 1044/4708 MS: 4 ChangeASCIIInt-CopyPart-EraseBytes-EraseBytes-
+#173411	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5100 rss: 2043Mb L: 21/4708 MS: 2 ChangeBit-EraseBytes-
+#173483	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5102 rss: 2044Mb L: 16/4708 MS: 2 ChangeBinInt-EraseBytes-
+#174950	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5145 rss: 2050Mb L: 56/4708 MS: 2 ChangeByte-EraseBytes-
+#174972	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5146 rss: 2050Mb L: 15/4708 MS: 2 EraseBytes-InsertByte-
+#175068	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5149 rss: 2050Mb L: 671/4708 MS: 1 EraseBytes-
+#175359	REDUCE cov: 211 ft: 1309 corp: 139/96Kb lim: 4708 exec/s: 5157 rss: 2052Mb L: 63/4708 MS: 1 EraseBytes-
+=================================================================
+==1245772==ERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x18 bytes
+==1245772==FATAL: AddressSanitizer: internal allocator is out of memory trying to allocate 0x9e bytes
+MS: 3 ChangeBinInt-ChangeBinInt-InsertRepeatedBytes-; base unit: ef249df17601c30559633937e0226da81edde86a
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_a8f93df41221/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-860l_revb/contracts/contract_a8f93df41221/crashes/crash-e3945365a9ab3b68175b3c1619d66a965ab8170d

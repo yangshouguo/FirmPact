@@ -1,0 +1,61 @@
+{
+  "_provenance": {
+    "experiment": "Manual adjudication of deduplicated crash / sink-event records (evaluation.tex RQ3, Table tab:rq3-artifact-crashes).",
+    "recorded_in": "experiment/test-0818/最终汇总.md (36-crash final review), experiment/test-0818/分歧仲裁.md (divergence arbitration), experiment/test-0818/数据提取(1).md (section 3), sections/evaluation.tex.",
+    "reconciliation": "The 36-crash review doc (10 confirmed / 1 partial / 16 FP / 8 non-vuln / 1 unreviewable) is extended in the paper to 39 adjudicable records by adding the four memory_batch findings (M1-M4) and counting the partial C18 among confirmed, yielding 15 confirmed / 16 FP / 8 non-vuln (the unreviewable N04 is dropped from the adjudicable set). This file encodes the paper's final adjudication.",
+    "verdicts": ["confirmed", "false_positive", "non_vuln"],
+    "fp_causes": ["host_model", "contract_scope"]
+  },
+  "configurations": {
+    "FirmFuzz": {
+      "reviewed": 39, "confirmed": 15, "false_positive": 16, "non_vuln": 8,
+      "fp_cause_breakdown": {"host_model": 3, "contract_scope": 13},
+      "artifact_semantic_classes": {"reconstruction": 2, "abi": 0}
+    },
+    "Decompiler-C": {
+      "reviewed": 39, "confirmed": 8, "false_positive": 16, "non_vuln": 15,
+      "note": "Bypasses contract-guided reconstruction; shares the same fuzz-harness generation. Misses seven confirmed findings relative to FirmFuzz."
+    }
+  },
+  "records": [
+    {"id": "C02", "firmware": "dir859_103", "verdict": "confirmed"},
+    {"id": "C03", "firmware": "dir859_105", "verdict": "confirmed"},
+    {"id": "C16", "firmware": "DIR-817LW", "verdict": "confirmed"},
+    {"id": "C17", "firmware": "DIR-817LW", "verdict": "confirmed"},
+    {"id": "C19", "firmware": "DIR-850L_REVA", "verdict": "confirmed"},
+    {"id": "C21", "firmware": "DIR-850L_REVB", "verdict": "confirmed"},
+    {"id": "C22", "firmware": "DIR-850L_REVB", "verdict": "confirmed"},
+    {"id": "N09", "firmware": "dir645", "verdict": "confirmed"},
+    {"id": "N10", "firmware": "dir645", "verdict": "confirmed"},
+    {"id": "N11", "firmware": "DIR-817LW", "verdict": "confirmed"},
+    {"id": "C18", "firmware": "DIR-825", "verdict": "confirmed", "note": "partial: real chain, exploit needs login (potential 0-day stack overflow)"},
+    {"id": "M1", "firmware": "DAP-2695", "verdict": "confirmed", "note": "memory_batch focused finding"},
+    {"id": "M2", "firmware": "Archer_AX21", "verdict": "confirmed", "note": "memory_batch focused finding"},
+    {"id": "M3", "firmware": "DIR-825", "verdict": "confirmed", "note": "memory_batch focused finding"},
+    {"id": "M4", "firmware": "DAP-2695", "verdict": "confirmed", "note": "memory_batch focused finding"},
+    {"id": "N02", "firmware": "DAP-2695", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C04", "firmware": "dsl3782_tr69", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C05", "firmware": "totolink_6134", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C15", "firmware": "DAP-2695", "verdict": "false_positive", "cause": "host_model", "note": "empty sample (abort)"},
+    {"id": "C20", "firmware": "DIR-850L_REVA", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C23", "firmware": "DIR-850L_REVB", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C25", "firmware": "DIR-878", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C26", "firmware": "E2000", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "N01", "firmware": "Archer_AX21", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "N03", "firmware": "DAP-2695", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "N05", "firmware": "DIR-825", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "N06", "firmware": "dir859_103", "verdict": "false_positive", "cause": "host_model"},
+    {"id": "N07", "firmware": "dir859_105", "verdict": "false_positive", "cause": "host_model"},
+    {"id": "N08", "firmware": "R6700v3", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "O01", "firmware": "DIR-815", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "O02", "firmware": "DIR-815", "verdict": "false_positive", "cause": "contract_scope"},
+    {"id": "C01", "firmware": "dir859_103", "verdict": "non_vuln"},
+    {"id": "C06", "firmware": "totolink_6134", "verdict": "non_vuln"},
+    {"id": "C07", "firmware": "totolink_6134", "verdict": "non_vuln"},
+    {"id": "C11", "firmware": "Archer_AX21", "verdict": "non_vuln"},
+    {"id": "C12", "firmware": "DAP-2695", "verdict": "non_vuln"},
+    {"id": "C13", "firmware": "Archer_AX21", "verdict": "non_vuln"},
+    {"id": "C14", "firmware": "DAP-2695", "verdict": "non_vuln"},
+    {"id": "C24", "firmware": "DIR-850L_REVB", "verdict": "non_vuln"}
+  ]
+}

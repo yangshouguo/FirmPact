@@ -1,0 +1,120 @@
+{
+  "overall": {
+    "contracts": 1543,
+    "gate_recorded": 1541,
+    "compiled": 324,
+    "fuzz_entry": 223,
+    "gate_fail": 1342,
+    "crash_report": 223,
+    "signal": 93,
+    "admit": 203,
+    "admit_proven": 138,
+    "admit_pending": 65,
+    "vulns": 126
+  },
+  "by_pool": {
+    "additional": {
+      "contracts": 71,
+      "gate_recorded": 71,
+      "compiled": 6,
+      "fuzz_entry": 2,
+      "gate_fail": 68,
+      "crash_report": 2,
+      "signal": 1,
+      "admit": 0,
+      "admit_proven": 0,
+      "admit_pending": 0,
+      "vulns": 1
+    },
+    "cve-anchor": {
+      "contracts": 315,
+      "gate_recorded": 315,
+      "compiled": 24,
+      "fuzz_entry": 13,
+      "gate_fail": 304,
+      "crash_report": 13,
+      "signal": 7,
+      "admit": 0,
+      "admit_proven": 0,
+      "admit_pending": 0,
+      "vulns": 7
+    },
+    "prior-paper-overlap": {
+      "contracts": 593,
+      "gate_recorded": 593,
+      "compiled": 30,
+      "fuzz_entry": 20,
+      "gate_fail": 572,
+      "crash_report": 20,
+      "signal": 6,
+      "admit": 13,
+      "admit_proven": 9,
+      "admit_pending": 4,
+      "vulns": 8
+    },
+    "unclassified": {
+      "contracts": 564,
+      "gate_recorded": 562,
+      "compiled": 264,
+      "fuzz_entry": 188,
+      "gate_fail": 398,
+      "crash_report": 188,
+      "signal": 79,
+      "admit": 190,
+      "admit_proven": 129,
+      "admit_pending": 61,
+      "vulns": 110
+    }
+  },
+  "firmware_count": 40,
+  "firmware_by_pool": {
+    "additional": [
+      "dir859_103_v1",
+      "totolink_5822_v5"
+    ],
+    "cve-anchor": [
+      "Archer_AX21_US_V3_230219",
+      "DIR-850L_REVA_FIRMWARE_1.14B07.ZIP_v2",
+      "DIR-850L_REVB_FIRMWARE_2.07.B05.ZIP_cgibin",
+      "FW_E2000_1.0.06.001_US_20140310_code.bin",
+      "R6700v3_v1",
+      "dir859_105_v1",
+      "totolink_6134_v3"
+    ],
+    "prior-paper-overlap": [
+      "AC15_v2",
+      "DAP-2695_REVA_FIRMWARE_1.11.RC044",
+      "DIR-815_REVA_FIRMWARE_v1.01",
+      "DIR-817LW_REVA_FIRMWARE_1.00B05",
+      "DIR-825_REVB_FIRMWARE_2.03",
+      "DIR-878_REVA_FIRMWARE_v1.30B08.zip",
+      "R6400_v1",
+      "R7000_v2",
+      "ac18_v4",
+      "dir-825_revc",
+      "dsl3782_tr69_v2",
+      "tlwr940n_v1"
+    ],
+    "unclassified": [
+      "dir-505_reva",
+      "dir-506l_reva",
+      "dir-615_revi",
+      "dir-816l_revb",
+      "dir-818lw_reva",
+      "dir-860l_revb",
+      "dir-865l_reva",
+      "m001_httpd",
+      "m002_httpd",
+      "m003_tr69",
+      "m004_httpd",
+      "m005_cgibin",
+      "m006_httpd",
+      "m010_httpd",
+      "m011_httpd",
+      "m013_cgibin",
+      "m014_cgibin_reva",
+      "m016_cstecgi_cgi",
+      "m018_httpd"
+    ]
+  }
+}

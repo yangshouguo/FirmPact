@@ -1,0 +1,55 @@
+
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+sh: 1: /usr/sbin/dapeng: not found
+    #0 0x566aeed1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0xfced1) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #1 0xf7ce06f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565e0586 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0x2e586) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #3 0x5660c8eb in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0x5a8eb) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #4 0xf789bf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x566aeed1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0xfced1) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #1 0xf7ce06f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565e055d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0x2e55d) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #3 0x5660c8eb in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/phase_06/agent8_compiler/sub_401B40_fuzzer+0x5a8eb) (BuildId: 61f515ec69ba357f906dd24d066cb444be972553)
+    #4 0xf789bf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 4 ShuffleBytes-InsertRepeatedBytes-InsertRepeatedBytes-ChangeBinInt-sh: 1: /usr/sbin/dapeng: not found
+; base unit: a6f57425137e9aa54537f0b3f5364ce165aedb0a
+0xcc,0x26,0x26,0x26,0x26,0x26,0x0,0x0,0xff,0xff,0xff,0x25,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,0x26,
+\314&&&&&\000\000\377\377\377%&&&&&&&&&&&&&&&&
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_d76b089d750d/crashes/oom-c728f5832c878ff7d91c8cdddb5c9f7b4f8d566e
+Base64: zCYmJiYmAAD///8lJiYmJiYmJiYmJiYmJiYmJg==
+SUMMARY: libFuzzer: out-of-memory

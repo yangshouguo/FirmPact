@@ -1,0 +1,24 @@
+
+   To change the out-of-memory limit use -rss_limit_mb=<N>
+
+Live Heap Allocations: 23891455 bytes in 113 chunks; quarantined: 58393532 bytes in 51110 chunks; 137456 other chunks; total chunks: 188679; showing top 95% (at most 8 unique contexts)
+21233832 byte(s) (88%) in 1 allocation(s)
+    #0 0x566c3e11 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0xfde11) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #1 0xf7ce46f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565f54c6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0x2f4c6) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #3 0x5662182b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0x5b82b) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #4 0xf789ff5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x566c3e11 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0xfde11) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #1 0xf7ce46f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565f549d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0x2f49d) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #3 0x5662182b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/phase_06/agent8_compiler/sub_4d8f2c_fuzzer+0x5b82b) (BuildId: 0f5ce885f427b7c813e01215f2276e5fecfcb598)
+    #4 0xf789ff5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 3 InsertRepeatedBytes-ChangeBit-InsertRepeatedBytes-; base unit: 5ba93c9db0cff93f52b521d7420e43f6eda2784f
+0x0,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0x2,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,
+\000\377\377\377\377\377\377\377\377\377\377\377\377\002\002\002\002\002\002\002\002\002\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\375\377\002\002\002\002\002\002\002\002\002\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m003_tr69/contracts/contract_8606b49f9309/crashes/oom-4e82f97355bdcfc7057e0bb26b915e0a6c4bcfab
+Base64: AP///////////////wICAgICAgICAv/////////////////////////////////////////////////////////////////////////////////////////////9/wICAgICAgICAv///////////////////////w==
+SUMMARY: libFuzzer: out-of-memory

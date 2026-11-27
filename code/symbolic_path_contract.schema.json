@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://firmfuzz.local/schemas/symbolic_path_contract.schema.json",
+  "title": "FirmFuzz Symbolic Path Semantic Contract",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "function",
+    "path_id",
+    "bounds",
+    "symbolic_inputs",
+    "initial_state",
+    "assumptions",
+    "path_condition",
+    "symbolic_updates",
+    "call_events",
+    "sink_events",
+    "cleanup_events",
+    "observable_outputs",
+    "final_state_projection",
+    "safety_assertions",
+    "external_summaries",
+    "uncertainties",
+    "evidence",
+    "artifact_digests"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "function": {
+      "type": "object",
+      "required": ["name", "pointer_width"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "address": {"type": "string"},
+        "binary_sha256": {"type": "string"},
+        "architecture": {"type": "string"},
+        "pointer_width": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": true
+    },
+    "path_id": {"type": "string", "minLength": 1},
+    "bounds": {
+      "type": "object",
+      "required": ["max_steps", "loop_unroll", "max_string_length", "max_heap_objects"],
+      "properties": {
+        "max_steps": {"type": "integer", "minimum": 1},
+        "loop_unroll": {"type": "integer", "minimum": 1},
+        "max_string_length": {"type": "integer", "minimum": 1},
+        "max_heap_objects": {"type": "integer", "minimum": 1}
+      },
+      "additionalProperties": false
+    },
+    "symbolic_inputs": {"type": "array"},
+    "initial_state": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "path_condition": {"type": "array"},
+    "symbolic_updates": {"type": "array"},
+    "call_events": {"type": "array"},
+    "sink_events": {"type": "array"},
+    "cleanup_events": {"type": "array"},
+    "observable_outputs": {"type": "object"},
+    "final_state_projection": {"type": "object"},
+    "safety_assertions": {"type": "array"},
+    "external_summaries": {"type": "array"},
+    "uncertainties": {"type": "array"},
+    "evidence": {"type": "object"},
+    "artifact_digests": {
+      "type": "object",
+      "required": ["contract"],
+      "additionalProperties": {"type": "string"}
+    }
+  },
+  "additionalProperties": true
+}

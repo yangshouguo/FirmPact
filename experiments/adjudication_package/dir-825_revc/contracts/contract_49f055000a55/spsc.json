@@ -1,0 +1,151 @@
+{
+  "artifact_digests": {
+    "aliases": "eedbeeb3ad29ef66fc69108a63874659492e01dd7e6ece65922697a6b3c79011",
+    "binary": "1d9bc0fc965f9afd2dcf4ca66ea1a04a5abbd913d0130451f240bade33011373",
+    "cfg_node_count": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+    "contract": "2d512574a6eb36a1973e87901004ebadcd4f7d135fe865aec598b00ac30d9db4",
+    "contract_id": "c831e1238ca2f1c91130838587c224e5d536bfc360a269fd01c2e638942439d6",
+    "event_reachability_dnf": "735a7f235a9f4bb7af3c9445b66d4c401d97e894f6f368555f96f4e370602bd4",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "2f07aae62cacc11f0cc4ac55ebec4f65199fea8c2f2dcb48ed0fbbc02bc020a9",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "0ed1e1e7c58cf28b2a9f5537a31081efc65aad5a613a49eb789fcf0fb2f6b6eb",
+    "requested_function": "2f07aae62cacc11f0cc4ac55ebec4f65199fea8c2f2dcb48ed0fbbc02bc020a9",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "95891b95af1534b6bc9e280ce9283f9caf728cb8c0f77ac045644b8add49dc15",
+    "sink_aliases": "c05e5592d4f5b704c36fa27edeb8cfba4e8e1acb826728a3f51084dce53506e6",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "d8b5f5027b6144889dd298aa0d9a273576b879aa7234b4e300296e0d4985b243",
+    "source_sha256": "61a98d9e320324da75261de03e92a75b7c63708325be85887baa1bf05d082e9b",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "malloc",
+        "pos": 228,
+        "variable": "v2"
+      },
+      {
+        "callee": "calloc",
+        "pos": 296,
+        "variable": "v3"
+      }
+    ],
+    "cfg_node_count": 12,
+    "contract_id": "contract_49f055000a55",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:malloc:truthy"
+        ],
+        [
+          "call_result:malloc:truthy"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "bitset_init",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "calloc",
+        "identity": "calloc",
+        "pos": 5,
+        "raw_args": [
+          "( unsigned int ) ( a1 + 31 ) > > 5",
+          "4 u"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "bitset_init",
+    "role": "original",
+    "sink": "calloc",
+    "sink_aliases": [
+      "calloc",
+      "sink_hook_calloc",
+      "wrapped_calloc"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-825_revc_export_for_ai/decompile/424AD4.c",
+    "source_sha256": "6ab83f785687bf19c6a8570cb34d844cacceb7d793e79d14b61a3ab978a47ba6"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x424ad4",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "bitset_init",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_c17f0d2d71078c8b",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "arg": {
+              "name": "call_result:malloc:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:malloc:truthy",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "calloc",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "calloc"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:malloc:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

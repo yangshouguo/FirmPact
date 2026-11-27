@@ -1,0 +1,34 @@
+0 rss: 5991Mb L: 149/151 MS: 3 PersAutoDict-ChangeASCIIInt-EraseBytes- DE: "\365\000\303|"-
+#33459	REDUCE cov: 146 ft: 254 corp: 31/1081b lim: 219 exec/s: 0 rss: 5991Mb L: 16/151 MS: 3 EraseBytes-ChangeByte-PersAutoDict- DE: "\002\000"-
+#34327	REDUCE cov: 146 ft: 254 corp: 31/1080b lim: 226 exec/s: 0 rss: 5991Mb L: 7/151 MS: 1 EraseBytes-
+#35855	REDUCE cov: 146 ft: 254 corp: 31/1079b lim: 240 exec/s: 0 rss: 5991Mb L: 9/151 MS: 1 EraseBytes-
+#37467	REDUCE cov: 146 ft: 254 corp: 31/1078b lim: 254 exec/s: 0 rss: 5991Mb L: 6/151 MS: 1 EraseBytes-
+#41609	REDUCE cov: 146 ft: 254 corp: 31/1077b lim: 293 exec/s: 0 rss: 5991Mb L: 14/151 MS: 3 ChangeByte-CrossOver-EraseBytes-
+#43226	REDUCE cov: 146 ft: 254 corp: 31/1076b lim: 309 exec/s: 0 rss: 5991Mb L: 13/151 MS: 1 EraseBytes-
+#47654	REDUCE cov: 146 ft: 254 corp: 31/1074b lim: 349 exec/s: 0 rss: 5991Mb L: 21/151 MS: 1 EraseBytes-
+#47665	REDUCE cov: 146 ft: 254 corp: 31/1073b lim: 349 exec/s: 0 rss: 5991Mb L: 7/151 MS: 1 EraseBytes-
+#50256	REDUCE cov: 146 ft: 254 corp: 31/1072b lim: 373 exec/s: 0 rss: 5991Mb L: 6/151 MS: 1 EraseBytes-
+==12775== ERROR: libFuzzer: out-of-memory (used: 5991Mb; limit: 2048Mb)
+   To change the out-of-memory limit use -rss_limit_mb=<N>
+
+Live Heap Allocations: 24181351 bytes in 11573 chunks; quarantined: 31074816 bytes in 884779 chunks; 94049 other chunks; total chunks: 990401; showing top 95% (at most 8 unique contexts)
+21233832 byte(s) (87%) in 1 allocation(s)
+    #0 0x56746e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0xfbe21) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #1 0xf7d4d6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x566784d6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x2d4d6) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #3 0x566a483b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x5983b) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #4 0xf7908f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x56746e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0xfbe21) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #1 0xf7d4d6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x566784ad in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x2d4ad) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #3 0x566a483b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x5983b) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)
+    #4 0xf7908f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 5 ChangeByte-ChangeByte-ChangeByte-CopyPart-InsertRepeatedBytes-; base unit: 511993d3c99719e38a6779073019dacd7178ddb9
+
+
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64: 
+SUMMARY: libFuzzer: out-of-memory

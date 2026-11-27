@@ -1,0 +1,391 @@
+{
+  "artifact_digests": {
+    "aliases": "06e33fb830f7677401ee86e33d09b978e85d40e5801b67295bcfcbfeac058878",
+    "binary": "6edd6abca43215762fdcc9353f26d6b9d00b8cdb531f18befff3f27fe4505c83",
+    "cfg_node_count": "eb624dbe56eb6620ae62080c10a273cab73ae8eca98ab17b731446a31c79393a",
+    "contract": "2cfd91f82a1791a8d6b97901e42cb59b1723cff5325e9037091a32289157924e",
+    "contract_id": "7d6bb31d092f9c144c167c92b23e9397136891911f3c205625f123f1763283d1",
+    "event_reachability_dnf": "feda71ed3d60c3daa3483e927737c68b06796385146ff57a158ade86f3452f9b",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "e7b6fceeb968d556fa58d11fc99796899e13c247b462f40fe317eb372cc1f3d0",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "a9c303d34b4ddb04563da18ccdee69faaa43750cf85e3e2fa516ffb0872e9f1d",
+    "requested_function": "e7b6fceeb968d556fa58d11fc99796899e13c247b462f40fe317eb372cc1f3d0",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "775e27b34e726b48b0305efb708ddf178a83845033e387b27d468770fe1ec23b",
+    "sink_aliases": "3291521eca834dd533a26d07786d80bffa421a32ffbb527be56195a22abd67b7",
+    "sink_event_count": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a",
+    "source": "20cd3a991bcbc69fde910d3004e142fae463235aefca0ce53635d4a65e43f9c3",
+    "source_sha256": "14765341fc9948b7947a1d1576da0d68bbe197b89febf79b09ac32128f0c99f9",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "cJSON_CreateObject",
+        "pos": 828,
+        "variable": "Object"
+      },
+      {
+        "callee": "nvram_get_int",
+        "pos": 861,
+        "variable": "v1"
+      },
+      {
+        "callee": "cJSON_CreateNumber",
+        "pos": 900,
+        "variable": "Number"
+      },
+      {
+        "callee": "cJSON_CreateNumber",
+        "pos": 1020,
+        "variable": "v3"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1099,
+        "variable": "v4"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1137,
+        "variable": "String"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1227,
+        "variable": "v6"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1264,
+        "variable": "v7"
+      },
+      {
+        "callee": "cJSON_CreateArray",
+        "pos": 1341,
+        "variable": "Array"
+      },
+      {
+        "callee": "nvram_get_int",
+        "pos": 1443,
+        "variable": "v9"
+      },
+      {
+        "callee": "cJSON_CreateObject",
+        "pos": 1550,
+        "variable": "v11"
+      },
+      {
+        "callee": "cJSON_CreateNumber",
+        "pos": 1638,
+        "variable": "v12"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1722,
+        "variable": "v13"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1790,
+        "variable": "v14"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1928,
+        "variable": "v15"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1963,
+        "variable": "v16"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 2102,
+        "variable": "v17"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 2137,
+        "variable": "v18"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 2268,
+        "variable": "v19"
+      },
+      {
+        "callee": "cJSON_Print",
+        "pos": 2470,
+        "variable": "v20"
+      }
+    ],
+    "cfg_node_count": 74,
+    "contract_id": "contract_1a21a78aa305",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_40C188",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v24",
+          "32",
+          "\"dhcp_staticmac_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v24",
+          "32",
+          "\"dhcp_staticip_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v24",
+          "32",
+          "\"dhcp_staticname_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v24",
+          "32",
+          "\"delRule%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_40C188",
+    "role": "original",
+    "sink": "snprintf",
+    "sink_aliases": [
+      "sink_hook_snprintf",
+      "snprintf",
+      "wrapped_snprintf"
+    ],
+    "sink_event_count": 4,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m016_cstecgi_cgi_export_for_ai/decompile/40C188.c",
+    "source_sha256": "4e7a624aae4c00920d916ab29d423366e89759aa4cd6aa9a39d179ae3c5e3913"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x40c188",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_40C188",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_153c00bc1dbbb130",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "snprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:nvram_get_int:nonnegative",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

@@ -1,0 +1,449 @@
+{
+  "artifact_digests": {
+    "aliases": "2f717fe6c2b0eb4fa3374a4aeca7ddeef7b1ebe489344099ce44fa5ca7bd5848",
+    "binary": "858c9b95b893aa3f89e285377f2e4a20a4f0637f81807c47a8c5ea6d951c7341",
+    "cfg_node_count": "3e1e967e9b793e908f8eae83c74dba9bcccce6a5535b4b462bd9994537bfe15c",
+    "contract": "11236aea52c9657f5ce3a094434cc552fed887bb6f5fddea2fa5042803eb7c76",
+    "contract_id": "8a45f50cffd972952af0084d831d9d588a9bdba9e9a11a13f32eb124d8121c36",
+    "event_reachability_dnf": "9b90b2f29218cb0b58cff891b98e3e55665607ade5726866be2cc7f83d4f3ced",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "402bca9325366677ded16b6f0613e173bbeaf1c5367b265301085b9c0fd5dc32",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "db860930dcc7b7333ef806d7902acc28c53f571129d6f35f90e4002682a9f20c",
+    "requested_function": "402bca9325366677ded16b6f0613e173bbeaf1c5367b265301085b9c0fd5dc32",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "033a0f5ebc004d3c12c5fe499abda34a52e3f3084f9ca59ab579d2756c4868cc",
+    "sink_aliases": "6d20ef67bed6ee33f023eb5f5ec892b09d0925e90f6ab10414ceec248f99aba2",
+    "sink_event_count": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683",
+    "source": "a206f148f346dd3104990f4eae5c740404d350bb9f94e51af947e1848c213490",
+    "source_sha256": "76abbcd126f043ffbd757bb996087704e95e2896488d5627b2dd23b1eb0e337c",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "sobj_new",
+        "pos": 760,
+        "variable": "v12"
+      },
+      {
+        "callee": "sub_403418",
+        "pos": 969,
+        "variable": "v8"
+      },
+      {
+        "callee": "sobj_get_string",
+        "pos": 1300,
+        "variable": "string"
+      },
+      {
+        "callee": "sobj_get_length",
+        "pos": 1451,
+        "variable": "length"
+      },
+      {
+        "callee": "sobj_get_length",
+        "pos": 1657,
+        "variable": "v5"
+      },
+      {
+        "callee": "sobj_get_string",
+        "pos": 1824,
+        "variable": "v6"
+      }
+    ],
+    "cfg_node_count": 59,
+    "contract_id": "contract_296f6c8c9a9a",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:sobj_get_length:truthy",
+          "call_result:sobj_new:truthy",
+          "call_result:sobj_strncasecmp:truthy",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:sobj_get_length:truthy",
+          "call_result:sobj_new:truthy",
+          "call_result:sobj_strncasecmp:truthy",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "!call_result:sobj_strncasecmp:truthy",
+          "call_result:sobj_get_length:truthy",
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "cgibin_fill_http_content_len",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "string"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "\"\\r\\n\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "( const char * ) v14"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "( const char * ) v14"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "\"\\r\\n\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcat",
+        "identity": "strcat",
+        "pos": 0,
+        "raw_args": [
+          "a1",
+          "v6"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "cgibin_fill_http_content_len",
+    "role": "original",
+    "sink": "strcat",
+    "sink_aliases": [
+      "sink_hook_strcat",
+      "strcat",
+      "wrapped_strcat"
+    ],
+    "sink_event_count": 6,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-865l_reva_export_for_ai/decompile/403540.c",
+    "source_sha256": "89101dd743f88e9453633ccdf945dc8ce4f814aa89ef1df30213fce3e2d5c1d4"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x403540",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "cgibin_fill_http_content_len",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_fa1bcb55c204c520",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:sobj_get_length:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_strncasecmp:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcat"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:sobj_get_length:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_strncasecmp:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "strcat"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "arg": {
+              "name": "call_result:sobj_strncasecmp:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_get_length:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "strcat"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "strcat"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 4,
+      "source_callee": "strcat"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcat",
+      "kind": "sink",
+      "order": 5,
+      "source_callee": "strcat"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:sobj_get_length:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sobj_new:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sobj_strncasecmp:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

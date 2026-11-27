@@ -1,0 +1,130 @@
+{
+  "artifact_digests": {
+    "aliases": "6db2d4ad11ba112f22d25b2ac8fac6628143e689139f32e638c088e326a5324b",
+    "binary": "31436d6101497f243116d4b7ddfe5134d9701c5f84170ab83a2308d460a41442",
+    "cfg_node_count": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+    "contract": "9135a5558fc7a0682f0eeec6acd1e08f10e8386b6a85c78e04fa9d6c74aca70d",
+    "contract_id": "efc2e577b29e61d5e676b89985615780f8cbbd1e57f47bfa6d7bd7adc8a200ad",
+    "event_reachability_dnf": "9246122cbb6d0207391ae660b9457b0af26ea2d93e6034feb0ba9444051a03ee",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "d7014d9714124fd7f43ed4553aff9ad432486b08a4cc6450a6dadb148f6287ef",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "f6b82231aa3be326d0ce29b069aa925c34e40b0093a5cbf0966ed0593990382e",
+    "requested_function": "d7014d9714124fd7f43ed4553aff9ad432486b08a4cc6450a6dadb148f6287ef",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "f060f7502dcdc23331ba65c8b8484f0cd1e37ee86cc399b4135aadd66a755982",
+    "sink_aliases": "619631c3ef71f8965f96e7145dfa2d44c7abc61a2d2e02d9cbed1339ccb4442b",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "bdd3985648aeef4c677055459c4376596e7e69d5f9bc42d6d734cf675e57a4e0",
+    "source_sha256": "7b865a7f353965d2df92c0944fd6519cad43755a884d5f2ba2bb96c5576d0b13",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "strlen",
+        "pos": 5383,
+        "variable": "v2"
+      }
+    ],
+    "cfg_node_count": 30,
+    "contract_id": "contract_a747b347a235",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "tc_printf",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "vsprintf",
+        "identity": "vsprintf",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "format",
+          "arg"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "tc_printf",
+    "role": "original",
+    "sink": "vsprintf",
+    "sink_aliases": [
+      "sink_hook_vsprintf",
+      "vsprintf",
+      "wrapped_vsprintf"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m003_tr69_export_for_ai/decompile/444918.c",
+    "source_sha256": "a99b113fe037fbcd2e64dfe949667227c90a837e13881a5f97447e21415c3ab7"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x444918",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "tc_printf",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_7c3a06f7537e6226",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "name": "prefix_reachable",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "vsprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "vsprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

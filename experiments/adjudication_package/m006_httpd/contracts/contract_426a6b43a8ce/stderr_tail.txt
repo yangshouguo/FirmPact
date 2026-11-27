@@ -1,0 +1,36 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 2367861701
+INFO: Loaded 1 modules   (119 inline 8-bit counters): 119 [0x56746d64, 0x56746ddb), 
+INFO: Loaded 1 PC tables (119 PCs): 119 [0x56746ddc,0x56747194), 
+INFO:       16 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 14918 bytes
+INFO: seed corpus: files: 16 min: 8b max: 14918b total: 20659b rss: 5991Mb
+#17	INITED cov: 25 ft: 26 corp: 1/8b exec/s: 0 rss: 5991Mb
+#18	NEW    cov: 25 ft: 27 corp: 2/16b lim: 8 exec/s: 0 rss: 5991Mb L: 8/8 MS: 1 ChangeBit-
+#24	REDUCE cov: 25 ft: 27 corp: 2/13b lim: 8 exec/s: 0 rss: 5991Mb L: 5/8 MS: 1 EraseBytes-
+#26	REDUCE cov: 25 ft: 27 corp: 2/10b lim: 8 exec/s: 0 rss: 5991Mb L: 2/8 MS: 2 ChangeBinInt-CrossOver-
+#48	REDUCE cov: 25 ft: 27 corp: 2/9b lim: 8 exec/s: 0 rss: 5991Mb L: 1/8 MS: 2 CopyPart-EraseBytes-
+==3869== ERROR: libFuzzer: out-of-memory (used: 5991Mb; limit: 2048Mb)
+   To change the out-of-memory limit use -rss_limit_mb=<N>
+
+Live Heap Allocations: 23892900 bytes in 105 chunks; quarantined: 1873686 bytes in 8470 chunks; 140437 other chunks; total chunks: 149012; showing top 95% (at most 8 unique contexts)
+21233832 byte(s) (88%) in 1 allocation(s)
+    #0 0x566a2e01 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0xf9e01) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #1 0xf7d026f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565d44b6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0x2b4b6) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #3 0x5660081b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0x5781b) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #4 0xf78bdf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x566a2e01 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0xf9e01) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #1 0xf7d026f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565d448d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0x2b48d) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #3 0x5660081b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/phase_06/agent8_compiler/read_ipv6addr_fuzz+0x5781b) (BuildId: f9dd44e2c3e5bbc03e47607da4068787e8ec1bb1)
+    #4 0xf78bdf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 1 InsertByte-; base unit: cb46c744c83541a0900e1e61780c18d43031a08b
+0x0,0xc1,
+\000\301
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_426a6b43a8ce/crashes/oom-b3b7cce3f42183b6baaf51be28ae53ef22d394f9
+Base64: AME=
+SUMMARY: libFuzzer: out-of-memory

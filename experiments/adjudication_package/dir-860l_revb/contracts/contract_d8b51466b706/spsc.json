@@ -1,0 +1,128 @@
+{
+  "artifact_digests": {
+    "aliases": "57527c8e89b5f87dc3a6d11c4f8ae3ccc55527fb3b52c7b98714198ea9e6f036",
+    "binary": "851088814d65af3477a5895a066879720d546256c39b8bf1b2311baffa6b5328",
+    "cfg_node_count": "670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf",
+    "contract": "cf22b96d7da680a98231eeb99a0f78fa24be900ab2be270974e148bd40179fb6",
+    "contract_id": "ed7052e0ce0ea8c558fc4f7551183a4f51eb4ebebca28beacad16b8ad5c28a17",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "79de37438c6c03ced6579c569362b03ade007b13387bb4eeba8e584690b2bedd",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "a5bd21b33412360efcdd7df4cc679f34347686914269bd39fc6a66c12da129f1",
+    "requested_function": "79de37438c6c03ced6579c569362b03ade007b13387bb4eeba8e584690b2bedd",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "20cc161adff909bf9168bd83d6f87e276fa2c7463344151a2bd53a72b49f7e93",
+    "sink_aliases": "42a27d9d6369d6266520b2cb992f197a0f250b42423629c58f0e57f242925075",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "6f6996ada1663f67e5dc6337d6dadf4bef5bc1b4afbcc1bcba1636e1f8581166",
+    "source_sha256": "444f38e8124f237382ee731558ff8e557a6e8493a016d2ae20a3eb4e917e4aaf",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "popen",
+        "pos": 367,
+        "variable": "v8"
+      },
+      {
+        "callee": "_fgetc_unlocked",
+        "pos": 533,
+        "variable": "v4"
+      },
+      {
+        "callee": "fgetc",
+        "pos": 724,
+        "variable": "v4"
+      },
+      {
+        "callee": "strlen",
+        "pos": 844,
+        "variable": "v7"
+      }
+    ],
+    "cfg_node_count": 27,
+    "contract_id": "contract_d8b51466b706",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_424FC4",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "popen",
+        "identity": "popen",
+        "pos": 18,
+        "raw_args": [
+          "a1",
+          "\"r\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_424FC4",
+    "role": "original",
+    "sink": "popen",
+    "sink_aliases": [
+      "popen",
+      "sink_hook_popen",
+      "wrapped_popen"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-860l_revb_export_for_ai/decompile/424FC4.c",
+    "source_sha256": "bda45bdbc18dcef43c5091eb0024f791b4f264dba5b360b0b5da203728beaf8a"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x424fc4",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_424FC4",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_b2ddad7a40d2925b",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": true,
+      "identity": "popen",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "popen"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

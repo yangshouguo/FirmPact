@@ -1,0 +1,24 @@
+ot create /var/misc/bytes.txt: Directory nonexistent
+sh: 1: Syntax error: EOF in backquote substitution
+    #0 0x566c8df1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0xf8df1) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #1 0xf7d336f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565fa4a6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0x2a4a6) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #3 0x5662680b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0x5680b) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #4 0xf78eef5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+sh: 1: cannot create /var/misc/bytes.txt: Directory nonexistent
+    #0 0x566c8df1 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0xf8df1) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #1 0xf7d336f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x565fa47d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0x2a47d) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #3 0x5662680b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/phase_06/agent8_compiler/sub_4260d0_fuzz+0x5680b) (BuildId: fc77e40d0f726e64f885fcb629aae147077a9c64)
+    #4 0xf78eef5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 2 ShuffleBytes-InsertRepeatedBytes-; base unit: 2b543a08b183376e77266814198fdf78642e932f
+0xdc,0x75,0x7e,0x68,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0xd9,0x30,
+\334u~h\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331sh: 1: \331ifconfig: not found\331
+\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\331\3310
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e40884913808/crashes/oom-2a5fa6acdae635ead73ce3313e5621ca4b2fa762
+Base64: 3HV+aNnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dkw
+SUMMARY: libFuzzer: out-of-memory
+sh: 1: ifconfig: not found

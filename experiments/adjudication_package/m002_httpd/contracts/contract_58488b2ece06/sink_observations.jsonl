@@ -1,0 +1,1 @@
+{"contract_id":"contract_58488b2ece06","vulnerability_class":"ssrf_network_side_effect","sink":"connect","original_sink":"connect","destination_sample":"sockaddr","sink_invoked":true,"contains_fuzz_bytes":false,"input_influence_status":"not_observed","side_effect_blocked":true,"input_digest":"899f6c2f","observation_source":"runtime_hook","observation_hash":"32ca5e00"}

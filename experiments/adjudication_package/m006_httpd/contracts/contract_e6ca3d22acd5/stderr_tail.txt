@@ -1,0 +1,34 @@
+rss: 5991Mb L: 6/4171 MS: 1 EraseBytes-
+#3691	REDUCE cov: 63 ft: 67 corp: 7/4155b lim: 17580 exec/s: 0 rss: 5991Mb L: 4126/4126 MS: 1 EraseBytes-
+#7967	REDUCE cov: 63 ft: 67 corp: 7/4153b lim: 17580 exec/s: 0 rss: 5991Mb L: 4124/4124 MS: 1 EraseBytes-
+#15325	REDUCE cov: 63 ft: 67 corp: 7/4152b lim: 17580 exec/s: 0 rss: 5991Mb L: 4123/4123 MS: 3 CopyPart-CopyPart-EraseBytes-
+#19450	REDUCE cov: 64 ft: 68 corp: 8/4161b lim: 17580 exec/s: 0 rss: 5991Mb L: 9/4123 MS: 5 CopyPart-ChangeByte-CopyPart-ShuffleBytes-CMP- DE: "static"-
+#21351	REDUCE cov: 64 ft: 68 corp: 8/4157b lim: 17580 exec/s: 0 rss: 5991Mb L: 4119/4119 MS: 1 EraseBytes-
+#21742	REDUCE cov: 64 ft: 68 corp: 8/4148b lim: 17580 exec/s: 0 rss: 5991Mb L: 4110/4110 MS: 1 EraseBytes-
+#23328	REDUCE cov: 64 ft: 68 corp: 8/4147b lim: 17580 exec/s: 0 rss: 5991Mb L: 8/4110 MS: 1 EraseBytes-
+#29539	REDUCE cov: 64 ft: 68 corp: 8/4145b lim: 17580 exec/s: 0 rss: 5991Mb L: 6/4110 MS: 1 EraseBytes-
+#38434	REDUCE cov: 64 ft: 68 corp: 8/4132b lim: 17580 exec/s: 0 rss: 5991Mb L: 4097/4097 MS: 5 InsertByte-CrossOver-CMP-EraseBytes-CMP- DE: "pppoe"-"\002\000\000\000"-
+==10746== ERROR: libFuzzer: out-of-memory (used: 5991Mb; limit: 2048Mb)
+   To change the out-of-memory limit use -rss_limit_mb=<N>
+
+Live Heap Allocations: 23940699 bytes in 181 chunks; quarantined: 101633574 bytes in 179518 chunks; 94320 other chunks; total chunks: 274019; showing top 95% (at most 8 unique contexts)
+21233832 byte(s) (88%) in 1 allocation(s)
+    #0 0x566e1e11 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0xf9e11) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #1 0xf7d026f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x566134c6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0x2b4c6) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #3 0x5663f82b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0x5782b) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #4 0xf78bdf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+2623228 byte(s) (10%) in 1 allocation(s)
+    #0 0x566e1e11 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0xf9e11) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #1 0xf7d026f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)
+    #2 0x5661349d in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0x2b49d) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #3 0x5663f82b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/phase_06/agent8_compiler/get_wan_connect_time_fuzzer+0x5782b) (BuildId: 2b593e17dc5421f0f1a4b7ad7100b3b627a0527c)
+    #4 0xf78bdf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+
+MS: 0 ShuffleBytes-InsertByte-; base unit: 89361a25aca9da82da0cbc4837506329743ce2ae
+
+
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_e6ca3d22acd5/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709
+Base64: 
+SUMMARY: libFuzzer: out-of-memory

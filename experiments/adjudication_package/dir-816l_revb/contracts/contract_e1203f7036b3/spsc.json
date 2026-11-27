@@ -1,0 +1,302 @@
+{
+  "artifact_digests": {
+    "aliases": "013e13abf41b327a068b4a3264d1dbb547c1147a0ac794fb572dcee48113d5df",
+    "binary": "ac985d6f8cff83fe854fb09d5af32e357c74c15dd672109cc543314b4a8615f5",
+    "cfg_node_count": "ec2e990b934dde55cb87300629cedfc21b15cd28bbcf77d8bbdc55359d7689da",
+    "contract": "39b21d3f07802dc77868ac9aa9b3b5448d0b2b374b1abc6ed2be6520f52a8a43",
+    "contract_id": "aca82e3e605f2e6e16e8e0257361c9592670951bf41abfada352f46e240c6115",
+    "event_reachability_dnf": "18824089e10ad4a435451f3287dbe1caebb987a5fa13e797379421caaadae863",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "1edb32c7169b49b75db16164b42abe2a3cd4dda1b01de88e5057e9cf1c78ceea",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "384d1d6c269512c665c9b4ed75159f7ae5ea2f49a8dede65b7778c23cb5c3476",
+    "requested_function": "1edb32c7169b49b75db16164b42abe2a3cd4dda1b01de88e5057e9cf1c78ceea",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "cca8bff21f15663c96ceed49a283a3e9913015f915f078359bcf164aff3921c1",
+    "sink_aliases": "7634ee95da7487cd9818e559ad20912357667e8c636aefce80d0ac31177c457e",
+    "sink_event_count": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "source": "bf784005847ca9cfde1c0020a62ff5b1ae8122c2756d62a8993bb6d61c0dc8da",
+    "source_sha256": "574d79fb30fc36fe40e88b4fc163597f609c0289c17f3a132ed51ab65e85193e",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "sobj_new",
+        "pos": 1377,
+        "variable": "v1"
+      },
+      {
+        "callee": "fopen",
+        "pos": 1503,
+        "variable": "v3"
+      },
+      {
+        "callee": "fread",
+        "pos": 2255,
+        "variable": "v32"
+      },
+      {
+        "callee": "sobj_get_string",
+        "pos": 2489,
+        "variable": "string"
+      },
+      {
+        "callee": "strncasecmp",
+        "pos": 2648,
+        "variable": "v13"
+      },
+      {
+        "callee": "ferror",
+        "pos": 3322,
+        "variable": "v15"
+      },
+      {
+        "callee": "fopen",
+        "pos": 3909,
+        "variable": "v17"
+      },
+      {
+        "callee": "ferror",
+        "pos": 3990,
+        "variable": "v19"
+      },
+      {
+        "callee": "fread",
+        "pos": 4130,
+        "variable": "v18"
+      }
+    ],
+    "cfg_node_count": 148,
+    "contract_id": "contract_e1203f7036b3",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:sobj_new:truthy"
+        ]
+      ],
+      [
+        [
+          "!call_result:feof:truthy",
+          "!call_result:ferror:truthy",
+          "!call_result:fread:truthy",
+          "call_result:fopen:truthy",
+          "call_result:sobj_get_string:truthy",
+          "call_result:sobj_new:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_4080F0",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "fopen",
+        "identity": "fopen",
+        "pos": 5,
+        "raw_args": [
+          "filename",
+          "\"r+\""
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "fopen",
+        "identity": "fopen",
+        "pos": 6,
+        "raw_args": [
+          "string",
+          "\"w+\""
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_4080F0",
+    "role": "original",
+    "sink": "fopen",
+    "sink_aliases": [
+      "fopen",
+      "sink_hook_fopen",
+      "wrapped_fopen"
+    ],
+    "sink_event_count": 2,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/dir-816l_revb_export_for_ai/decompile/4080F0.c",
+    "source_sha256": "f8a8c1cc3187485d200280176f1bb99394522d50d1d4d06d24abd04d5c0d6efc"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x4080f0",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_4080F0",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_a7a54f8e8dfd3c45",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "name": "call_result:sobj_new:truthy",
+        "op": "var",
+        "sort": "bool"
+      },
+      "identity": "fopen",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "fopen"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "arg": {
+              "name": "call_result:feof:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "arg": {
+              "name": "call_result:ferror:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "arg": {
+              "name": "call_result:fread:truthy",
+              "op": "var",
+              "sort": "bool"
+            },
+            "op": "not",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:fopen:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_get_string:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:sobj_new:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "fopen",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "fopen"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:sobj_new:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:feof:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:ferror:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:fread:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:sobj_get_string:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

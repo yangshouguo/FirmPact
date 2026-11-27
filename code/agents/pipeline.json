@@ -1,0 +1,125 @@
+{
+  "pipeline_id": "firmfuzz_pipeline_v3",
+  "name": "Firm-Slice-Fuzz Pipeline (Optimized)",
+  "version": "3.0",
+  "description": "Contract-guided pipeline: Agent1/Agent2 establish discovery evidence; Agent3 builds entry-to-sink semantic contracts; Agent4 reconstructs targets; Agent4.5 synthesizes firmware state; Agent5/6/8 pass evidence gates before campaign use.",
+  "orchestration": {
+    "type": "directed_graph",
+    "parallel_stages": {
+      "stage_1_2": ["agent1_entry_identifier", "agent2_sink_identifier"]
+    },
+    "execution_order": [
+      {"phase": 1, "agents": ["agent1_entry_identifier", "agent2_sink_identifier"], "parallel": true, "description": "Entry + Sink discovery (parallel, both read IDA-NO-MCP export dir)"},
+      {"phase": 2, "agents": ["agent3_call_graph_slicer", "agent35_semantic_analyst"], "parallel": false, "description": "Deterministic call graph slicing + LLM semantic enrichment"},
+      {"phase": 3, "agents": ["agent4_decompiler"], "parallel": false, "description": "Decompilation + reconstruction quality evaluation"},
+      {"phase": 4, "agents": ["agent45_state_modeler"], "parallel": false, "description": "Firmware environment/filesystem state model synthesis"},
+      {"phase": 5, "agents": ["agent5_fuzzer_generator"], "parallel": false, "description": "State-aware harness generation"},
+      {"phase": 6, "agents": ["agent6_compiler"], "parallel": false},
+      {"phase": 7, "agents": ["agent7_seed_generator", "agent8_fuzzer_runner"], "parallel": false, "description": "State-aware seed generation followed by fuzzing with the generated corpus"}
+    ],
+    "stop_on_failure": ["agent1_entry_identifier", "agent2_sink_identifier"],
+    "skip_on_empty_input": {
+      "agent3_call_graph_slicer": ["entry_points", "sink_functions"],
+      "agent35_semantic_analyst": ["analysis_candidates"],
+      "agent4_decompiler": ["selected_contract", "decompile_files"],
+      "agent45_state_modeler": ["source_files", "entry_function"],
+      "agent5_fuzzer_generator": ["source_files", "entry_function"],
+      "agent6_compiler": ["fuzzer_driver", "source_files"],
+      "agent7_seed_generator": ["source_files", "entry_function"],
+      "agent8_fuzzer_runner": ["binary_path", "seed_dir"]
+    }
+  },
+  "global_inputs": {
+    "ida_export_dir": {
+      "description": "Path to IDA-NO-MCP export directory (*_export_for_ai). Required by agents 1, 2, 3, 4.",
+      "propagated_to": ["agent1_entry_identifier", "agent2_sink_identifier", "agent3_call_graph_slicer", "agent4_decompiler"],
+      "optional_for": ["agent5_fuzzer_generator", "agent6_compiler", "agent7_seed_generator", "agent8_fuzzer_runner"]
+    },
+    "target_binary": {
+      "description": "Path to firmware binary (optional, for naming/seeding)",
+      "propagated_to": "all"
+    }
+  },
+  "artifacts": {
+    "output_base_dir": "./fuzz_outputs",
+    "naming": {
+      "slice_output": "{output_dir}/{entry_symbol}/{slice_id}",
+      "fuzzer_driver": "{entry_symbol}_fuzzer.c",
+      "fuzzer_binary": "{entry_symbol}_fuzzer",
+      "seed_dir": "seeds",
+      "crash_dir": "crashes"
+    }
+  },
+  "quality": {
+    "source_to_sink_check": {
+      "enabled": true,
+      "strict_mode": true,
+      "campaign_eligible_requires": [
+        "semantic_contract_present",
+        "source_to_sink_complete",
+        "no_critical_semantic_stubs",
+        "harness_valid",
+        "compile_syntax_passed",
+        "compile_link_passed",
+        "no_unresolved_host_fidelity_gap",
+        "bounded_semantic_equivalence_when_symbolic_contracts_present"
+      ],
+      "fidelity_levels": [
+        "real_no_stubs",
+        "real_with_dependency_stubs",
+        "real_with_campaign_warnings",
+        "semantic_gap_target",
+        "failed"
+      ]
+    },
+    "evidence_gates": {
+      "enabled": true,
+      "gates": ["discovery", "slicing", "reconstruction", "state_model", "harness", "compilation", "campaign"],
+      "semantic_contract_fields": ["entry", "sink", "call_path", "required_call_edges", "semantic_obligations", "symbolic_path_contract_refs", "input_channel", "firmware_state_model"],
+      "policy": "Contracts state required semantics; gates decide whether current artifacts support those semantics. Compilation success never upgrades fidelity."
+    },
+    "compile_accuracy": {
+      "accurate": "compilation succeeds AND post-compile semantic checks pass",
+      "debug_only_semantic_gap": "compilation succeeds but source-to-sink logic is incomplete",
+      "failed": "compilation fails"
+    }
+  },
+  "defaults": {
+    "timeout_seconds": 600,
+    "max_steps_per_agent": 50,
+    "full_analysis": false,
+    "max_entry_points": 80,
+    "max_sink_functions": 120,
+    "max_slices": 150,
+    "agent3_max_paths_per_sink": 8,
+    "agent3_max_path_depth": 32,
+    "agent4_max_turns": 8,
+    "agent4_slice_timeout": 180,
+    "agent4_max_repair_attempts": 2,
+    "agent4_repair_timeout_seconds": 300,
+    "gate_feedback_recovery_enabled": true,
+    "gate_feedback_max_attempts": 1,
+    "max_reconstruction_contracts": 30,
+    "semantic_analysis_mode": "llm",
+    "semantic_analysis_budget": 20,
+    "claude_max_prompt_chars": 300000,
+    "agent35_max_candidates_per_batch": 20,
+    "agent35_max_snippets_per_candidate": 6,
+    "agent35_max_snippet_chars": 1200,
+    "agent6_max_retries": 3,
+    "fuzz_max_total_time": 21600,
+    "fuzz_max_parallel": 4,
+    "seed_llm_analysis": true,
+    "agent7_max_poc_seeds": 8,
+    "agent7_max_source_snippets": 6,
+    "agent7_max_source_snippet_chars": 1500,
+    "agent7_max_poc_payload_bytes": 4096,
+    "agent7_total_budget_seconds": 600,
+    "agent7_llm_budget_seconds": 600,
+    "agent7_llm_timeout": 600,
+    "agent7_min_llm_budget_seconds": 20,
+    "agent7_finalize_reserve_seconds": 10,
+    "agent8_max_observation_samples": 64,
+    "agent8_max_tracked_unique_observations": 100000
+  }
+}

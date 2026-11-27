@@ -1,0 +1,317 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/priority_seeds",
+    "-max_total_time=600",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/",
+    "-rss_limit_mb=2048",
+    "-malloc_limit_mb=2048",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": 71,
+  "run_status": "harness_artifact",
+  "failure_kind": "harness_resource_artifact",
+  "failure_subtype": "environment_mutation_oom",
+  "diagnostic_confidence": "high",
+  "diagnostic_evidence": [
+    "oom artifact present",
+    "libFuzzer out-of-memory summary",
+    "stack/output contains setenv",
+    "stack/output contains firmfuzz_env_"
+  ],
+  "error": "Harness OOM is consistent with persistent environment mutation; regenerate with the fixed-buffer environment shim.",
+  "elapsed_seconds": 1.0235020330001134,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 1.0235020330001134,
+  "expected_runtime_seconds": 600,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "rejected",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [],
+  "crash_artifacts": [],
+  "oom_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [
+    "oom-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+  ],
+  "cleaned_fuzzer_artifact_count": 1,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": true,
+    "reason": "non_memory_poc_prepass",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/seeds",
+    "priority_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/priority_seeds",
+    "selected_seed_count": 8,
+    "selected_seed_files": [
+      "seed_11_llm_poc_format_string.bin",
+      "seed_12_llm_poc_format_string.bin",
+      "seed_13_llm_poc_format_string.bin",
+      "seed_14_llm_poc_format_string.bin",
+      "seed_15_llm_poc_format_width_overflow.bin",
+      "seed_16_llm_poc_format_width_overflow.bin",
+      "seed_17_llm_poc_format_string.bin",
+      "seed_18_llm_poc_format_string.bin"
+    ],
+    "baseline_seed_count": 11,
+    "total_corpus_count": 19
+  },
+  "artifact_summary": {
+    "crash_count": 0,
+    "oom_count": 1,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "0 rss: 5991Mb L: 149/151 MS: 3 PersAutoDict-ChangeASCIIInt-EraseBytes- DE: \"\\365\\000\\303|\"-\n#33459\tREDUCE cov: 146 ft: 254 corp: 31/1081b lim: 219 exec/s: 0 rss: 5991Mb L: 16/151 MS: 3 EraseBytes-ChangeByte-PersAutoDict- DE: \"\\002\\000\"-\n#34327\tREDUCE cov: 146 ft: 254 corp: 31/1080b lim: 226 exec/s: 0 rss: 5991Mb L: 7/151 MS: 1 EraseBytes-\n#35855\tREDUCE cov: 146 ft: 254 corp: 31/1079b lim: 240 exec/s: 0 rss: 5991Mb L: 9/151 MS: 1 EraseBytes-\n#37467\tREDUCE cov: 146 ft: 254 corp: 31/1078b lim: 254 exec/s: 0 rss: 5991Mb L: 6/151 MS: 1 EraseBytes-\n#41609\tREDUCE cov: 146 ft: 254 corp: 31/1077b lim: 293 exec/s: 0 rss: 5991Mb L: 14/151 MS: 3 ChangeByte-CrossOver-EraseBytes-\n#43226\tREDUCE cov: 146 ft: 254 corp: 31/1076b lim: 309 exec/s: 0 rss: 5991Mb L: 13/151 MS: 1 EraseBytes-\n#47654\tREDUCE cov: 146 ft: 254 corp: 31/1074b lim: 349 exec/s: 0 rss: 5991Mb L: 21/151 MS: 1 EraseBytes-\n#47665\tREDUCE cov: 146 ft: 254 corp: 31/1073b lim: 349 exec/s: 0 rss: 5991Mb L: 7/151 MS: 1 EraseBytes-\n#50256\tREDUCE cov: 146 ft: 254 corp: 31/1072b lim: 373 exec/s: 0 rss: 5991Mb L: 6/151 MS: 1 EraseBytes-\n==12775== ERROR: libFuzzer: out-of-memory (used: 5991Mb; limit: 2048Mb)\n   To change the out-of-memory limit use -rss_limit_mb=<N>\n\nLive Heap Allocations: 24181351 bytes in 11573 chunks; quarantined: 31074816 bytes in 884779 chunks; 94049 other chunks; total chunks: 990401; showing top 95% (at most 8 unique contexts)\n21233832 byte(s) (87%) in 1 allocation(s)\n    #0 0x56746e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0xfbe21) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #1 0xf7d4d6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)\n    #2 0x566784d6 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x2d4d6) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #3 0x566a483b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x5983b) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #4 0xf7908f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n\n2623228 byte(s) (10%) in 1 allocation(s)\n    #0 0x56746e21 in malloc (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0xfbe21) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #1 0xf7d4d6f9 in operator new(unsigned int) (/usr/lib32/libstdc++.so.6+0x9d6f9) (BuildId: 63741a64582c3bea319e6b97e2345fed067b72c9)\n    #2 0x566784ad in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x2d4ad) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #3 0x566a483b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_06/agent8_compiler/sub_40C188_fuzzer+0x5983b) (BuildId: 43881490e42b8459866423a0ef25283610c89b9d)\n    #4 0xf7908f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n\nMS: 5 ChangeByte-ChangeByte-ChangeByte-CopyPart-InsertRepeatedBytes-; base unit: 511993d3c99719e38a6779073019dacd7178ddb9\n\n\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/crashes/oom-da39a3ee5e6b4b0d3255bfef95601890afd80709\nBase64: \nSUMMARY: libFuzzer: out-of-memory\n",
+  "stdout_tail": "\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n{\"enable\":0,\"arpEnable\":0,\"lanNetmask\":\"\",\"lanIp\":\"\",\"rule\":[]}\n",
+  "contract_id": "contract_1a21a78aa305",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {},
+  "vulnerability_evidence": {
+    "contract_id": "contract_1a21a78aa305",
+    "primary_class": "format_string",
+    "classes": [
+      "format_string",
+      "memory_corruption"
+    ],
+    "evidence_status": "rejected",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "format_argument",
+      "format_payload_preservation",
+      "sanitizer_or_hook_effect",
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control"
+    ],
+    "artifact_rejection_reason": "memory_corruption requires sanitizer report, reproducible crash, and a firmware-derived stack frame",
+    "sanitizer_report": false,
+    "sanitizer": "",
+    "sanitizer_error": "",
+    "firmware_stack_frames": [],
+    "harness_artifact_excluded": false,
+    "reproducible": false
+  },
+  "seed_triage": {
+    "enabled": true,
+    "seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/seeds",
+    "triage_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m016_cstecgi_cgi/contracts/contract_1a21a78aa305/seed_triage",
+    "seed_count": 19,
+    "triaged_count": 19,
+    "truncated": false,
+    "per_seed_timeout": 30,
+    "vulnerability_signal_classes": [],
+    "sanitizer_kinds": [],
+    "outcome_counts": {
+      "vulnerability_signal": 0,
+      "sanitizer_crash": 0,
+      "timeout": 0,
+      "error": 0,
+      "clean": 19
+    },
+    "results": [
+      {
+        "seed": "seed_00_empty.bin",
+        "size": 0,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_03_format_string.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_04_null_bytes.bin",
+        "size": 8,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_18_llm_poc_format_string.bin",
+        "size": 10,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_08_vuln_format_strings.bin",
+        "size": 11,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_15_llm_poc_format_width_overflow.bin",
+        "size": 11,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_16_llm_poc_format_width_overflow.bin",
+        "size": 12,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_01_ascii_short.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_11_llm_poc_format_string.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_12_llm_poc_format_string.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_14_llm_poc_format_string.bin",
+        "size": 16,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_10_abi_stdin_probe.bin",
+        "size": 17,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_13_llm_poc_format_string.bin",
+        "size": 23,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_09_state_sink_command_words.bin",
+        "size": 29,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_07_shell_words.bin",
+        "size": 30,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_05_incremental.bin",
+        "size": 64,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_06_http_post.bin",
+        "size": 77,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_17_llm_poc_format_string.bin",
+        "size": 128,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      },
+      {
+        "seed": "seed_02_ascii_long.bin",
+        "size": 256,
+        "returncode": 0,
+        "outcome": "clean",
+        "signal_class": "",
+        "signal_sink": "",
+        "sanitizer_kind": ""
+      }
+    ]
+  }
+}

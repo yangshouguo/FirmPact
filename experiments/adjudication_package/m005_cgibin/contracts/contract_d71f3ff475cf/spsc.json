@@ -1,0 +1,186 @@
+{
+  "artifact_digests": {
+    "aliases": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "binary": "410a20a7d6d2d25826fc5f8047d80dc8b9f364175f635b74407a9b570d5cf73e",
+    "cfg_node_count": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+    "contract": "0771610777a1a12bf60e4e2d7d73e712c6b60a7902810c080193ab85704bd2e4",
+    "contract_id": "b84012e29d995eec9ede6941cb1e62a9e126aef6fca58d7563b80d76256e3670",
+    "event_reachability_dnf": "fcc7bcae3958fe037d9913c5b95562500cfbb06076450170874afe2b235340c6",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "6946a7a108db24da2a7a1d672c20aa278337b7b44230a66b7a2ea4cbb8a9e721",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "cf4597bce5e6eaf41dc9f35760ca1753877d098d6f5cdfc7faf2e689a066b533",
+    "requested_function": "6946a7a108db24da2a7a1d672c20aa278337b7b44230a66b7a2ea4cbb8a9e721",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "0c25711d1e47970e804d8a3df689d9b640ab5e2efa07d512fa9d58c4a3ac0786",
+    "sink_aliases": "2995f85493a2c8e59ebea2dbd6500052fae5ef3b2fe32b97824b42d2bed091c4",
+    "sink_event_count": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+    "source": "d3658fb65495ad749afd91486251d95393050263f2e819bd2032088b729546d0",
+    "source_sha256": "996c967bad618f95f01a6f60d4cd1b4884c2a651208326e2f92a368612cefec5",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [],
+    "cfg_node_count": 19,
+    "contract_id": "contract_d71f3ff475cf",
+    "event_reachability_dnf": [
+      [
+        [
+          "prefix_reachable",
+          "string_compare:ffff:equal"
+        ]
+      ],
+      [
+        [
+          "prefix_reachable",
+          "string_compare:ffff:equal"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "weblogin_log",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "s",
+          "( const char * ) a2"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 2,
+        "callee": "strcpy",
+        "identity": "strcpy",
+        "pos": 0,
+        "raw_args": [
+          "( char * ) a2",
+          "& s [ 7 ]"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "weblogin_log",
+    "role": "original",
+    "sink": "strcpy",
+    "sink_aliases": [
+      "sink_hook_strcpy",
+      "strcpy",
+      "wrapped_strcpy"
+    ],
+    "sink_event_count": 2,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m005_cgibin_export_for_ai/decompile/405C70.c",
+    "source_sha256": "158c24c5e711763562cc1c47b51d49abf1efb8b3e3fde6a954eb9dc8b2489927"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x405c70",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "weblogin_log",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_7d25539574fb5264",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "string_compare:ffff:equal",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "strcpy"
+    },
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "string_compare:ffff:equal",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "strcpy",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "strcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "string_compare:ffff:equal",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

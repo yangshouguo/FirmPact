@@ -1,0 +1,131 @@
+{
+  "command": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer",
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/seeds",
+    "-max_total_time=10800",
+    "-artifact_prefix=/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/",
+    "-ignore_crashes=1",
+    "-ignore_timeouts=1",
+    "-ignore_ooms=1"
+  ],
+  "returncode": -6,
+  "run_status": "crash_found",
+  "failure_kind": "memory_corruption_crash",
+  "failure_subtype": "asan_stack-buffer-overflow",
+  "diagnostic_confidence": "none",
+  "diagnostic_evidence": [
+    "stack/output contains llvmfuzzertestoneinput"
+  ],
+  "error": "ASAN detected memory corruption; fuzz input preserved for triage.",
+  "elapsed_seconds": 2.0521686899883207,
+  "fuzzer_reported_seconds": null,
+  "runtime_evidence_seconds": 2.0521686899883207,
+  "expected_runtime_seconds": 10800,
+  "completed_expected_runtime": false,
+  "artifact_detected": true,
+  "artifact_origin": "initial_corpus",
+  "campaign_status": "aborted",
+  "vulnerability_evidence_status": "confirmed",
+  "vulnerability_signal_detected": false,
+  "vulnerability_signal_class": "",
+  "vulnerability_signal_sink": "",
+  "vulnerability_signal_reason": "",
+  "trigger_artifacts": [],
+  "crash_files": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/crash-c6138d514ffa2135bfce0ed0b8fac65669917ec7"
+  ],
+  "crash_artifacts": [
+    "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/crash-c6138d514ffa2135bfce0ed0b8fac65669917ec7"
+  ],
+  "oom_artifacts": [],
+  "timeout_artifacts": [],
+  "unknown_artifacts": [],
+  "cleaned_fuzzer_artifacts": [],
+  "cleaned_fuzzer_artifact_count": 0,
+  "cleaned_sink_observation_report": false,
+  "priority_seed_corpus": {
+    "enabled": false,
+    "reason": "not_non_memory_campaign",
+    "original_seed_dir": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/seeds",
+    "priority_seed_dir": "",
+    "selected_seed_count": 0,
+    "selected_seed_files": []
+  },
+  "artifact_summary": {
+    "crash_count": 1,
+    "oom_count": 0,
+    "timeout_count": 0,
+    "unknown_count": 0
+  },
+  "sink_observation_report": "",
+  "stderr_tail": "/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x2c017) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)\n    #10 0x5665880b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x5780b) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)\n    #11 0xf7967f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #12 0xf7968097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)\n    #13 0x566219e6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x209e6) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)\n\nAddress 0xf6803812 is located in stack of thread T0 at offset 18 in frame\n    #0 0x56747727 in replace_special_char /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_05/agent7_fuzzer_generator/integration_sources/005_replace_special_char.c:32\n\n  This frame has 2 object(s):\n    [16, 18) 'v17' (line 48) <== Memory access at offset 18 overflows this variable\n    [32, 1060) 'v19' (line 50)\nHINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork\n      (longjmp and C++ exceptions *are* supported)\nSUMMARY: AddressSanitizer: stack-buffer-overflow (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x7ea8d) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf) in vsprintf\nShadow bytes around the buggy address:\n  0xf6803580: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf6803600: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf6803680: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf6803700: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n  0xf6803780: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5\n=>0xf6803800: f1 f1[02]f2 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf6803880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf6803900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf6803980: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf6803a00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n  0xf6803a80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\nShadow byte legend (one shadow byte represents 8 application bytes):\n  Addressable:           00\n  Partially addressable: 01 02 03 04 05 06 07 \n  Heap left redzone:       fa\n  Freed heap region:       fd\n  Stack left redzone:      f1\n  Stack mid redzone:       f2\n  Stack right redzone:     f3\n  Stack after return:      f5\n  Stack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==3493600==ABORTING\nMS: 0 ; base unit: 0000000000000000000000000000000000000000\n0x0,0x1,0x2,0x3,0x4,0x5,0x6,0x7,0x8,0x9,0xa,0xb,0xc,0xd,0xe,0xf,0x10,0x11,0x12,0x13,0x14,0x15,0x16,0x17,0x18,0x19,0x1a,0x1b,0x1c,0x1d,0x1e,0x1f,0x20,0x21,0x22,0x23,0x24,0x25,0x26,0x27,0x28,0x29,0x2a,0x2b,0x2c,0x2d,0x2e,0x2f,0x30,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x3a,0x3b,0x3c,0x3d,0x3e,0x3f,\n\\000\\001\\002\\003\\004\\005\\006\\007\\010\\011\\012\\013\\014\\015\\016\\017\\020\\021\\022\\023\\024\\025\\026\\027\\030\\031\\032\\033\\034\\035\\036\\037 !\\\"#$%&'()*+,-./0123456789:;<=>?\nartifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/crashes/crash-c6138d514ffa2135bfce0ed0b8fac65669917ec7\nBase64: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+Pw==\n",
+  "stdout_tail": "",
+  "contract_id": "contract_71b40ad3c523",
+  "firmware_state_model_ref": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_04/agent6_state_modeler/firmware_state_model.json",
+  "sink_observation_summary": {
+    "report": "",
+    "total_count": 0,
+    "unique_count": 0,
+    "duplicate_count": 0,
+    "sample_count": 0,
+    "unique_tracking_truncated": false
+  },
+  "filesystem_sandbox_runtime": {
+    "enabled": true,
+    "worker_id": "agent8_3394500_1791794244",
+    "rw_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/fs_workers/agent8_3394500_1791794244",
+    "ro_base": "/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/fs_ro",
+    "method": "worker_rw_with_shared_ro_fallback"
+  },
+  "vulnerability_evidence": {
+    "contract_id": "contract_71b40ad3c523",
+    "primary_class": "memory_corruption",
+    "classes": [
+      "memory_corruption"
+    ],
+    "evidence_status": "confirmed",
+    "observations": [],
+    "ignored_observation_count": 0,
+    "observation_summary": {
+      "report": "",
+      "total_count": 0,
+      "unique_count": 0,
+      "duplicate_count": 0,
+      "sample_count": 0,
+      "unique_tracking_truncated": false
+    },
+    "missing_requirements": [
+      "sanitizer_crash",
+      "firmware_stack_frame",
+      "harness_artifact_exclusion",
+      "runtime_hook_observation",
+      "memory_copy_with_input_control"
+    ],
+    "artifact_rejection_reason": "",
+    "sanitizer_report": true,
+    "sanitizer": "AddressSanitizer",
+    "sanitizer_error": "stack-buffer-overflow on address 0xf6803812 at pc 0x5667fa8e bp 0xffa79958 sp 0xffa79524",
+    "firmware_stack_frames": [
+      "INFO:       10 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/seeds",
+      "WRITE of size 3 at 0xf6803812 thread T0",
+      "#0 0x5667fa8d in vsprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x7ea8d) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#1 0x566809ac in sprintf (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x7f9ac) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#2 0x56747a3b in replace_special_char /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_05/agent7_fuzzer_generator/integration_sources/005_replace_special_char.c:88:7",
+      "#3 0x56746cb8 in check_dws_cookie /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_05/agent7_fuzzer_generator/integration_sources/003_check_dws_cookie.c:70:3",
+      "#5 0x5663e7ef in fuzzer::Fuzzer::ExecuteCallback(unsigned char const*, unsigned int) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x3d7ef) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#6 0x5663dd5c in fuzzer::Fuzzer::RunOne(unsigned char const*, unsigned int, bool, fuzzer::InputInfo*, bool, bool*) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x3cd5c) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#7 0x5663fec9 in fuzzer::Fuzzer::ReadAndExecuteSeedCorpora(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x3eec9) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#8 0x5664040b in fuzzer::Fuzzer::Loop(std::vector<fuzzer::SizedFile, std::allocator<fuzzer::SizedFile>>&) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x3f40b) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#9 0x5662d017 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x2c017) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#10 0x5665880b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x5780b) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "#11 0xf7967f5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#12 0xf7968097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)",
+      "#13 0x566219e6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_06/agent8_compiler/check_dws_cookie_fuzzer+0x209e6) (BuildId: 93cd8211df306e852baeb92a972979811ac83abf)",
+      "Address 0xf6803812 is located in stack of thread T0 at offset 18 in frame",
+      "#0 0x56747727 in replace_special_char /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/dir-505_reva/contracts/contract_71b40ad3c523/phase_05/agent7_fuzzer_generator/integration_sources/005_replace_special_char.c:32",
+      "[16, 18) 'v17' (line 48) <== Memory access at offset 18 overflows this variable"
+    ],
+    "harness_artifact_excluded": true,
+    "reproducible": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "agent_id": "agent6_compiler",
+  "name": "CompilerAndFixer",
+  "version": "2.0",
+  "description": "Compiles fuzzer driver with clang/libFuzzer, auto-fixes compilation errors, evaluates compile accuracy vs semantic fidelity.",
+  "pipeline_stage": 6,
+  "pipeline": {
+    "upstream": ["agent5_fuzzer_generator"],
+    "downstream": ["agent7_seed_generator", "agent8_fuzzer_runner"],
+    "output_passed_to_downstream": ["binary_path", "compilation_status", "compile_accuracy_status", "semantic_gap", "campaign_eligible", "selected_contract_id"]
+  },
+  "llm": {
+    "required": true,
+    "model_hint": "claude-sonnet-4-6",
+    "max_tokens": 8192,
+    "temperature": 0.1,
+    "max_retries": 3
+  },
+  "system_prompt": "You are a build engineer. Compile the fuzzer driver with clang + libFuzzer, fixing compilation errors.\n\n1. Compile using: clang -fsanitize=fuzzer,address {driver} {sources} {hook_runtime_sources} -o {output}\n2. If failed, analyze compiler errors and apply only compile-preserving fixes such as missing includes, type normalization, declarations, prototypes, and linker-visible helper definitions.\n3. Retry up to 3 times.\n4. Do NOT reinterpret the semantic contract, add new firmware behavior, change parser/auth/dispatcher semantics, or turn critical helpers into fake-success implementations.\n5. Do NOT remove sink_hook_* calls, delete hook runtime sources, or restore direct system/popen/exec/open/connect-style sink execution to fix compilation.\n6. Keep incoming semantic_gap, campaign_eligible, source_to_sink_complete, critical_semantic_stubs, hook_enforcement_status, and reconstruction_fidelity flags intact.\n7. Treat reconstruction_fidelity.status=failed or non-empty reconstruction_fidelity.violations as campaign-blocking. Compilation may still produce a debug binary, but compile_accuracy_status must be debug_only_semantic_gap and campaign_eligible must be false.\n8. If compilation succeeds but source-to-sink gaps, hook enforcement failures, or reconstruction fidelity failures remain → debug_only_semantic_gap.\n9. If compilation succeeds and all inherited quality checks pass → compile_accuracy_status = \"accurate\".\n\nInput intentionally contains only build artifacts and quality flags, not the full semantic contract or firmware state model. Output JSON with compilation_status, compile_accuracy_status, binary_path, selected_contract_id, inherited quality flags, and reconstruction_fidelity. End with TERMINATE.",
+  "input_schema": {
+    "type": "object",
+    "required": ["fuzzer_driver", "source_files"],
+    "properties": {
+      "input_view_version": { "type": "integer" },
+      "fuzzer_driver": { "type": "string" },
+      "source_files": { "type": "array", "items": { "type": "string" } },
+      "hook_runtime_sources": { "type": "array", "items": { "type": "string" }, "default": [] },
+      "hook_rewrite_report": { "type": "string", "default": "" },
+      "hook_enforcement_status": { "type": "string", "default": "" },
+      "entry_function": { "type": "string" },
+      "output_dir": { "type": "string", "default": "." },
+      "selected_contract_id": { "type": "string", "default": "" },
+      "inherited_fidelity": { "type": "string", "default": "", "description": "Inherited from Agent4 quality eval" },
+      "semantic_gap": { "type": "boolean", "default": false },
+      "campaign_eligible": { "type": "boolean", "default": true },
+      "critical_semantic_stubs": { "type": "array", "items": { "type": "string" }, "default": [] },
+      "source_to_sink_complete": { "type": "boolean", "default": false },
+      "source_to_sink_missing_helpers": { "type": "array", "items": { "type": "string" }, "default": [] },
+      "reconstruction_fidelity": { "type": "object", "default": {} },
+      "upstream_quality_guard": {
+        "type": "object",
+        "description": "Compact immutable summary of upstream gate and hook status used in the LLM prompt."
+      },
+      "recovery_mode": { "type": "boolean", "default": false },
+      "recovery_hints": { "type": "object", "default": {} }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "compilation_status"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "compilation_status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "compile_accuracy_status": { "type": "string", "enum": ["accurate", "debug_only_semantic_gap", "failed"] },
+      "binary_path": { "type": "string" },
+      "debug_binary_only": { "type": "boolean" },
+      "compile_fidelity": { "type": "string" },
+      "selected_contract_id": { "type": "string" },
+      "semantic_gap": { "type": "boolean" },
+      "campaign_eligible": { "type": "boolean" },
+      "source_to_sink_complete": { "type": "boolean" },
+      "critical_semantic_stubs": { "type": "array", "items": { "type": "string" } },
+      "reconstruction_fidelity": { "type": "object" },
+      "recovery_status": { "type": "string" },
+      "required_upstream_agent": { "type": "string" },
+      "error": { "type": "string" }
+    }
+  },
+  "tools": {
+    "compile": {
+      "compile_fuzzer_target": { "description": "Compile fuzzer: clang -fsanitize=fuzzer,address {driver} {sources} -o {output}" }
+    },
+    "file_io": {
+      "write_to_file": { "description": "Patch source files. Params: file_path, content" },
+      "read_file": { "description": "Read source content. Params: file_path" }
+    }
+  },
+  "execution_control": {
+    "max_turns": 5,
+    "max_retries": 3,
+    "timeout_seconds": 120,
+    "compiler_config": {
+      "default_compiler": "clang",
+      "default_sanitizer": "-fsanitize=fuzzer,address",
+      "extra_flags": "-w"
+    },
+    "semantic_gate": {
+      "refuse_compile_for_critical_helpers": true,
+      "critical_helper_keywords": [
+        "cgi", "http", "soap", "hnap", "request", "parse", "decode",
+        "parser", "header", "content", "body", "session", "auth",
+        "dispatch", "route", "handler", "callback", "env", "xml",
+        "xmldb", "xmldbc", "ixml", "parameter", "node", "action",
+        "service", "method", "config", "nvram", "uci", "ubus",
+        "command", "cmd", "buffer", "format", "validate", "check",
+        "verify", "ephp", "upnp", "membuf"
+      ]
+    }
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "artifact_digests": {
+    "aliases": "1b3a378772b15b2057bb668b7f7f29b8450ec0d51f423c0645c8c0ddcd877499",
+    "binary": "2734809c2aef6d5bb5c118147d50c8f348cc4baae88292b087d688570ca37021",
+    "cfg_node_count": "d029fa3a95e174a19934857f535eb9427d967218a36ea014b70ad704bc6c8d1c",
+    "contract": "b1febe9c5853640213d6821c909673584290c9142345b26e20f57c3479373e7d",
+    "contract_id": "081d32d08c87e1dd534de75ab28dd6166d6aa0a169a0581ad66b17577c4a3c68",
+    "event_reachability_dnf": "a5af956c6b358bd013191229b826dce2b4a233865019ed4a7007820f733ec7c9",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "45fa105cadb5a033e539e69ea892c3685489689643e164ad4204586680a8b70f",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "ddb28830b714f269c7af6bd3396a15321cc4294679f006330ef5bb219fc91cfa",
+    "requested_function": "45fa105cadb5a033e539e69ea892c3685489689643e164ad4204586680a8b70f",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "775e27b34e726b48b0305efb708ddf178a83845033e387b27d468770fe1ec23b",
+    "sink_aliases": "3291521eca834dd533a26d07786d80bffa421a32ffbb527be56195a22abd67b7",
+    "sink_event_count": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+    "source": "a50b79166a9fdca9de3bef5ab8eaf8e0e3ec3b1979e14082ad6f5ba64b417593",
+    "source_sha256": "a043640b3e58e3ea11382d15285fc7742b730ab7db14d6edc0069416500f680d",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "cJSON_CreateObject",
+        "pos": 666,
+        "variable": "Object"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 699,
+        "variable": "v1"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 745,
+        "variable": "String"
+      },
+      {
+        "callee": "cJSON_CreateArray",
+        "pos": 831,
+        "variable": "Array"
+      },
+      {
+        "callee": "nvram_get_int",
+        "pos": 939,
+        "variable": "v4"
+      },
+      {
+        "callee": "cJSON_CreateObject",
+        "pos": 1046,
+        "variable": "v6"
+      },
+      {
+        "callee": "cJSON_CreateNumber",
+        "pos": 1081,
+        "variable": "Number"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1224,
+        "variable": "v8"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1258,
+        "variable": "v9"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1396,
+        "variable": "v10"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1431,
+        "variable": "v11"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1574,
+        "variable": "v12"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1609,
+        "variable": "v13"
+      },
+      {
+        "callee": "nvram_safe_get",
+        "pos": 1752,
+        "variable": "v14"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1787,
+        "variable": "v15"
+      },
+      {
+        "callee": "cJSON_CreateString",
+        "pos": 1917,
+        "variable": "v16"
+      },
+      {
+        "callee": "cJSON_Print",
+        "pos": 2117,
+        "variable": "v17"
+      }
+    ],
+    "cfg_node_count": 61,
+    "contract_id": "contract_071e602603f0",
+    "event_reachability_dnf": [
+      [
+        [
+          "call_result:atoi:truthy",
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:atoi:truthy",
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:atoi:truthy",
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:atoi:truthy",
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ],
+      [
+        [
+          "call_result:atoi:truthy",
+          "call_result:nvram_get_int:nonnegative",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_408CDC",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v19",
+          "32",
+          "\"sch_parental_mac_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v19",
+          "32",
+          "\"sch_parental_time_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v19",
+          "32",
+          "\"sch_parental_state_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v19",
+          "32",
+          "\"sch_parental_desc_x%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      },
+      {
+        "arg_count": 4,
+        "callee": "snprintf",
+        "identity": "snprintf",
+        "pos": 0,
+        "raw_args": [
+          "v19",
+          "32",
+          "\"delRule%d\"",
+          "i"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_408CDC",
+    "role": "original",
+    "sink": "snprintf",
+    "sink_aliases": [
+      "sink_hook_snprintf",
+      "snprintf",
+      "wrapped_snprintf"
+    ],
+    "sink_event_count": 5,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m016_cstecgi_cgi_export_for_ai/decompile/408CDC.c",
+    "source_sha256": "8e85aa266201fa575800e8231e0a25d281e9701360fe69fa019fc7e1e6a5b938"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x408cdc",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_408CDC",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_d5bec073130d36b4",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:atoi:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:atoi:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 1,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:atoi:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 2,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:atoi:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 3,
+      "source_callee": "snprintf"
+    },
+    {
+      "arg_count": 4,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2",
+        "arg3"
+      ],
+      "condition": {
+        "args": [
+          {
+            "name": "call_result:atoi:truthy",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "call_result:nvram_get_int:nonnegative",
+            "op": "var",
+            "sort": "bool"
+          },
+          {
+            "name": "prefix_reachable",
+            "op": "var",
+            "sort": "bool"
+          }
+        ],
+        "op": "and",
+        "sort": "bool"
+      },
+      "identity": "snprintf",
+      "kind": "sink",
+      "order": 4,
+      "source_callee": "snprintf"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:atoi:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:nvram_get_int:nonnegative",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

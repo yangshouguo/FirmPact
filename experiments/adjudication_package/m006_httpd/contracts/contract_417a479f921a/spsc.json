@@ -1,0 +1,248 @@
+{
+  "artifact_digests": {
+    "aliases": "a894b1bd48ff710b4aaaf7b08d62477e5ed6c2c1e139387fe02a43db5b161c3a",
+    "binary": "711976555cc28e93d118ab4e80f1222c5e020032ec1a4e00ac5519819dde2b70",
+    "cfg_node_count": "7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25",
+    "contract": "30f4dc1eacf95717567711a7c8feaf98d100e3b86e0fad2f821cebaa6e3dff37",
+    "contract_id": "7f03aaedb9231840bcc37ea5f831b68e77bc6170f80eaf432b516d1191b30890",
+    "event_reachability_dnf": "3a09ba4dba6fa8281e668a3243a32ce3f874329f8c13803aa34d88ea8f3c3819",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "f020294e7dbd916a42d02a48a6057c9134571cd3e2e40600d1d54b905fd9bef8",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "4625f9b8f4537924c6ed1e17c95306f55773abe8cb5b0c1e1aacf0d74496a7e9",
+    "requested_function": "f020294e7dbd916a42d02a48a6057c9134571cd3e2e40600d1d54b905fd9bef8",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "c646a6a725be0c71ac60ad6d245f451d11fbbde928ed82c64901d086296a510d",
+    "sink_aliases": "1f0cf7a0631ca2c5eceab5d6f8833e40daef86133d59f9141ef81c28d5c22bbe",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "89c8244c6442719438ff09f4962d77a6633b28579ecc4c0af0fc216fe72afba6",
+    "source_sha256": "eb9b8b384fb9b77f52eb0eb0129aac6e65fdb206ecd9a2a622318840c2f08903",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "fopen",
+        "pos": 550,
+        "variable": "v3"
+      },
+      {
+        "callee": "ftell",
+        "pos": 656,
+        "variable": "v6"
+      },
+      {
+        "callee": "malloc",
+        "pos": 676,
+        "variable": "v7"
+      },
+      {
+        "callee": "strstr",
+        "pos": 810,
+        "variable": "v2"
+      },
+      {
+        "callee": "strstr",
+        "pos": 861,
+        "variable": "v8"
+      }
+    ],
+    "cfg_node_count": 37,
+    "contract_id": "contract_417a479f921a",
+    "event_reachability_dnf": [
+      [
+        [
+          "!call_result:ftell:truthy",
+          "call_result:fopen:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ],
+        [
+          "call_result:fopen:truthy",
+          "call_result:malloc:truthy",
+          "call_result:strstr:truthy",
+          "prefix_reachable"
+        ]
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "display_wlan_frames",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 3,
+        "callee": "memcpy",
+        "identity": "memcpy",
+        "pos": 0,
+        "raw_args": [
+          "& p_frames",
+          "v2",
+          "v8 - v2 - 10"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "display_wlan_frames",
+    "role": "original",
+    "sink": "memcpy",
+    "sink_aliases": [
+      "memcpy",
+      "sink_hook_memcpy",
+      "wrapped_memcpy"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m006_httpd_export_for_ai/decompile/427BB8.c",
+    "source_sha256": "088f2555d612da4f00f4ddefbb3e9bce7ba436eb24d70ab1054d0df5ee6055dc"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x427bb8",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "display_wlan_frames",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_fad756126b560687",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 3,
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ],
+      "condition": {
+        "args": [
+          {
+            "args": [
+              {
+                "arg": {
+                  "name": "call_result:ftell:truthy",
+                  "op": "var",
+                  "sort": "bool"
+                },
+                "op": "not",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          },
+          {
+            "args": [
+              {
+                "name": "call_result:fopen:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:malloc:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "call_result:strstr:truthy",
+                "op": "var",
+                "sort": "bool"
+              },
+              {
+                "name": "prefix_reachable",
+                "op": "var",
+                "sort": "bool"
+              }
+            ],
+            "op": "and",
+            "sort": "bool"
+          }
+        ],
+        "op": "or",
+        "sort": "bool"
+      },
+      "identity": "memcpy",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "memcpy"
+    }
+  ],
+  "symbolic_inputs": [
+    {
+      "name": "call_result:fopen:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:ftell:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:malloc:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "call_result:strstr:truthy",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    },
+    {
+      "name": "prefix_reachable",
+      "sort": "bool",
+      "values": [
+        false,
+        true
+      ]
+    }
+  ],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

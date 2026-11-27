@@ -1,0 +1,143 @@
+{
+  "artifact_digests": {
+    "aliases": "aa9c4bb581a2b5f4e9841c50b57c800e15f19bc28cc61f5df16cfb5121a75d5c",
+    "binary": "80dada3fb69d734bbd7896c585407e6f6806821fe8338ebccce78aa05041374b",
+    "cfg_node_count": "8b940be7fb78aaa6b6567dd7a3987996947460df1c668e698eb92ca77e425349",
+    "contract": "2cb6bb3e9b14df517c26a5dfe591196f708e81f67e4199b794425a18cf014007",
+    "contract_id": "89d1358a222591501d5f81b5c5791fe33c0ee06871d6b4b7098974ce9530d9ac",
+    "event_reachability_dnf": "33ea8a78f520f45513d314e76cf1b97ee8354c1d6317ec35e7c54cad0c9694f7",
+    "extractor": "ae025f9c29efb9b667f05102f5e2957cb17d4c2abb9eb0e251ff6da955904b83",
+    "extractor_version": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "function": "7bcdf289904f33a566dee8094f632b9b74116a49bb5ca00c5b58a5e316fa12f1",
+    "normalized_ir": "700ea94d42f21d6cf3230364be5746c0f5f776c3a3603c58da05c573382875d6",
+    "notes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "raw_sink_calls": "b242851ea38a2313c54fee5413727d0958b9e3cefaea08de2f9e88d6f70120e5",
+    "requested_function": "7bcdf289904f33a566dee8094f632b9b74116a49bb5ca00c5b58a5e316fa12f1",
+    "role": "4d60935329041e3d1b4fe23e4176dd769a0bedf3788f0c853b1da9ca5cf149a5",
+    "sink": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5",
+    "sink_aliases": "b6adfcedb43d7903a74f8c957d757cd0d3582647a8cfc55226b2be1cc260e6f0",
+    "sink_event_count": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "source": "c1d97fd8a69771be290e7e6cd578c6e7f4ce4e594ef0631fd9aa290486106e77",
+    "source_sha256": "bdb5143991e6f71bd9e8152011555073afd06d8c0cbe883c12dd8e50f834f1cb",
+    "summaries": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "assumptions": [],
+  "bounds": {
+    "loop_unroll": 8,
+    "max_heap_objects": 32,
+    "max_steps": 4096,
+    "max_string_length": 4096
+  },
+  "call_events": [],
+  "cleanup_events": [],
+  "evidence": {
+    "aliases": [
+      {
+        "callee": "open",
+        "pos": 645,
+        "variable": "v3"
+      },
+      {
+        "callee": "lseek",
+        "pos": 700,
+        "variable": "v6"
+      },
+      {
+        "callee": "mmap",
+        "pos": 765,
+        "variable": "v8"
+      },
+      {
+        "callee": "fwrite",
+        "pos": 953,
+        "variable": "v12"
+      },
+      {
+        "callee": "malloc",
+        "pos": 1238,
+        "variable": "v13"
+      },
+      {
+        "callee": "read",
+        "pos": 1378,
+        "variable": "v14"
+      },
+      {
+        "callee": "fwrite",
+        "pos": 1562,
+        "variable": "v18"
+      }
+    ],
+    "cfg_node_count": 88,
+    "contract_id": "contract_82118c0ce08a",
+    "event_reachability_dnf": [
+      [
+        []
+      ]
+    ],
+    "extractor": "firmfuzz_lightweight_spsc",
+    "extractor_version": 1,
+    "function": "sub_403400",
+    "notes": [],
+    "raw_sink_calls": [
+      {
+        "arg_count": 2,
+        "callee": "open",
+        "identity": "open",
+        "pos": 5,
+        "raw_args": [
+          "a1",
+          "0"
+        ],
+        "via_call_path": false
+      }
+    ],
+    "requested_function": "sub_403400",
+    "role": "original",
+    "sink": "open",
+    "sink_aliases": [
+      "open",
+      "sink_hook_open",
+      "wrapped_open"
+    ],
+    "sink_event_count": 1,
+    "source": "/root/FirmFuzz-io-dedup/fuzz_outputs/ida_no_mcp_exports/m014_cgibin_reva_export_for_ai/decompile/403400.c",
+    "source_sha256": "55112b7f8f109263a8d7daccbdf2f86232d15738ec2843c355de0728f7fcce4d"
+  },
+  "external_summaries": [],
+  "final_state_projection": {},
+  "function": {
+    "address": "0x403400",
+    "architecture": "mips32",
+    "binary_sha256": "",
+    "name": "sub_403400",
+    "pointer_width": 32
+  },
+  "initial_state": [],
+  "observable_outputs": {},
+  "path_condition": [
+    true
+  ],
+  "path_id": "path_4c80b9f054f2a7e2",
+  "safety_assertions": [
+    true
+  ],
+  "schema_version": 1,
+  "sink_events": [
+    {
+      "arg_count": 2,
+      "args": [
+        "arg0",
+        "arg1"
+      ],
+      "condition": true,
+      "identity": "open",
+      "kind": "sink",
+      "order": 0,
+      "source_callee": "open"
+    }
+  ],
+  "symbolic_inputs": [],
+  "symbolic_updates": [],
+  "uncertainties": []
+}

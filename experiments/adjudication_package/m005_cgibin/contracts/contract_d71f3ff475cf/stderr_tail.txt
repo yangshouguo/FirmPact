@@ -1,0 +1,52 @@
+Id: 8e09af92ad8aea02a8a4889fd23b42061537deca)
+    #7 0x56607027 in fuzzer::FuzzerDriver(int*, char***, int (*)(unsigned char const*, unsigned int)) (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x2c027) (BuildId: 8e09af92ad8aea02a8a4889fd23b42061537deca)
+    #8 0x5663281b in main (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x5781b) (BuildId: 8e09af92ad8aea02a8a4889fd23b42061537deca)
+    #9 0xf78baf5b  (/usr/lib32/libc.so.6+0x25f5b) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #10 0xf78bb097 in __libc_start_main (/usr/lib32/libc.so.6+0x26097) (BuildId: b494e9dd41622d50cb2f6ed261130af141ecbada)
+    #11 0x565fb9f6 in _start (/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/phase_06/agent8_compiler/weblogin_log_fuzzer+0x209f6) (BuildId: 8e09af92ad8aea02a8a4889fd23b42061537deca)
+
+Address 0xf63d6c38 is located in stack of thread T0 at offset 56 in frame
+    #0 0x5671f027 in weblogin_log /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:93
+
+  This frame has 1 object(s):
+    [16, 56) 's' (line 94) <== Memory access at offset 56 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/phase_05/agent7_fuzzer_generator/integration_sources/000_weblogin_log.c:66:19 in strcpy
+Shadow bytes around the buggy address:
+  0xf63d6980: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf63d6a00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf63d6a80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf63d6b00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0xf63d6b80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+=>0xf63d6c00: f1 f1 00 00 00 00 00[f3]f3 f3 f3 f3 f3 f3 f3 f3
+  0xf63d6c80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf63d6d00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf63d6d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf63d6e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0xf63d6e80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==2517171==ABORTING
+MS: 1 InsertRepeatedBytes-; base unit: 34e192935d39dbd2e54fb04916555d514afb10df
+0x3a,0x3a,0x66,0x66,0x66,0x66,0x3a,0x66,0x66,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0xff,0x66,0x2c,
+::ffff:ff\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377\377f,
+artifact_prefix='/root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/crashes/'; Test unit written to /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m005_cgibin/contracts/contract_d71f3ff475cf/crashes/crash-d33cfd5d928b771ff42c5da8df6f38d0c8fc5f56
+Base64: OjpmZmZmOmZm//////////////////////////////////////////9mLA==

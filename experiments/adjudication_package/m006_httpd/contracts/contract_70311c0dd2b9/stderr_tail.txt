@@ -1,0 +1,30 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 1512311867
+INFO: Loaded 1 modules   (391 inline 8-bit counters): 391 [0x567ef06c, 0x567ef1f3), 
+INFO: Loaded 1 PC tables (391 PCs): 391 [0x567ef1f4,0x567efe2c), 
+INFO:       11 files found in /root/usenix-firmfuzz-paper/experiment_SP/fresh_runs/m006_httpd/contracts/contract_70311c0dd2b9/seeds
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4934 bytes
+INFO: seed corpus: files: 11 min: 8b max: 4934b total: 5450b rss: 240Mb
+#23	INITED cov: 28 ft: 29 corp: 1/8b exec/s: 0 rss: 240Mb
+#25	NEW    cov: 28 ft: 30 corp: 2/16b lim: 8 exec/s: 0 rss: 240Mb L: 8/8 MS: 1 CrossOver-
+#87	REDUCE cov: 28 ft: 30 corp: 2/12b lim: 8 exec/s: 0 rss: 240Mb L: 4/8 MS: 1 EraseBytes-
+#109	REDUCE cov: 28 ft: 30 corp: 2/11b lim: 8 exec/s: 0 rss: 240Mb L: 3/8 MS: 1 EraseBytes-
+#113	REDUCE cov: 28 ft: 30 corp: 2/10b lim: 8 exec/s: 0 rss: 240Mb L: 2/8 MS: 2 ChangeBinInt-EraseBytes-
+#141	REDUCE cov: 28 ft: 30 corp: 2/9b lim: 8 exec/s: 0 rss: 240Mb L: 1/8 MS: 4 ChangeByte-CrossOver-ChangeByte-EraseBytes-
+INFO: libFuzzer disabled leak detection after every mutation.
+      Most likely the target function accumulates allocated
+      memory in a global state w/o actually leaking it.
+      You may try running this binary with -trace_malloc=[12]      to get a trace of mallocs and frees.
+      If LeakSanitizer is enabled in this process it will still
+      run on the process shutdown.
+#8192	pulse  cov: 28 ft: 30 corp: 2/9b lim: 86 exec/s: 2048 rss: 240Mb
+#16384	pulse  cov: 28 ft: 30 corp: 2/9b lim: 163 exec/s: 4096 rss: 240Mb
+#32768	pulse  cov: 28 ft: 30 corp: 2/9b lim: 325 exec/s: 5461 rss: 251Mb
+#65536	pulse  cov: 28 ft: 30 corp: 2/9b lim: 652 exec/s: 8192 rss: 458Mb
+#131072	pulse  cov: 28 ft: 30 corp: 2/9b lim: 1300 exec/s: 10082 rss: 873Mb
+#262144	pulse  cov: 28 ft: 30 corp: 2/9b lim: 2611 exec/s: 11915 rss: 1659Mb
+==190034==FATAL: AddressSanitizer: internal allocator is out of memory trying to allocate 0x9a bytes
+MS: 1 ChangeByte-; base unit: 06576556d1ad802f247cad11ae748be47b70cd9c
+0xfc,
+\374
+AddressSanitizer: nested bug in the same thread, aborting.

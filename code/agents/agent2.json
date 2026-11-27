@@ -1,0 +1,74 @@
+{
+  "agent_id": "agent2_sink_identifier",
+  "name": "SinkFunctionIdentifier",
+  "version": "3.0",
+  "description": "Identifies vulnerability-class-aware sink functions by reading imports.txt and decompile/*.c from the IDA-NO-MCP export directory. Fully deterministic — no LLM needed, no IDA MCP tools.",
+  "pipeline_stage": 2,
+  "pipeline": {
+    "upstream": [],
+    "downstream": ["agent3_call_graph_slicer"],
+    "parallel_with": ["agent1_entry_identifier"],
+    "output_passed_to_downstream": ["sink_functions", "ranked_processing_order"]
+  },
+  "llm": {
+    "required": false,
+    "note": "Fully deterministic. Reads imports.txt and decompile headers directly."
+  },
+  "system_prompt": "You are a firmware security expert. Identify security-relevant sink functions by reading files from the IDA-NO-MCP export directory.\n\n## Export Directory Structure\n\n- `imports.txt` — imported function symbols, format `0xADDR:name`.\n- `decompile/*.c` — decompiled C files with `func-name` and `func-address` headers.\n\n## Deterministic Workflow\n\n1. Read `imports.txt` and match imported symbols against the sink taxonomy.\n2. Scan `decompile/*.c` headers for local sink-like names.\n3. Scan decompiled bodies for firmware wrappers around known sinks, such as a local helper calling `system()`.\n4. For each sink, emit category, danger level, vulnerability classes, observation policy, evidence requirements, harness guidance, seed tags, and sink_evidence.\n5. Do not claim a vulnerability. A sink only defines what evidence the later contract, harness, runtime, and replay stages must collect.\n\n## Supported Vulnerability Classes\n\n- command_injection\n- memory_corruption\n- format_string\n- path_traversal / arbitrary_file_access / arbitrary_file_write\n- config_tampering\n- auth_bypass\n- ssrf_network_side_effect\n- resource_exhaustion\n- information_leak\n\nOutput valid JSON with sink_functions array.",
+  "input_schema": {
+    "type": "object",
+    "required": ["ida_export_dir"],
+    "properties": {
+      "ida_export_dir": { "type": "string", "description": "Path to IDA-NO-MCP export directory (*_export_for_ai)" },
+      "target_binary": { "type": "string", "description": "Path to firmware binary (optional)" },
+      "context": { "type": "object" }
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["status", "sink_functions"],
+    "properties": {
+      "status": { "type": "string", "enum": ["success", "failed", "error"] },
+      "sink_functions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "address", "category", "danger_level"],
+          "properties": {
+            "name": { "type": "string" },
+            "address": { "type": "string" },
+            "addr": { "type": "string" },
+            "category": { "type": "string", "enum": ["memory", "execution", "allocation", "format_string", "file_access", "config_state", "network", "auth_decision", "output", "firmware_wrapper_sink", "unknown"] },
+            "danger_level": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+            "vulnerability_classes": { "type": "array", "items": { "type": "string" } },
+            "observation_policy": { "type": "string" },
+            "evidence_requirements": { "type": "array", "items": { "type": "string" } },
+            "harness_guidance": { "type": "array", "items": { "type": "string" } },
+            "seed_tags": { "type": "array", "items": { "type": "string" } },
+            "wrapped_sink": { "type": "string" },
+            "sink_evidence": { "type": "array", "items": { "type": "object" } },
+            "is_low_priority": { "type": "boolean" },
+            "priority_reason": { "type": "string" }
+          }
+        }
+      },
+      "total_sink_functions_found": { "type": "integer" },
+      "ranked_processing_order": { "type": "array", "items": { "type": "string" } }
+    }
+  },
+  "tools": {
+    "file_io": {
+      "read_file": { "description": "Read imports.txt or decompile/*.c from the export directory" }
+    }
+  },
+  "execution_control": {
+    "max_steps": 1,
+    "timeout_seconds": 30,
+    "input_source": "ida_export_dir",
+    "deterministic": true,
+    "sink_ranking": {
+      "danger_order": ["critical", "high", "medium", "low"],
+      "category_order": ["execution", "firmware_wrapper_sink", "config_state", "network", "file_access", "format_string", "memory", "auth_decision", "output", "allocation"]
+    }
+  }
+}
